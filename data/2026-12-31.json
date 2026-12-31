@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-31",
+  "issue_number": 1,
+  "generated_at": "2026-12-31T15:36:00+08:00",
+  "reading_minutes": 5,
+  "headline_thesis": "2026 收官日，AI Agent 竞争已从“卷单模型榜单”全面下沉到 Harness 工程、代码图谱上下文与异构成本架构；具身智能则一边迎来小米/智平方开源基座与全链路仿真，一边直面近半数顶会论文沉迷刷旧榜的现实拷问。",
+  "executive_summary": {
+    "key_numbers": [
+      { "value": "-64%", "label": "Kimi 异构多 Agent 综合降本", "tone": "agent" },
+      { "value": "4×", "label": "同模型不同 Harness 账单差", "tone": "engineering" },
+      { "value": "48%", "label": "ICLR 机器人投稿仍在刷旧榜", "tone": "embodied" },
+      { "value": "60亿", "label": "蚂蚁灵波具身 A 轮融资金额", "tone": "industry" },
+      { "value": "23GB", "label": "Rust 引擎 Mac 本地跑 95B MoE", "tone": "project" }
+    ],
+    "pillars": [
+      {
+        "title": "🤖 AI Agent 主线：从“拼模型智商”转向“拼 Harness 与账单”",
+        "tone": "agent",
+        "summary": "今日多条重磅信号指向同一拐点：生产级 Agent 的核心瓶颈不再只是基座能力，而是外层控制壳与成本结构。月之暗面用“1 旗舰 + 10 Flash”把复杂工程费用压低 64%，Google 开源 MCP 代码图谱尝试砍半检索 Token，15 款 Harness 横评更是直接揭示同模型 4 倍账单差；同时学术界用 EviMap 与 ProtoGuard 给“盲目自进化”泼了冷水，倒逼行业补齐统计评测与形式化护栏。"
+      },
+      {
+        "title": "🦾 具身智能主线：基座密集开源与“仿真刷榜泡沫”正面碰撞",
+        "tone": "embodied",
+        "summary": "国内具身基础模型与仿真基建在年底迎来集中释放——小米发布 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0、紫东太初开源 4B 端侧基座、高德推出真机补拣货超 90% 的全链路仿真平台 ABot-Sim 0。但英伟达研究员复盘 1,162 篇顶会投稿后尖锐指出，近半数论文仍在已经饱和的 LIBERO 桌面仿真里刷分；产业侧则已务实转向“大脑×本体分工”（自变量联手云深处进驻电网）。"
+      },
+      {
+        "title": "💰 资本、开源与慢变量：大厂收紧入口，资金重仓底层卖水人",
+        "tone": "industry",
+        "summary": "生态层出现明显分化：阿里顶流多模态模型 Qwen Image 3.5 / Audio 4 试探转向闭源 API，腾讯全员信高调押注 ToB 办公 Agent 与百 T 日调用，C 端 Personal Agent 混战加剧；与此同时，端侧 Rust 引擎（23GB 跑 95B MoE）、物理 AI 原生芯片初创灵境智源半年连融数亿、美国能源部因 AI 耗电叫停老电厂退役，共同指向 2027 年的头号硬约束——算力效率与物理能源天花板。"
+      }
+    ]
+  },
+  "coverage": {
+    "l1_ok": 52,
+    "l1_total": 54,
+    "web_supplement": true,
+    "l2_x_list": false,
+    "raw_scanned": 442,
+    "selected_count": 15,
+    "note": "全源 52/54 连通（35 源有新内容，12/12 中文公众号实采验真）+ 网页补漏"
+  },
+  "top_signals": [
+    {
+      "target_id": "dd-1",
+      "category": "AI Agent",
+      "tag_color": "agent",
+      "summary": "月之暗面发布 Kimi K3.2 Flash，用“1 旗舰动脑 + 10 Flash 并行干活”将多 Agent 输出账单压低 64%",
+      "why_now": "确立 2027 异构多 Agent 成本新基线"
+    },
+    {
+      "target_id": "dd-2",
+      "category": "工程与评测",
+      "tag_color": "engineering",
+      "summary": "Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Agent Harness 横评揭露“同模型 4 倍账单差”",
+      "why_now": "外层 Harness 选型比换模型更影响 ROI"
+    },
+    {
+      "target_id": "em-1",
+      "category": "具身智能",
+      "tag_color": "embodied",
+      "summary": "小米发布通用基座 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0，英伟达研究员直指 48% 顶会论文沉迷刷旧榜",
+      "why_now": "开源基座普及与旧榜单失效的年度分水岭"
+    }
+  ],
+  "deep_dives": [
+    {
+      "id": "dd-1",
+      "title": "月之暗面发布 Kimi K3.2 Flash：Token 多耗 2.4 倍，却靠“旗舰编排 + Flash 并行”把 Agent 成本打低 64%",
+      "category": "AI Agent",
+      "sub_tag": "多 Agent 成本架构",
+      "tag_color": "agent",
+      "tier": "media",
+      "source_name": "雷锋网 AI",
+      "published": "2026-12-30",
+      "what": "月之暗面正式推出首款小尺寸推理模型 Kimi K3.2 Flash，定价约为自家旗舰 K3.1 Pro 输出价格的八分之一，在第三方综合评测中追平旗舰表现。尽管小模型更容易“过度思考”（输出 Token 约为旗舰的 3.4 倍），但月之暗面在官方演示中采用异构编排方案——由 1 个 K3.1 Pro 负责高层决策拆解，调度 10 个 K3.2 Flash 子 Agent 并行重建包含 72 个场景的 Blender 工程，最终将整体输出费用压低约 64%。",
+      "why_it_matters": "这是长程 AI Agent 商业化的关键拐点：靠单一顶级旗舰包办规划与执行的经济模型正在被淘汰，“强模型规划（Planner）+ 廉价高并发小模型执行（Worker）”将成为 2027 年生产级多 Agent 系统的默认架构。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "单旗舰串行 → Planner+Flash 异构编排",
+        "timeline": [
+          { "when": "2025–2026 H1", "event": "前情：早期 Agent 习惯让单旗舰模型包办思考与执行，长程任务动辄消耗数十万 Token，商业单位经济性极差。" },
+          { "when": "2026-12 中旬", "event": "近因：OpenAI 推 GPT-6.3 Astra 24h 持久模式、DeepSeek 推 V4.1-Flash 后台模型，竞争焦点转向长时运行效率。" },
+          { "when": "2026-12-31", "event": "今日跃迁：Kimi K3.2 Flash 用“1 旗舰+10 Flash”验证即使小模型多耗 2.4 倍 Token，异构并发仍能把总账单压低 64%。", "current": true }
+        ]
+      },
+      "metrics": ["输出单价 ~1/8", "Token 用量 3.4×", "综合费用 -64%", "1 Pro + 10 Flash 并行"],
+      "deep_notes": [
+        "传统评测只看“单次调用性价比”，而真实 Agent 场景的账单取决于“总消耗 Token × 单价 × 重试次数”，K3.2 Flash 暴露了小模型思考冗余的共性，但用极低单价+并发抵消了开销。",
+        "多 Agent 异构路由对任务分解粒度提出更高要求：如果 Planner 拆解不清导致子 Agent 反复返工，3.4 倍的 Token 膨胀会迅速吞噬价格优势。",
+        "对比 OpenAI GPT-6.3 Astra 的 24 小时持久模式与 DeepSeek V4.1-Flash 的后台操作定位，中美头部厂商已全面围绕“低成本长时运行 Agent”展开正面卡位。"
+      ],
+      "links": [
+        { "label": "深度报道原文", "url": "https://www.leiphone.com/category/ai/ITAHDRODUJjCpvyH.html", "primary": true }
+      ]
+    },
+    {
+      "id": "dd-2",
+      "title": "Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Agent Harness 横评揭露“同模型 4 倍账单差”",
+      "category": "工程实战",
+      "sub_tag": "Agent Harness · MCP",
+      "tag_color": "engineering",
+      "tier": "media",
+      "source_name": "MarkTechPost",
+      "published": "2026-12-30",
+      "what": "Google Cloud 开源了基于代码图谱的工具 SpannerCG，让编码 Agent 通过 MCP 协议直接查询结构化依赖图，而非在代码库中反复 grep 和翻阅全文；官方宣称最高可减少 50% Token 消耗。同一天，MarkTechPost 发布针对 15 款主流 Agent Harness（包裹在模型外层的循环控制、工具调度与权限壳层）的横向评测，发现即便底层使用完全相同的模型，不同 Harness 解决单个任务的成本差距最高可达 4 倍，其中 Codex CLI 在单任务成本效率上排名第一。",
+      "why_it_matters": "Agent 的胜负手正加速从“模型本身”迁移到“外层 Harness 与上下文基础设施”——提示词膨胀、盲目文件检索和低效重试循环会直接让账单翻倍，甚至抵消模型升级带来的红利。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "暴力上下文检索 → 结构化图谱 + 精简 Harness",
+        "timeline": [
+          { "when": "2025–2026 H1", "event": "前情：编码 Agent 普遍采用“grep + 整文件读取”探索仓库，MCP 普及后上下文注入反而愈发臃肿。" },
+          { "when": "2026 Q3–Q4", "event": "近因：Context Engineering 与 Harness Engineering 成为一线团队核心词，业界开始量化外层循环对成本与准确率的决定性影响。" },
+          { "when": "2026-12-31", "event": "今日跃迁：Google Cloud 推开源 MCP 代码图谱 SpannerCG，同时 15 款 Harness 实测首次量化出“同模型 4 倍成本差”。", "current": true }
+        ]
+      },
+      "metrics": ["同模型成本差 4×", "宣称省 Token 50%", "MCP 原生接入", "Codex CLI 效率第 1"],
+      "deep_notes": [
+        "Reality Check（实测口碑）：SpannerCG 虽被官方宣传可省 50% Token，但外部开发者的早期独立测试结果好坏参半——代码图谱在大型跨模块重构中优势明显，但在小型仓库或高频变更代码上维护索引反而增加延迟。",
+        "15 款 Harness 横评覆盖了单任务解决成本、权限颗粒度、多模型切换、开源协议及 System Prompt 体积五大维度，印证了“精简上下文 + 强验证闭环”是压低成本的核心杠杆。",
+        "对构建自有 Agent 的团队来说，优先审计 Harness 的上下文截断策略和工具返回体积，往往比盲目更换更贵的基座模型收益更高。"
+      ],
+      "links": [
+        { "label": "SpannerCG 评测解析", "url": "https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/", "primary": true },
+        { "label": "15 款 Harness 横评", "url": "https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/" },
+        { "label": "Harness 原理拆解", "url": "https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" }
+      ]
+    }
+  ],
+  "ai_agent": [
+    {
+      "id": "ag-1",
+      "title": "自进化 Agent 泼冷水：无梯度改权重难提推理，EviMap 揭露 31.9% 的 Harness 修复实为“随机噪声”",
+      "category": "评测与研究",
+      "sub_tag": "Self-Improving · Evals",
+      "tag_color": "evals",
+      "tier": "primary",
+      "source_name": "HF Daily Papers · arXiv",
+      "published": "2026-12-30",
+      "what": "两篇高热论文同时对“自主进化 Agent”做了严格现实检验。HF 社区高赞论文《When Agents Can Rewrite Model Weights》（▲90）测试了编码 Agent 不依赖梯度直接修改模型权重的能力，发现其擅长修复格式控制、训练故障和架构重组，但难以真正提升推理能力——此前业界报道的 MATH-500 涨分很大程度上只是修掉了一个重复输出 Bug。另一篇新论文 EviMap 在 OfficeQA 上重测了 63 个看似成功的 Harness 修改，发现其中 23 个“原本全败”的用例在未修改的原 Harness 下重跑 6 次其实仍有 31.9% 平均通过率。",
+      "why_it_matters": "直接戳破当前 Agent 调优中最大的统计幻觉：单次跑通就以为改好了 Prompt 或工具逻辑，极易把 LLM 随机采样波动当成“自进化成果”，建立多次重复验证的证据记忆库（如 EviMap）是工程化的必经之路。",
+      "evolution": {
+        "thread_id": "agent-reliability-evals",
+        "thread": "生产级 Agent 可靠性、形式化护栏与真实评测",
+        "stage": "单次跑通幻觉 → 统计级证据记忆评测",
+        "timeline": [
+          { "when": "2026 H1–Q3", "event": "前情：“自进化 Agent / 自动改 Prompt 与权重”成为热门叙事，多篇研究宣称 Agent 自主修改可大幅拉高基准分。" },
+          { "when": "2026-12-30", "event": "今日纠偏：两篇独立研究同时指出无梯度改权重难提推理，且近三分之一所谓“修复成功”仅源于模型采样随机性。", "current": true }
+        ]
+      },
+      "metrics": ["HF ▲90", "原 Harness 隐含通过率 31.9%", "重测 63 组修复"],
+      "deep_notes": [
+        "权重编辑实验显示，GPT-6.3 在结构修复与格式控制任务中达到 95.6% 的高成功率，但跨入核心数学推理增强时迅速遭遇瓶颈。",
+        "EviMap 提出的解法是将每次 Prompt/工具/控制流改动的多轮统计证据沉淀为共享记忆，防止自优化 Agent 陷入过拟合单次失败样本的死循环。",
+        "实操建议：在构建企业级 Agent 评测流水线时，关键回归用例至少需要 pass@k / 多次采样统计，避免被“一锤子买卖”的调优结论误导。"
+      ],
+      "links": [
+        { "label": "权重改写论文 (HF)", "url": "https://huggingface.co/papers/2612.44245", "primary": true },
+        { "label": "EviMap (arXiv)", "url": "http://arxiv.org/abs/2612.48915v1" }
+      ]
+    },
+    {
+      "id": "ag-2",
+      "title": "多 Agent 安全与省 Token 新范式：ProtoGuard 引入形式化交互协议，工具调用“二次检查”时机被定量拆解",
+      "category": "AI Agent",
+      "sub_tag": "多 Agent 协议 · Tool Use",
+      "tag_color": "agent",
+      "tier": "primary",
+      "source_name": "arXiv cs.AI/CL",
+      "published": "2026-12-30",
+      "what": "针对多 Agent 编排容易出现死锁、决策未传递或过早执行的问题，新论文 ProtoGuard 提出仅靠工作流图（Workflow Graph）和输入输出类型校验远远不够，应将多 Agent 协作定义为“形式化交互协议”，打通静态合法性验证与运行时防偏离拦截。同期另一篇论文在 BFCL 和 τ-bench 上对 5 个开源模型做随机对照实验，定量研究了工具调用前让 Agent“再检查一眼（Second Look）”到底何时有效、该看什么信息。",
+      "why_it_matters": "随着 Multi-Agent 深入生产环境，工程痛点已从“能不能调通工具”变为“如何避免级联错误与无效自检烧光 Token”——形式化护栏与精准的检查点触发正成为 Agent Runtime 的标配能力。",
+      "evolution": {
+        "thread_id": "agent-reliability-evals",
+        "thread": "生产级 Agent 可靠性、形式化护栏与真实评测",
+        "stage": "工作流图编排 → 形式化协议验证 + 执行前断言",
+        "timeline": [
+          { "when": "2025–2026 H1", "event": "前情：LangGraph、CrewAI 等图编排框架普及，但运行期仍靠自然语言对话协调，死锁与抢跑频发。" },
+          { "when": "2026 Q3–Q4", "event": "近因：企业级 Agent 频繁曝出权限越界与不可逆误操作，行业急需可验证、可回滚的运行时护栏。" },
+          { "when": "2026-12-30", "event": "今日进展：ProtoGuard 将分布式形式化协议引入多 Agent，同日研究精准定位“首次出错前”为最佳二次检查窗口。", "current": true }
+        ]
+      },
+      "metrics": ["BFCL & τ-bench 实测", "防死锁/防抢跑", "降低无效反思开销"],
+      "deep_notes": [
+        "ProtoGuard 把分布式系统里的协议验证思想搬进 LLM 团队协作，相比靠 LLM 自己“多轮讨论对齐”，能大幅减少协议外废话 Token。",
+        "Pre-Execution Check 实验表明，“二次检查”在首次出错前介入收益最大；一旦 Agent 已经发生错误并进入错误状态，盲目反思往往徒增延迟而难以翻盘。",
+        "结合本周 arXiv 的《What Must an Agent Remember to Undo Its Work?》，可回滚（Undo）与执行前断言正在构成高风险 Agent 操作的双保险。"
+      ],
+      "links": [
+        { "label": "ProtoGuard 论文", "url": "http://arxiv.org/abs/2612.48936v1", "primary": true },
+        { "label": "Tool-Use 二次检查论文", "url": "http://arxiv.org/abs/2612.48948v1" },
+        { "label": "Agent Undo 论文", "url": "http://arxiv.org/abs/2612.48887v1" }
+      ]
+    },
+    {
+      "id": "ag-3",
+      "title": "多模态生态分化：阿里 Qwen Image 3.5 / Audio 4 登顶却转向闭源；三呆开源 MAGI-2 并推出“适配 Agent 导演”的 MAGI-2.5",
+      "category": "模型与技术",
+      "sub_tag": "多模态 · Agent 工具化",
+      "tag_color": "model",
+      "tier": "community",
+      "source_name": "Latent Space · Hugging Face · 硅星人",
+      "published": "2026-12-31",
+      "what": "阿里接连发布 Qwen Image 3.5（榜单第 3 图像模型）与 Qwen-Audio-4 语音三模型（登顶 #1 TTS），但引发海外开源社区强烈震动的是这两大系列此次不再开放权重。相反，三呆科技（Sand.ai）在开放 MAGI-2 基础权重与推理代码次日，火速推出 MAGI-2.5，核心升级除画质音频外，重点强化了复杂指令执行能力，专为让 Coding/创作 Agent 直接接管画布调用拍片、补拍与剪辑而设计。",
+      "why_it_matters": "两个强信号叠加：一是头部大厂在顶尖多模态变现压力下出现“核心旗舰收紧开源”苗头；二是视频/音画生成模型正从“人写 Prompt 抽卡”全面转向“供 Agent 编排调用的底层渲染 API”。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "全线开源吸粉 → 旗舰多模态商业收紧 + 生成模型 Agent 化",
+        "timeline": [
+          { "when": "2025–2026 H1", "event": "前情：阿里 Qwen 家族长期以全栈开源赢得全球开发者口碑，视频模型则主要围绕人类手工写 Prompt 抽卡竞争。" },
+          { "when": "2026-12-30", "event": "前一日：三呆科技率先开源 MAGI-2 基础权重与推理代码，引发开源视频生态热潮。" },
+          { "when": "2026-12-31", "event": "今日转向：Qwen 顶尖音图模型停发权重转向闭源 API；MAGI-2.5 明确转向适配 Codex 等 Agent 直接接管画布拍片。", "current": true }
+        ]
+      },
+      "metrics": ["Qwen Audio 4 #1 TTS", "Qwen 多模态未开源", "MAGI-2 权重已开源", "Agent 直接控画布"],
+      "deep_notes": [
+        "硅星人与爱范儿的实测均验证了由 Codex 等 Agent 直接充当导演、分镜并调用 MAGI-2.5 在 VidMuse 画布补拍剪辑的工作流，标志着内容生产进入 Agent-to-Model 协同阶段。",
+        "值得对比的是，HF Trending 榜上同日仍有大量高热开源权重涌现（包括 Qwen4-35B-A3B、Mistral NemoChonk-Nano-95B-A7B、智谱 GLM-5.4、面壁 MiniCPM-o-5.5），基础文本/MoE 开源竞争依然白热化。"
+      ],
+      "links": [
+        { "label": "AINews 解析 Qwen 闭源", "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/", "primary": true },
+        { "label": "MAGI-2 开源权重 (HF)", "url": "https://huggingface.co/sand-ai/MAGI-2" },
+        { "label": "Codex + MAGI-2.5 实测", "url": "https://www.huxiu.com/article/4918751.html?f=rss" }
+      ]
+    },
+    {
+      "id": "ag-4",
+      "title": "Personal Agent 入口全面交火：上下文是不是真护城河？Commure 用 5.15 亿美元医院系统给出垂直 Agent 答案",
+      "category": "工程实战",
+      "sub_tag": "Agent 产品壁垒",
+      "tag_color": "engineering",
+      "tier": "community",
+      "source_name": "划重点闭门会 · Latent Space",
+      "published": "2026-12-31",
+      "what": "2026 年末海内外大厂密集抢滩 Personal Agent 入口：海外 OpenAI 上线 Dots、xAI 推 Grok Bot、Meta 凭 Muse 重回牌桌；国内蚂蚁灵光、字节小豆、阿里千问 Go! 全面交火。北京一场汇聚 PA 负责人、Infra 架构师与投资人的闭门会聚焦“长期个人上下文能否构成创业公司护城河”展开激辩。另一边，医疗 AI 独角兽 Commure CTO 在 Latent Space 深度访谈中分享了截然不同的打法：背靠 General Catalyst 斥资 5.15 亿美元收购的真实医院体系作为试验田，让 AI Agent 深度接管医保计费与临床工作流。",
+      "why_it_matters": "对所有 Agent 创业者与产品经理的灵魂拷问：通用 C 端 Personal Agent 极易被掌握账号体系与 OS 入口的巨头收割，单纯囤积对话记忆并非稳固壁垒；真正的护城河在于“拥有真实业务系统与闭环数据飞轮”。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "AI 购物独立入口退潮 → Personal Agent 混战 vs 垂直重托管",
+        "timeline": [
+          { "when": "2026 年初", "event": "前情：阿里、字节率先掀起消费侧 AI 购物入口补贴大战，创业公司普遍寄望靠“个人记忆”建立壁垒。" },
+          { "when": "2026 下半年", "event": "转折：淘天陆续下架独立 AI 万能搜转攻商家 Agent；C 端纯套壳助手融资遇冷。" },
+          { "when": "2026-12-31", "event": "今日对照：中美巨头全面贴身肉搏 Personal Agent，而 Commure 用“收购实体医院 + 深度托管计费”跑出高壁垒垂直范本。", "current": true }
+        ]
+      },
+      "metrics": ["大厂 PA 入口混战", "$515M 真实医院试验田", "医疗计费 Agent 落地"],
+      "deep_notes": [
+        "消费侧 AI 购物的退潮也是旁证：雷锋网报道显示，阿里淘天已陆续下架独立 AI 万能搜入口并将能力收回搜索主链路，重心明显转向高 ROI 的“商家 Agent”。",
+        "Commure 案例揭示了垂直 B 端 Agent 的新商业范式——“AI-enabled Roll-up / 深度托管运营”，通过直接进入复杂合规流程赚取高粘性服务费，彻底摆脱套壳焦虑。"
+      ],
+      "links": [
+        { "label": "PA 闭门会八大争议", "url": "https://www.huxiu.com/article/4918760.html?f=rss", "primary": true },
+        { "label": "Commure 医疗 Agent 访谈", "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/" },
+        { "label": "AI 购物转向商家 Agent", "url": "https://www.leiphone.com/category/industrynews/06WppQbjfSCvVVQT.html" }
+      ]
+    }
+  ],
+  "embodied_ai": [
+    {
+      "id": "em-1",
+      "title": "小米发布通用基座 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0；英伟达研究员泼冷水：48% 顶会论文还在刷旧榜",
+      "category": "具身智能",
+      "sub_tag": "VLA 基座 · 评测打假",
+      "tag_color": "embodied",
+      "tier": "media",
+      "source_name": "量子位 · 雷锋网 · NVIDIA 研究员长文",
+      "published": "2026-12-31",
+      "has_demo": false,
+      "what": "年底国内具身基础模型密集开源/发布：12 月 30 日小米推出“真实场景开箱即用”的通用机器人基座模型 Xiaomi-Robotics-2 并预告开源；前一日智平方（AI² Robotics）发布并开源类脑具身大模型 AlphaBrain 2.0，称在 RoboDojo 与 RoboTwin 2.0 榜单刷新纪录且平均成功率大幅领先 GR00T N1.7。但就在同一时间，NVIDIA Seattle Robotics Lab 研究员 Moritz Reuss 复盘了 1,162 篇 ICLR 2027 机器人相关投稿（同比暴增 6–7 倍），尖锐指出其中 562 篇（高达 48%）仍在汇报已经高度饱和的 LIBERO 桌面仿真分数。",
+      "why_it_matters": "一边是国产具身基座快速开源拉低门槛，一边是学术界与商业宣传严重“应试化”——在 LIBERO 考到 98 分已无法证明真机泛化能力，2027 年评估具身模型必须紧盯真实非结构化场景成功率与长程恢复能力。",
+      "evolution": {
+        "thread_id": "embodied-vla-reality-check",
+        "thread": "具身智能 VLA 基座开源与评测泡沫出清",
+        "stage": "仿真刷分竞赛 → 真机泛化与净效评估",
+        "timeline": [
+          { "when": "2025–2026 H1", "event": "前情：LIBERO 桌面仿真基准成为 VLA 论文标配考卷，各家分数迅速卷至 95%–98% 饱和区。" },
+          { "when": "2026-12-16", "event": "标杆跃升：Physical Intelligence 发布 π1，展示实时观察意式浓缩萃取秒数并微调旋钮的闭环真机操作。" },
+          { "when": "2026-12-31", "event": "今日碰撞：小米/智平方连推开源通用基座，英伟达研究员用 1,162 篇顶会数据正式戳破“半数论文刷旧榜”泡沫。", "current": true }
+        ]
+      },
+      "metrics": ["ICLR 投稿 1,162 篇 (6–7×)", "48% 沉迷刷 LIBERO", "Xiaomi-Robotics-2 将开源", "AlphaBrain 2.0 开源"],
+      "deep_notes": [
+        "12 月中旬 Physical Intelligence 发布 π1 展示需要实时观察萃取秒数并微调旋钮的意式浓缩操作，代表真机闭环感知-动作反馈的新标杆。",
+        "同日 arXiv 推出的《Interject》协议直击 VLA 运行时评测痛点：量化衡量语言模型在执行中途纠偏到底有没有真正帮到冻结的 VLA 策略，避免把机器人原本能自恢复的成功错算成“大模型显灵”。",
+        "《AnthroVLA》等新工作也在重点解决真机动作卡顿、Action Chunk 间停顿与全身协调不连贯的顽疾。"
+      ],
+      "links": [
+        { "label": "英伟达研究员 1162 篇复盘", "url": "https://www.huxiu.com/article/4918771.html?f=rss", "primary": true },
+        { "label": "小米 Xiaomi-Robotics-2", "url": "https://www.qbitai.com/2026/12/520099.html" },
+        { "label": "智平方 AlphaBrain 2.0", "url": "https://www.leiphone.com/category/robot/QK9fQ6YMcoV3UQjM.html" },
+        { "label": "Interject 评测协议 (arXiv)", "url": "http://arxiv.org/abs/2612.48327v1" }
+      ]
+    },
+    {
+      "id": "em-2",
+      "title": "具身仿真与世界模型提速：高德推全链路 ABot-Sim 0、字节推 SeedWorld 1.0，QMimic 单卡数分钟训完 10 万种人形动作",
+      "category": "具身智能",
+      "sub_tag": "仿真引擎 · 世界模型",
+      "tag_color": "embodied",
+      "tier": "primary",
+      "source_name": "量子位 · arXiv cs.RO",
+      "published": "2026-12-30",
+      "has_demo": false,
+      "what": "破解具身数据稀缺的基础设施正在全面提速：阿里旗下高德正式发布具身仿真平台 ABot-Sim 0，打通仿真训练全链路并实现真机补拣货成功率超 90%；字节 Seed 团队推出世界模型 SeedWorld 1.0 Preview。学术前沿方面，arXiv 新发两项重磅突破：Dual-Sim 将物理引擎与生成式视频世界模型互锁，解决长程生成动作漂移与跨本体微调难题；ETH/Raffaello D'Andrea 团队的 QMimic 证明无需世界模型或可微仿真器，仅靠无模型离线强化学习（扩展 HE-FastSAC）即可在单张 GPU 上数分钟内训练出跟踪超 10 万种人形动作的单一策略。",
+      "why_it_matters": "过去制约具身智能的“遥操作采数太贵 + 仿真 Sim2Real 鸿沟 + 视频世界模型不守物理规律”三大痛点，正通过“物理-生成双锁仿真”与极速无模型 RL 协同破冰。",
+      "evolution": {
+        "thread_id": "embodied-sim-worldmodel",
+        "thread": "具身数据破局：物理-生成混合仿真与世界模型",
+        "stage": "遥操作采数瓶颈 → 物理-生成双锁仿真 + 极速 RL",
+        "timeline": [
+          { "when": "2025–2026 H1", "event": "前情：遥操作真机数据极度昂贵，而纯物理仿真视觉泛化差、纯视频世界模型则容易违背物理规律产生漂移。" },
+          { "when": "2026 Q3", "event": "基础铺垫：Isaac Lab v3、Genesis、LeRobot 生态成熟，推动行业转向“虚拟闭环大规模合成轨迹”。" },
+          { "when": "2026-12-30", "event": "今日突破：高德 ABot-Sim 0 真机拣货破 90%、字节推 SeedWorld 1.0，Dual-Sim 与 QMimic 同步击穿漂移与算力门槛。", "current": true }
+        ]
+      },
+      "metrics": ["ABot-Sim 真机拣货 >90%", "单卡数分钟 10 万+ 动作", "SeedWorld 1.0 Preview", "Dual-Sim 防漂移"],
+      "deep_notes": [
+        "QMimic 的工程意义极强：大幅简化了人形机器人底层全身运动跟踪（Whole-Body Control）的训练复杂度，不再强依赖脆弱的可微仿真器梯度回传。",
+        "另一篇高价值论文《Beyond Raw Simulation FPS》提醒业界：在 8×A800 节点跑布料/柔体物理仿真时，瓶颈往往已不是 GPU 帧率，而是物理状态落盘存储与压缩吞吐。",
+        "同日由 Chelsea Finn、Yilun Du 参与的《MEMI》也在探索反向工程“机器人到底该记住什么”，直击长程具身任务的记忆瓶颈。"
+      ],
+      "links": [
+        { "label": "高德 ABot-Sim 0", "url": "https://www.qbitai.com/2026/12/520106.html", "primary": true },
+        { "label": "QMimic (arXiv)", "url": "http://arxiv.org/abs/2612.49114v1" },
+        { "label": "Dual-Sim (arXiv)", "url": "http://arxiv.org/abs/2612.48815v1" },
+        { "label": "MEMI 具身记忆 (arXiv)", "url": "http://arxiv.org/abs/2612.48606v1" }
+      ]
+    },
+    {
+      "id": "em-3",
+      "title": "“90% 的 Demo 无法交付”：Anyware Robotics 拆解 99.9% 工业落地引擎；自变量联手云深处进驻电网实战",
+      "category": "具身智能",
+      "sub_tag": "商业落地 · 大脑本体分工",
+      "tag_color": "embodied",
+      "tier": "media",
+      "source_name": "The Robot Report · 虎嗅 · TechCrunch",
+      "published": "2026-12-30",
+      "has_demo": false,
+      "what": "具身商业化正在进入“算财务账”的深水区。The Robot Report 深度拆解了 Anyware Robotics 如何将基础模型与 Instinct 记忆模块、Pixmo 硬件结合，攻克从“90% 成功率的惊艳 Demo”跨越到“99.9% 工业级可靠交付”的部署引擎。国内方面，原本各自强调全栈自研的具身大模型公司「自变量」与四足本体龙头「云深处」罕见联手，推出联合机器人 Quanxta Q1 并已进驻浙江省电力科学研究院实测，可执行巡检及开柜门、按按钮、拧旋钮等精细运维操作。同时小鹏 CEO 何小鹏接受 TechCrunch 采访时预言，三四年内小鹏人形机器人业务利润有望超过汽车业务。",
+      "why_it_matters": "自变量×云深处的合作释放出强烈行业信号：2026 年底“每家都从头造本体+训大脑”的狂热开始退潮，具备精细操作大脑与成熟运动控制本体的企业走向务实分工，先在电力、物流等高确定性工位跑通商业闭环。",
+      "evolution": {
+        "thread_id": "embodied-commercial-infra",
+        "thread": "具身商业化分工与物理 AI 底层基础设施重估",
+        "stage": "全栈卷样机 → 大脑/本体专业分工进真实工位",
+        "timeline": [
+          { "when": "2025–2026 H1", "event": "前情：具身初创几乎一律标榜“大模型+本体全栈自研”，融资故事侧重舞台空翻与实验室演示。" },
+          { "when": "2026-12 下旬", "event": "前奏：云深处刚发布自研导航 DeepNav，自变量刚官宣对外输出模型服务，双方同时意识到重复造轮子效率过低。" },
+          { "when": "2026-12-30", "event": "今日合流：自变量×云深处联合落地电网实测，Anyware 揭秘 90%→99.9% 工业交付鸿沟，分工时代正式开启。", "current": true }
+        ]
+      },
+      "metrics": ["90% Demo → 99.9% 工业交付", "Quanxta Q1 电网实测", "小鹏预期 3–4 年利润超汽车"],
+      "deep_notes": [
+        "国内智东西同日发布的《对话前华为具身 1 号员工》也印证了类似判断：硬件本体量产与可靠性门槛远超预期，而通用大模型能力持续外溢正在加速重塑“具身大脑”的边界。",
+        "2026 年前三季度全球人形机器人出货量已突破 3.8 万台，行业核心考核指标已从“能跳舞/能叠衣”切换为“故障间隔时间、运维损耗与回本周期”。"
+      ],
+      "links": [
+        { "label": "Anyware 工业部署引擎", "url": "https://www.therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai/", "primary": true },
+        { "label": "自变量×云深处合作拆解", "url": "https://www.huxiu.com/article/4918738.html?f=rss" },
+        { "label": "何小鹏 TechCrunch 访谈", "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "pr-1",
+      "name": "cursor/plugins",
+      "title": "Cursor 官方插件规范与插件仓库登顶日榜",
+      "domain_tag": "AI Agent",
+      "tag_color": "project",
+      "tier": "primary",
+      "stars_badge": "★2,574 今日飙升",
+      "stack": "Spec · Coding Agent",
+      "what": "头部编码 Agent 平台 Cursor 正式开源其插件规范与官方插件集合，单日斩获 2,574 Star 强势霸榜 GitHub Trending，为团队沉淀可复用、可分发的 Agent 能力包提供了标准形态。",
+      "why_it_matters": "配合同日霸榜的 `obra/superpowers`（+541）与 `mattpocock/skills`（+1,689），Coding Agent 正从“个人折腾系统提示词”全面步入标准化 Skills / Plugins 生态分发期。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "散装 Prompt → 标准化 Skills / Plugins 分发"
+      },
+      "deep_notes": [
+        "同日 GitHub 热门还包括反检测 Agent 专用浏览器运行时 `yushui2022/Moltskin-Browser`（+520 Stars，支持 Claude/Codex/MCP 隔离配置）与自主红队黑客 Agent `BitterSecurity/Decepticon`（+2,052 Stars）。",
+        "建议做团队 AI 工程基建的开发者重点参考其插件声明格式，与 MCP / Skills 体系做好解耦设计。"
+      ],
+      "links": [
+        { "label": "GitHub 仓库", "url": "https://github.com/cursor/plugins", "primary": true },
+        { "label": "Moltskin-Browser", "url": "https://github.com/yushui2022/Moltskin-Browser" }
+      ]
+    },
+    {
+      "id": "pr-2",
+      "name": "Taichu-AI/ZDTaichu5.1-4B",
+      "title": "4B 轻量级物理世界理解与长程具身动作开源基座",
+      "domain_tag": "具身智能",
+      "tag_color": "embodied",
+      "tier": "primary",
+      "stars_badge": "★3,523 · 14天新建",
+      "stack": "Python · Apache-2.0",
+      "what": "紫东太初团队两周内新建并开源的多模态具身基座模型，仅以 4B 参数体量聚焦物理世界理解与长程具身动作规划，采用友好的 Apache-2.0 商用开源协议，短时间内收获超 3,500 Star。",
+      "why_it_matters": "机器人本体对端侧算力与低延迟极其敏感，4B 级轻量可商用具身基座让中小团队和高校实验室无需昂贵集群就能在真实边缘硬件上跑通完整 VLA 闭环。",
+      "evolution": {
+        "thread_id": "embodied-vla-reality-check",
+        "thread": "具身智能 VLA 基座开源与评测泡沫出清",
+        "stage": "云端大模型试水 → 4B 端侧可商用开源 VLA"
+      },
+      "deep_notes": [
+        "Apache-2.0 协议对机器人整机厂商非常友好，可直接嵌入商业产品二次微调。",
+        "值得与刚更新至 v0.7.1 的 Hugging Face `lerobot` 以及 v3.1.0 的 `IsaacLab` 组合测试端到端真机部署表现。"
+      ],
+      "links": [
+        { "label": "GitHub 仓库", "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B", "primary": true }
+      ]
+    },
+    {
+      "id": "pr-3",
+      "name": "erfanzar/inferrax",
+      "title": "Rust + Metal 4.1 推理引擎：23GB 内存跑 95B MoE",
+      "domain_tag": "AI Infra",
+      "tag_color": "project",
+      "tier": "primary",
+      "stars_badge": "★1,141 · 14天新建",
+      "stack": "Rust · Metal 4.1 · MIT",
+      "what": "专为 Apple Silicon 打造的独立 Rust + Metal 4.1 大模型推理与服务引擎，主打极致内存压缩与统一内存利用率，宣称仅需约 23 GiB 内存即可在 Mac 本机流畅运行 95B 参数量级 MoE 模型（如刚登顶 HF 的 Mistral NemoChonk-Nano-95B-A7B）。",
+      "why_it_matters": "本地化、隐私敏感的个人 AI Agent 一直受限于端侧模型智力上限；当 32GB 内存的 Mac 就能本地承载近百 B 级 MoE 模型，端侧常驻 Agent 的可用性将迎来质变。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "端侧 7B 玩具模型 → 消费级 Mac 承载近百 B MoE"
+      },
+      "deep_notes": [
+        "完全独立于 llama.cpp 体系，用纯 Rust 直接面向 Metal 4.1 优化，MIT 协议方便二次集成进本地 Agent Runtime。",
+        "同期 HF Trending 榜上 Mistral `NemoChonk-Nano-95B-A7B`（仅激活 7B）与 `Qwen4-35B-A3B`（仅激活 3B）的爆发，证明“大总参 + 小激活 MoE”正是端侧推理引擎的绝配。"
+      ],
+      "links": [
+        { "label": "GitHub 仓库", "url": "https://github.com/erfanzar/inferrax", "primary": true },
+        { "label": "95B MoE 适配模型", "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" }
+      ]
+    }
+  ],
+  "industry": [
+    {
+      "id": "in-1",
+      "title": "物理 AI 资本转向底层：灵境智源半年再获数亿元造原生芯片，蚂蚁灵波 60 亿元 A 轮收官 2026",
+      "sub_tag": "融资 · 物理 AI 基础设施",
+      "tag_color": "industry",
+      "tier": "media",
+      "source_name": "雷锋网 · The Robot Report",
+      "published": "2026-12-31",
+      "what": "专注“物理 AI 原生计算与控制芯片”的初创公司上海灵境智源宣布连获数亿元 Pre-A 及 A 轮融资（国投先导、国富融通分别领投，经纬创投追投），距其 7 月超亿元天使轮不足半年。与此同时，蚂蚁集团旗下具身公司蚂蚁灵波刚完成 60 亿元超大体量 A 轮融资，The Robot Report 盘点显示 2026 全年全球已有 10 笔机器人领域单笔融资突破 10 亿美元（含 Physical Intelligence、NEURA Robotics 等）。",
+      "why_it_matters": "一级市场对“纯拼装样机、卷空翻参数”的本体故事明显降温，大资金正一边向极少数头部平台集中，一边重仓押注专用芯片、控制器与仿真底座等上游“卖水人”。",
+      "evolution": {
+        "thread_id": "embodied-commercial-infra",
+        "thread": "具身商业化分工与物理 AI 底层基础设施重估",
+        "stage": "本体百花齐放 → 头部极度集中 + 上游芯片重估"
+      },
+      "deep_notes": [
+        "同日国内具身制鞋机器人厂商中科慧灵亦宣布获数千万元 A3 轮（鼎晖百孚独家投资），披露 2026 在手工业订单超 4 亿元，再次印证“真实订单与财务闭环”已成为年底融资硬门槛。",
+        "灵境智源切入的是传统 GPU 算力与机器人高实时低功耗运控之间的架构空白，若能打通 VLA 推理与实时伺服控制，商业壁垒高于通用本体。"
+      ],
+      "links": [
+        { "label": "灵境智源融资报道", "url": "https://www.leiphone.com/category/industrynews/VpYhgtBkVLgHglpc.html", "primary": true },
+        { "label": "2026 十大 $1B+ 机器人融资", "url": "https://www.therobotreport.com/10-robotics-funding-deals-worth-more-than-1b-in-2026/" }
+      ]
+    },
+    {
+      "id": "in-2",
+      "title": "巨头年终暗战：腾讯全员信押注 WorkBuddy 与 100T 日调用；Grok5 开启工程内测，GPT-6.3 遭降智质疑",
+      "sub_tag": "大厂战略 · 社区口碑",
+      "tag_color": "evals",
+      "tier": "media",
+      "source_name": "AIbase · NYT · Hacker News",
+      "published": "2026-12-31",
+      "what": "12 月 31 日腾讯总办发布新年全员信，披露自研 Hy 模型日调用量已突破 100T Token、ToB 办公产品 WorkBuddy 领跑行业，并明确要求所有核心业务全面转向 AI 创业。海外方面，马斯克宣布 SpaceXSI 新一代模型命名为 Grok5 并已向特定客户小范围开放测试，称其在特斯拉与 SpaceX 真实工程基准上超越现有公开模型；但同时《纽约时报》爆料 SpaceX 团队曾秘密借 Claude 训练 Grok（HN 冲上 500 赞），另有开发者发视频对比质疑 OpenAI GPT-6.3 Astra 仅隔 12 天便出现明显“暗中降智”。",
+      "why_it_matters": "大厂正在把 AI Agent 升级为公司级核心战役，但对开发者而言，闭源模型可能存在的“无预警性能漂移”与隐私合规诉讼（Anthropic 同日亦在 HN 遭遇桌面端隐私集体诉讼讨论）意味着多模型容灾与自有回归评测必不可少。",
+      "evolution": {
+        "thread_id": "agent-reliability-evals",
+        "thread": "生产级 Agent 可靠性、形式化护栏与真实评测",
+        "stage": "单闭源 API 绑定 → 多模型容灾 + 持续回归监控"
+      },
+      "deep_notes": [
+        "微软 Office 负责人同日强硬回怼称 ChatGPT/Claude 原生办公套件仍是“玩具”，强调微软的护城河在于企业权限、合规体系与既有工作流——这也正是腾讯 WorkBuddy 等 ToB Agent 必须正面翻越的大山。",
+        "如果业务深度绑定单一闭源 API，建议将关键 Prompt 纳入每日自动化 Eval 监控，第一时间发现隐性路由降级或能力衰减。"
+      ],
+      "links": [
+        { "label": "腾讯总办全员信", "url": "https://www.aibase.com/news/43208", "primary": true },
+        { "label": "Grok5 小范围测试", "url": "https://www.aibase.com/news/43204" },
+        { "label": "GPT-6.3 疑似降智对比", "url": "https://www.aibase.com/news/43196" },
+        { "label": "NYT: SpaceX 与 Claude (HN 500★)", "url": "https://news.ycombinator.com/item?id=51121955" }
+      ]
+    },
+    {
+      "id": "in-3",
+      "title": "慢变量雷达：AI 耗电飙升逼美能源部叫停燃煤电厂退役；字节辟谣 Seedance 用国产算力推理及 45 亿 ARR",
+      "sub_tag": "算力与能源慢变量",
+      "tag_color": "industry",
+      "tier": "media",
+      "source_name": "AIbase 快讯 · 晚点 LatePost",
+      "published": "2026-12-31",
+      "what": "面对 AI 数据中心用电量失控式飙升，美国能源部动用紧急权力叫停明尼苏达州等地老旧燃煤电厂退役计划，多州拉响电网容量警报。国内算力侧同样传出关键澄清：针对此前《晚点》报道称字节视频模型 Seedance 下半年 ARR 逼近 45 亿美元且近期增速放缓、3.0 将强化 Agent 能力，豆包公关负责人 12 月 30 日晚正式否认 45 亿 ARR 传闻，并称近期新获取的国产算力并未用于 Seedance 推理，推理目前仍主要由老旧芯片承担。",
+      "why_it_matters": "电力供给与高性价比推理芯片的可得性，正在成为比算法创新更刚性的物理天花板——尤其在视频生成与长程 Agent 并发调用量突破百 T Token 级之后，推理成本与能耗直接决定商业模式能不能算平账。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "算力军备竞赛 → 电力与推理成本硬约束"
+      },
+      "deep_notes": [
+        "算力与能源约束也直接解释了为什么今天 Kimi K3.2 Flash（降本 64%）、Google SpannerCG（砍 Token 50%）以及本地 23GB 跑 95B MoE 的 `inferrax` 会同步成为焦点——“极致算力效率”已成全行业头号命题。"
+      ],
+      "links": [
+        { "label": "美能源部电网警报", "url": "https://www.aibase.com/news/43207", "primary": true },
+        { "label": "字节回应 Seedance 算力与 ARR", "url": "https://www.aibase.com/news/43206" },
+        { "label": "晚点：Seedance 3.0 强化 Agent", "url": "https://www.latepost.com/news/dj_detail/3893/" }
+      ]
+    }
+  ],
+  "trend_pulse": {
+    "keywords": [
+      "Agent Harness 成本优化",
+      "异构多 Agent 编排",
+      "具身评测泡沫反思",
+      "物理-生成混合仿真",
+      "物理 AI 底层基础设施",
+      "端侧 MoE 推理"
+    ],
+    "narrative": "纵观今日 15 条精选信号，AI Agent 与具身智能不约而同进入“挤水分、拼工程、算实账”的成年礼：Agent 侧正通过 Planner+Flash 异构编排、MCP 代码图谱与形式化协议压低推理账单并消除随机幻觉；具身侧则从刷爆 LIBERO 旧榜的狂欢回归到混合仿真、大脑/本体务实分工与原生计算芯片基建。以下 6 条核心演化主线已沉淀至本地持久化账本，未来每日进展将持续自动串联成线。"
+  }
+}

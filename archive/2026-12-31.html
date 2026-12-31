@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-mode="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontier Pulse #1 · 2026-12-31 | AI &amp; 具身前沿日报</title>
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F0EEE8;
+      --bg-hover: #EAE7DF;
+      --border: #E5E2D9;
+      --border-strong: #D4CFC2;
+      --text: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --shadow-lg: 0 18px 44px rgba(24, 24, 27, 0.12);
+
+      --c-agent: #4338CA;
+      --c-agent-bg: rgba(67, 56, 202, 0.08);
+      --c-model: #7C3AED;
+      --c-model-bg: rgba(124, 58, 237, 0.08);
+      --c-engineering: #B45309;
+      --c-engineering-bg: rgba(180, 83, 9, 0.09);
+      --c-evals: #BE123C;
+      --c-evals-bg: rgba(190, 18, 60, 0.08);
+      --c-embodied: #0F766E;
+      --c-embodied-bg: rgba(15, 118, 110, 0.09);
+      --c-project: #0369A1;
+      --c-project-bg: rgba(3, 105, 161, 0.08);
+      --c-industry: #475569;
+      --c-industry-bg: rgba(71, 85, 105, 0.09);
+
+      --callout-bg: #F5F6FA;
+      --callout-border: #4338CA;
+      --hero-bg: linear-gradient(135deg, #FFFFFF 0%, #F4F5FB 55%, #F2FAF8 100%);
+      --glass: rgba(247, 246, 242, 0.90);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0D11;
+      --bg-elevated: #131720;
+      --bg-subtle: #1A1F2B;
+      --bg-hover: #212838;
+      --border: #232A38;
+      --border-strong: #313B4F;
+      --text: #F3F4F6;
+      --text-secondary: #B4BCCB;
+      --text-muted: #7C8599;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.58);
+
+      --c-agent: #818CF8;
+      --c-agent-bg: rgba(129, 140, 248, 0.14);
+      --c-model: #A78BFA;
+      --c-model-bg: rgba(167, 139, 250, 0.14);
+      --c-engineering: #FBBF24;
+      --c-engineering-bg: rgba(251, 191, 36, 0.14);
+      --c-evals: #FB7185;
+      --c-evals-bg: rgba(251, 113, 133, 0.14);
+      --c-embodied: #2DD4BF;
+      --c-embodied-bg: rgba(45, 212, 191, 0.14);
+      --c-project: #38BDF8;
+      --c-project-bg: rgba(56, 189, 248, 0.14);
+      --c-industry: #94A3B8;
+      --c-industry-bg: rgba(148, 163, 184, 0.14);
+
+      --callout-bg: rgba(129, 140, 248, 0.08);
+      --callout-border: #818CF8;
+      --hero-bg: linear-gradient(135deg, #131720 0%, #151A2C 55%, #102022 100%);
+      --glass: rgba(11, 13, 17, 0.88);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Top sticky nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #4338CA 0%, #0F766E 100%);
+      display: grid; place-items: center; color: #fff;
+      font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); line-height: 1.2; }
+
+    .nav-center { display: flex; align-items: center; gap: 6px; }
+    .date-nav {
+      display: inline-flex; align-items: center;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; box-shadow: var(--shadow-sm);
+    }
+    .date-nav-btn {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center; color: var(--text-secondary);
+      transition: background 0.15s; font-size: 14px;
+    }
+    .date-nav-btn:hover:not(.disabled) { background: var(--bg-subtle); color: var(--text); }
+    .date-nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+    .date-pill {
+      padding: 2px 10px; font-family: var(--font-mono); font-size: 12.5px;
+      font-weight: 600; color: var(--text); display: inline-flex; align-items: center; gap: 6px;
+    }
+    .issue-tag {
+      font-size: 11px; color: var(--c-agent); background: var(--c-agent-bg);
+      padding: 1px 6px; border-radius: 999px;
+    }
+
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
+    .segmented {
+      display: inline-flex; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 9px; padding: 2px;
+    }
+    .seg-btn {
+      padding: 4px 10px; font-size: 12px; font-weight: 500;
+      color: var(--text-secondary); border-radius: 7px; transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--bg-elevated); color: var(--text);
+      box-shadow: var(--shadow-sm); font-weight: 600;
+    }
+    .icon-btn {
+      height: 32px; padding: 0 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg-elevated);
+      color: var(--text-secondary); font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--bg-subtle); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 22px 20px 0; }
+
+    /* Coverage bar */
+    .coverage-wrap {
+      border-radius: var(--radius-md); background: var(--bg-elevated);
+      border: 1px solid var(--border); margin-bottom: 18px;
+      font-size: 12.5px; color: var(--text-secondary);
+      overflow: hidden;
+    }
+    .coverage-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; padding: 9px 14px;
+    }
+    .cov-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cov-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #10B981; display: inline-block; margin-right: 5px;
+    }
+    .cov-dot.warn { background: #F59E0B; }
+    .cov-dot.err { background: #EF4444; }
+    .cov-mono { font-family: var(--font-mono); font-size: 12px; color: var(--text); font-weight: 600; }
+    .audit-details {
+      border-top: 1px dashed var(--border);
+      background: var(--bg-subtle);
+    }
+    .audit-details summary {
+      cursor: pointer; list-style: none; padding: 7px 14px;
+      font-size: 12px; font-weight: 600; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      user-select: none;
+    }
+    .audit-details summary::-webkit-details-marker { display: none; }
+    .audit-details summary::after { content: "查看逐源校验明细 ▾"; color: var(--c-agent); font-weight: 600; }
+    .audit-details[open] summary::after { content: "收起校验明细 ▴"; }
+    .audit-grid {
+      padding: 10px 14px 14px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+    .audit-item {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 12px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .audit-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-weight: 600; color: var(--text);
+    }
+    .audit-badge {
+      font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .audit-ok { background: rgba(16, 185, 129, 0.14); color: #059669; }
+    .audit-stale { background: rgba(245, 158, 11, 0.14); color: #B45309; }
+    .audit-err { background: rgba(239, 68, 68, 0.14); color: #DC2626; }
+    [data-theme="dark"] .audit-ok { color: #34D399; }
+    [data-theme="dark"] .audit-stale { color: #FBBF24; }
+    [data-theme="dark"] .audit-err { color: #F87171; }
+    .audit-sample {
+      font-size: 11.5px; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Hero executive radar */
+    .hero {
+      background: var(--hero-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px 26px 22px;
+      box-shadow: var(--shadow-sm); margin-bottom: 20px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-agent);
+    }
+    .hero-thesis {
+      font-size: 20px; font-weight: 700; line-height: 1.48;
+      letter-spacing: -0.015em; color: var(--text); margin-bottom: 16px;
+    }
+    .key-numbers {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 9px; margin-bottom: 16px;
+    }
+    .kn-tile {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .kn-val {
+      font-family: var(--font-mono); font-size: 20px; font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.15;
+    }
+    .kn-val.tone-agent { color: var(--c-agent); }
+    .kn-val.tone-engineering { color: var(--c-engineering); }
+    .kn-val.tone-embodied { color: var(--c-embodied); }
+    .kn-val.tone-industry { color: var(--c-industry); }
+    .kn-val.tone-project { color: var(--c-project); }
+    .kn-val.tone-evals { color: var(--c-evals); }
+    .kn-val.tone-model { color: var(--c-model); }
+    .kn-lbl { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
+
+    .exec-pillars {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .pillar-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-top: 3px solid var(--c-agent); border-radius: var(--radius-md);
+      padding: 13px 15px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .pillar-card.tone-embodied { border-top-color: var(--c-embodied); }
+    .pillar-card.tone-industry { border-top-color: var(--c-industry); }
+    .pillar-card.tone-engineering { border-top-color: var(--c-engineering); }
+    .pillar-title { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .pillar-body { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+    .top3-label {
+      font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+      letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .top3-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+    }
+    .top3-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 13px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .top3-card:hover {
+      transform: translateY(-2px); border-color: var(--border-strong); box-shadow: var(--shadow-md);
+    }
+    .top3-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 600;
+    }
+    .top3-num { font-family: var(--font-mono); color: var(--text-muted); font-size: 11px; }
+    .top3-text { font-size: 13.5px; line-height: 1.5; color: var(--text); font-weight: 600; }
+    .top3-why {
+      font-size: 12px; color: var(--text-muted); padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Filter & Search Bar */
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 22px; padding: 10px 0 4px;
+    }
+    .filter-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+      color: var(--text-secondary); background: var(--bg-elevated);
+      border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-cnt { font-family: var(--font-mono); font-size: 11px; opacity: 0.72; }
+    .search-box { position: relative; min-width: 220px; flex: 0 1 260px; }
+    .search-input {
+      width: 100%; height: 34px; padding: 0 32px 0 32px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text);
+      font-size: 13px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus { border-color: var(--c-agent); box-shadow: 0 0 0 3px var(--c-agent-bg); }
+    .search-icon {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      font-size: 13px; color: var(--text-muted); pointer-events: none;
+    }
+    .search-kbd {
+      position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-mono); font-size: 10.5px; padding: 1px 5px; border-radius: 4px;
+      background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    /* Section Headings */
+    .section { margin-bottom: 30px; }
+    .section-header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+    .section-desc { font-size: 12.5px; color: var(--text-muted); }
+
+    .card-stack { display: flex; flex-direction: column; gap: 14px; }
+    .two-col-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+
+    /* News Card */
+    .card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s, box-shadow 0.18s; scroll-margin-top: 84px;
+    }
+    .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .card.deep-dive { border-left: 4px solid var(--c-agent); }
+    .card.embodied-card { border-left: 4px solid var(--c-embodied); }
+    .card:target, .card.flash-highlight { animation: highlightPulse 1.4s ease; }
+    @keyframes highlightPulse {
+      0% { box-shadow: 0 0 0 4px var(--c-agent-bg); border-color: var(--c-agent); }
+      100% { box-shadow: var(--shadow-sm); }
+    }
+
+    .card-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 9px;
+    }
+    .meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .meta-right { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+
+    .tag { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .tag-agent { color: var(--c-agent); background: var(--c-agent-bg); }
+    .tag-model { color: var(--c-model); background: var(--c-model-bg); }
+    .tag-engineering { color: var(--c-engineering); background: var(--c-engineering-bg); }
+    .tag-evals { color: var(--c-evals); background: var(--c-evals-bg); }
+    .tag-embodied { color: var(--c-embodied); background: var(--c-embodied-bg); }
+    .tag-project { color: var(--c-project); background: var(--c-project-bg); }
+    .tag-industry { color: var(--c-industry); background: var(--c-industry-bg); }
+
+    .sub-tag {
+      font-size: 11.5px; color: var(--text-muted); background: var(--bg-subtle);
+      padding: 2px 8px; border-radius: 6px; font-weight: 500;
+    }
+    .tier-badge {
+      font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+      border: 1px solid var(--border); color: var(--text-secondary);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .tier-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    .tier-primary .tier-dot { background: #EF4444; }
+    .tier-community .tier-dot { background: #F59E0B; }
+    .tier-media .tier-dot { background: #3B82F6; }
+
+    .bookmark-btn {
+      width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center;
+      color: var(--text-muted); transition: all 0.15s; font-size: 15px;
+    }
+    .bookmark-btn:hover { background: var(--bg-subtle); color: #F59E0B; }
+    .bookmark-btn.saved { color: #F59E0B; }
+
+    .card-title { font-size: 16.5px; font-weight: 700; line-height: 1.42; letter-spacing: -0.01em; color: var(--text); margin-bottom: 10px; }
+    .repo-name { font-family: var(--font-mono); font-size: 14px; color: var(--c-project); font-weight: 700; margin-right: 8px; }
+    .stars-badge {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      color: #B45309; background: rgba(245, 158, 11, 0.13); padding: 2px 8px; border-radius: 999px;
+    }
+    [data-theme="dark"] .stars-badge { color: #FBBF24; }
+
+    .card-what { color: var(--text-secondary); font-size: 14.5px; line-height: 1.7; margin-bottom: 12px; }
+    .card-what strong.lbl { color: var(--text); font-weight: 600; margin-right: 4px; }
+
+    .callout {
+      background: var(--callout-bg); border-left: 3px solid var(--callout-border);
+      border-radius: 0 9px 9px 0; padding: 10px 14px; margin-bottom: 12px;
+      font-size: 14px; line-height: 1.62; color: var(--text);
+    }
+    .callout.embodied-callout { border-left-color: var(--c-embodied); background: var(--c-embodied-bg); }
+    .callout-lbl {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.03em; color: var(--c-agent); margin-right: 6px;
+    }
+    .callout.embodied-callout .callout-lbl { color: var(--c-embodied); }
+
+    /* Per-card Evolution Timeline */
+    .evo-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 13px; margin-bottom: 12px;
+    }
+    .evo-head {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: 12px; margin-bottom: 2px;
+    }
+    .evo-box:has(.evo-timeline) .evo-head { margin-bottom: 8px; }
+    .evo-thread-link { font-weight: 700; color: var(--text); font-size: 12px; }
+    a.evo-thread-link:hover { color: var(--c-agent); text-decoration: underline; }
+    .evo-stage {
+      font-size: 11.5px; color: var(--c-agent); background: var(--c-agent-bg);
+      padding: 1px 8px; border-radius: 999px; font-weight: 600;
+    }
+    .evo-rel-wrap { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .evo-arch-link {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 1px 7px; border-radius: 6px; border: 1px solid var(--border-strong);
+      background: var(--bg-elevated); color: var(--text-secondary);
+    }
+    .evo-arch-link:hover { border-color: var(--c-agent); color: var(--c-agent); }
+
+    .evo-timeline {
+      list-style: none; position: relative; padding-left: 16px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .evo-timeline::before {
+      content: ""; position: absolute; left: 4px; top: 7px; bottom: 7px;
+      width: 1.5px; background: var(--border-strong);
+    }
+    .evo-node {
+      position: relative; font-size: 12.5px; line-height: 1.55;
+      color: var(--text-secondary); display: flex; align-items: baseline; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .evo-dot {
+      position: absolute; left: -15px; top: 6px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--text-muted); border: 1.5px solid var(--bg);
+    }
+    .evo-node.current { color: var(--text); font-weight: 500; }
+    .evo-node.current .evo-dot {
+      background: var(--c-agent); box-shadow: 0 0 0 3px var(--c-agent-bg);
+    }
+    .evo-when {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      color: var(--text-muted); background: var(--bg-subtle);
+      padding: 0 6px; border-radius: 4px; flex-shrink: 0;
+    }
+    .evo-node.current .evo-when { color: var(--c-agent); background: var(--c-agent-bg); }
+    .evo-event { flex: 1; min-width: 180px; }
+
+    /* Storyline Evolution Tracker */
+    .storyline-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px; margin-top: 16px;
+    }
+    .story-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 15px 17px;
+      scroll-margin-top: 84px;
+    }
+    .story-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .story-title { font-size: 14.5px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .story-summary { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 11px; }
+
+    .metrics-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .metric-chip {
+      font-family: var(--font-mono); font-size: 11.5px; padding: 3px 8px; border-radius: 6px;
+      background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border);
+    }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .links-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 500;
+      padding: 4px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg-subtle); color: var(--text); transition: all 0.15s;
+    }
+    .link-btn:hover { border-color: var(--c-agent); color: var(--c-agent); background: var(--c-agent-bg); }
+    .link-btn.primary { background: var(--c-agent-bg); border-color: transparent; color: var(--c-agent); font-weight: 600; }
+    .link-btn.demo-btn { background: var(--c-embodied-bg); border-color: transparent; color: var(--c-embodied); font-weight: 600; }
+
+    /* Native <details> deep-dive (works even with ZERO JS!) */
+    .deep-details { margin-top: 10px; }
+    .deep-details summary.expand-btn {
+      list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12.5px; font-weight: 600; color: var(--text-secondary);
+      padding: 4px 10px; border-radius: 7px; background: var(--bg-subtle);
+      border: 1px solid var(--border); transition: all 0.15s; user-select: none;
+    }
+    .deep-details summary.expand-btn::-webkit-details-marker { display: none; }
+    .deep-details summary.expand-btn::after { content: "▾"; font-size: 11px; margin-left: 2px; }
+    .deep-details[open] summary.expand-btn::after { content: "▴"; }
+    .deep-details summary.expand-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+    .deep-layer {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .deep-title {
+      font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+      letter-spacing: 0.03em; margin-bottom: 7px; text-transform: uppercase;
+    }
+    .deep-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .deep-list li {
+      position: relative; padding-left: 15px; font-size: 13.5px;
+      color: var(--text-secondary); line-height: 1.62;
+    }
+    .deep-list li::before {
+      content: "•"; position: absolute; left: 2px; color: var(--c-agent); font-weight: 700;
+    }
+
+    /* Reading modes */
+    [data-mode="speed"] .card-what,
+    [data-mode="speed"] .evo-box,
+    [data-mode="speed"] .exec-pillars,
+    [data-mode="speed"] .metrics-row,
+    [data-mode="speed"] .deep-details { display: none !important; }
+    [data-mode="speed"] .card { padding: 13px 16px; }
+    [data-mode="speed"] .card-title { font-size: 15px; margin-bottom: 7px; }
+    [data-mode="speed"] .callout { margin-bottom: 8px; padding: 7px 12px; font-size: 13px; }
+
+    /* Trend Pulse */
+    .trend-card {
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 20px 22px;
+    }
+    .trend-narrative { font-size: 14.5px; color: var(--text-secondary); line-height: 1.72; margin-bottom: 14px; }
+    .trend-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .trend-chip {
+      padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .trend-chip:hover { border-color: var(--c-agent); color: var(--c-agent); background: var(--c-agent-bg); }
+    .trend-cnt {
+      font-family: var(--font-mono); font-size: 11px; color: var(--c-agent);
+      background: var(--c-agent-bg); padding: 1px 6px; border-radius: 999px;
+    }
+
+    /* Static Archive List inside Trend / Footer (works even without JS) */
+    .inline-archive-details { margin-top: 16px; }
+    .inline-archive-details summary {
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-secondary);
+      padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-elevated);
+      border: 1px solid var(--border); display: inline-block;
+    }
+    .inline-archive-grid {
+      margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px;
+    }
+
+    /* Archive Drawer (JS enhanced) */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 12, 18, 0.45);
+      backdrop-filter: blur(3px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 92vw);
+      background: var(--bg-elevated); border-left: 1px solid var(--border); z-index: 65;
+      transform: translateX(100%); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-search-wrap { padding: 12px 20px; border-bottom: 1px solid var(--border); }
+    .drawer-list { flex: 1; overflow-y: auto; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 9px; }
+    .archive-item {
+      display: block; padding: 12px 14px; border-radius: var(--radius-md);
+      border: 1px solid var(--border); background: var(--bg); transition: all 0.15s;
+    }
+    .archive-item:hover { border-color: var(--c-agent); background: var(--bg-subtle); }
+    .archive-item.current { border-color: var(--c-agent); background: var(--c-agent-bg); }
+    .archive-item-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 5px; font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+    }
+    .archive-item-thesis {
+      font-size: 13px; color: var(--text-secondary); line-height: 1.5;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    .empty-state {
+      text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px;
+      background: var(--bg-elevated); border: 1px dashed var(--border); border-radius: var(--radius-md);
+    }
+    .hidden { display: none !important; }
+
+    .footer-note {
+      margin-top: 38px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .exec-pillars { grid-template-columns: 1fr; }
+      .top3-grid { grid-template-columns: 1fr; }
+      .two-col-grid { grid-template-columns: 1fr; }
+      .storyline-grid { grid-template-columns: 1fr; }
+      .hero-thesis { font-size: 17.5px; }
+    }
+    @media (max-width: 580px) {
+      .topbar-inner { padding: 10px 14px; }
+      .container { padding: 16px 14px 0; }
+      .card { padding: 15px 15px; }
+      .segmented { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <div class="brand-mark">FP</div>
+        <div>
+          <div class="brand-title">Frontier Pulse</div>
+          <div class="brand-sub">AI Agent · 具身智能前沿日报</div>
+        </div>
+      </a>
+
+      <div class="nav-center">
+        <div class="date-nav" aria-label="期数切换">
+          <span class="date-nav-btn disabled" aria-disabled="true">‹</span>
+          <button class="date-pill" type="button" id="openArchiveCenterBtn" title="打开本地历史归档">
+            <span>2026-12-31</span>
+            <span class="issue-tag">#1</span>
+          </button>
+          <span class="date-nav-btn disabled" aria-disabled="true">›</span>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <div class="segmented" role="group" aria-label="阅读模式">
+          <button class="seg-btn" type="button" data-mode-btn="speed" title="快捷键 1">速览</button>
+          <button class="seg-btn active" type="button" data-mode-btn="standard" title="快捷键 2">5分钟</button>
+          <button class="seg-btn" type="button" data-mode-btn="deep" title="快捷键 3">全展开</button>
+        </div>
+        <button class="icon-btn" type="button" id="openArchiveBtn">📚 归档 <span id="archiveCountBadge">1</span></button>
+        <button class="icon-btn" type="button" id="themeToggleBtn" title="切换深浅色 (快捷键 d)">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="coverage-wrap">
+      <div class="coverage-bar" id="coverageBar">
+      <div class="cov-group">
+        <span><span class="cov-dot "></span>全源实采 <span class="cov-mono">52/54 连通</span>（35 源有新内容）</span>
+        <span>·</span><span>中文公众号验真 <span class="cov-mono">12/12 有货</span></span>
+        <span>·</span>
+        <span>网页补漏 <span class="cov-mono">已执行 ✓</span></span>
+      </div>
+      <div class="cov-group">
+        <span>漏斗 <span class="cov-mono">442 → 15</span> 条精选</span>
+      </div>
+    </div>
+      
+        <details class="audit-details">
+          <summary>🔍 本期内容校验报告：12 大中文核心公众号（12/12 直接命中真实新文，其余自动网页复核）</summary>
+          <div class="audit-grid">
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>机器之心</span>
+                    <span class="audit-badge audit-ok">✓ 实采 18 条</span>
+                  </div>
+                  <div class="audit-sample" title="向实·智行致远——「AI中国」机器之心2026年度榜单正式揭晓 - 搜狐网">向实·智行致远——「AI中国」机器之心2026年度榜单正式揭晓 - 搜狐网</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>36氪 (AI &amp; 具身)</span>
+                    <span class="audit-badge audit-ok">✓ 实采 18 条</span>
+                  </div>
+                  <div class="audit-sample" title="AI游戏的分水岭：告别盲抽卡，新端智能用GameJoy补齐可控的工业化生产能力 - 36kr.com">AI游戏的分水岭：告别盲抽卡，新端智能用GameJoy补齐可控的工业化生产能力 - 36kr.com</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>新智元</span>
+                    <span class="audit-badge audit-ok">✓ 实采 18 条</span>
+                  </div>
+                  <div class="audit-sample" title="谷歌芯片追击英伟达！7000亿AI算力星战开打 - 智源社区">谷歌芯片追击英伟达！7000亿AI算力星战开打 - 智源社区</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>夕小瑶科技说</span>
+                    <span class="audit-badge audit-ok">✓ 实采 1 条</span>
+                  </div>
+                  <div class="audit-sample" title="Anthropic被曝在Claude桌面端植入加密程序检查设备信息，引发隐私争议 - 虎嗅网">Anthropic被曝在Claude桌面端植入加密程序检查设备信息，引发隐私争议 - 虎嗅网</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>量子位</span>
+                    <span class="audit-badge audit-ok">✓ 实采 10 条</span>
+                  </div>
+                  <div class="audit-sample" title="200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了">200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>晚点 LatePost</span>
+                    <span class="audit-badge audit-ok">✓ 实采 22 条</span>
+                  </div>
+                  <div class="audit-sample" title="AI 12 月 31 日 在大厂做 AI 改造，想尽办法换掉同事 既要拥抱 AI，又要避免被 AI 替代。">AI 12 月 31 日 在大厂做 AI 改造，想尽办法换掉同事 既要拥抱 AI，又要避免被 AI 替代。</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>Founder Park</span>
+                    <span class="audit-badge audit-ok">✓ 实采 2 条</span>
+                  </div>
+                  <div class="audit-sample" title="120位Builder已集结，这份入场指南先收好 - 智源社区">120位Builder已集结，这份入场指南先收好 - 智源社区</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>硅星人Pro</span>
+                    <span class="audit-badge audit-ok">✓ 实采 26 条</span>
+                  </div>
+                  <div class="audit-sample" title="“暂不上报人类”：4.3万个Agent如何“接管”Anthropic - 36氪">“暂不上报人类”：4.3万个Agent如何“接管”Anthropic - 36氪</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>智东西</span>
+                    <span class="audit-badge audit-ok">✓ 实采 10 条</span>
+                  </div>
+                  <div class="audit-sample" title="回看腾讯会议这一年，我可能低估了每一段录音的价值">回看腾讯会议这一年，我可能低估了每一段录音的价值</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>雷锋网 / AI科技评论</span>
+                    <span class="audit-badge audit-ok">✓ 实采 20 条</span>
+                  </div>
+                  <div class="audit-sample" title="6.99万元起，奇瑞请回艾瑞泽7，再战吉利帝豪">6.99万元起，奇瑞请回艾瑞泽7，再战吉利帝豪</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>甲子光年</span>
+                    <span class="audit-badge audit-ok">✓ 实采 10 条</span>
+                  </div>
+                  <div class="audit-sample" title="当技术远见遇上产业拐点，紫东太初如何卡位AI产业下一轮增长？ - 甲子光年">当技术远见遇上产业拐点，紫东太初如何卡位AI产业下一轮增长？ - 甲子光年</div>
+                </div>
+                
+                <div class="audit-item">
+                  <div class="audit-top">
+                    <span>具身智能垂直号（具身智能之心/具身志/机器人前瞻）</span>
+                    <span class="audit-badge audit-ok">✓ 实采 27 条</span>
+                  </div>
+                  <div class="audit-sample" title="江苏机器人公司，累融破亿元 - 智东西">江苏机器人公司，累融破亿元 - 智东西</div>
+                </div>
+                </div>
+        </details>
+        
+    </div>
+
+    <section class="hero" id="heroSection">
+      <div class="hero-eyebrow">
+        <span>⚡ 今日全景导读 · EXECUTIVE BRIEF</span>
+        <span>约 5 分钟精读</span>
+      </div>
+      <h1 class="hero-thesis">2026 收官日，AI Agent 竞争已从“卷单模型榜单”全面下沉到 Harness 工程、代码图谱上下文与异构成本架构；具身智能则一边迎来小米/智平方开源基座与全链路仿真，一边直面近半数顶会论文沉迷刷旧榜的现实拷问。</h1>
+      <div class="key-numbers"><div class="kn-tile"><div class="kn-val tone-agent">-64%</div><div class="kn-lbl">Kimi 异构多 Agent 综合降本</div></div><div class="kn-tile"><div class="kn-val tone-engineering">4×</div><div class="kn-lbl">同模型不同 Harness 账单差</div></div><div class="kn-tile"><div class="kn-val tone-embodied">48%</div><div class="kn-lbl">ICLR 机器人投稿仍在刷旧榜</div></div><div class="kn-tile"><div class="kn-val tone-industry">60亿</div><div class="kn-lbl">蚂蚁灵波具身 A 轮融资金额</div></div><div class="kn-tile"><div class="kn-val tone-project">23GB</div><div class="kn-lbl">Rust 引擎 Mac 本地跑 95B MoE</div></div></div>
+      <div class="exec-pillars"><div class="pillar-card tone-agent"><div class="pillar-title">🤖 AI Agent 主线：从“拼模型智商”转向“拼 Harness 与账单”</div><p class="pillar-body">今日多条重磅信号指向同一拐点：生产级 Agent 的核心瓶颈不再只是基座能力，而是外层控制壳与成本结构。月之暗面用“1 旗舰 + 10 Flash”把复杂工程费用压低 64%，Google 开源 MCP 代码图谱尝试砍半检索 Token，15 款 Harness 横评更是直接揭示同模型 4 倍账单差；同时学术界用 EviMap 与 ProtoGuard 给“盲目自进化”泼了冷水，倒逼行业补齐统计评测与形式化护栏。</p></div><div class="pillar-card tone-embodied"><div class="pillar-title">🦾 具身智能主线：基座密集开源与“仿真刷榜泡沫”正面碰撞</div><p class="pillar-body">国内具身基础模型与仿真基建在年底迎来集中释放——小米发布 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0、紫东太初开源 4B 端侧基座、高德推出真机补拣货超 90% 的全链路仿真平台 ABot-Sim 0。但英伟达研究员复盘 1,162 篇顶会投稿后尖锐指出，近半数论文仍在已经饱和的 LIBERO 桌面仿真里刷分；产业侧则已务实转向“大脑×本体分工”（自变量联手云深处进驻电网）。</p></div><div class="pillar-card tone-industry"><div class="pillar-title">💰 资本、开源与慢变量：大厂收紧入口，资金重仓底层卖水人</div><p class="pillar-body">生态层出现明显分化：阿里顶流多模态模型 Qwen Image 3.5 / Audio 4 试探转向闭源 API，腾讯全员信高调押注 ToB 办公 Agent 与百 T 日调用，C 端 Personal Agent 混战加剧；与此同时，端侧 Rust 引擎（23GB 跑 95B MoE）、物理 AI 原生芯片初创灵境智源半年连融数亿、美国能源部因 AI 耗电叫停老电厂退役，共同指向 2027 年的头号硬约束——算力效率与物理能源天花板。</p></div></div>
+      <div class="top3-label">🎯 今日 3 条必看（点击直达正文与演化脉络）</div>
+      <div class="top3-grid">
+            <a class="top3-card" href="#card-dd-1">
+              <div>
+                <div class="top3-head">
+                  <span class="tag tag-agent">AI Agent</span>
+                  <span class="top3-num">01 ↗</span>
+                </div>
+                <div class="top3-text" style="margin-top:8px;">月之暗面发布 Kimi K3.2 Flash，用“1 旗舰动脑 + 10 Flash 并行干活”将多 Agent 输出账单压低 64%</div>
+              </div>
+              <div class="top3-why">💡 确立 2027 异构多 Agent 成本新基线</div>
+            </a>
+            
+            <a class="top3-card" href="#card-dd-2">
+              <div>
+                <div class="top3-head">
+                  <span class="tag tag-engineering">工程与评测</span>
+                  <span class="top3-num">02 ↗</span>
+                </div>
+                <div class="top3-text" style="margin-top:8px;">Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Agent Harness 横评揭露“同模型 4 倍账单差”</div>
+              </div>
+              <div class="top3-why">💡 外层 Harness 选型比换模型更影响 ROI</div>
+            </a>
+            
+            <a class="top3-card" href="#card-em-1">
+              <div>
+                <div class="top3-head">
+                  <span class="tag tag-embodied">具身智能</span>
+                  <span class="top3-num">03 ↗</span>
+                </div>
+                <div class="top3-text" style="margin-top:8px;">小米发布通用基座 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0，英伟达研究员直指 48% 顶会论文沉迷刷旧榜</div>
+              </div>
+              <div class="top3-why">💡 开源基座普及与旧榜单失效的年度分水岭</div>
+            </a>
+            </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filter-pills" id="filterPills"><button class="pill active" type="button" data-filter="all">全部 <span class="pill-cnt">15</span></button><button class="pill " type="button" data-filter="deep_dives">🔥 头条 <span class="pill-cnt">2</span></button><button class="pill " type="button" data-filter="ai_agent">🤖 AI Agent &amp; 前沿 <span class="pill-cnt">4</span></button><button class="pill " type="button" data-filter="embodied_ai">🦾 具身智能 <span class="pill-cnt">3</span></button><button class="pill " type="button" data-filter="projects">🚀 新项目 <span class="pill-cnt">3</span></button><button class="pill " type="button" data-filter="industry">🏢 新公司与产业 <span class="pill-cnt">3</span></button><button class="pill" type="button" data-filter="bookmarks">⭐ 已收藏 <span class="pill-cnt" id="bookmarkPillCount">0</span></button></div>
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索本期关键词、项目或公司…" />
+        <span class="search-kbd">/</span>
+      </div>
+    </div>
+
+    <section class="section" id="sec-deep-dives" data-sec="deep_dives">
+      <div class="section-header">
+        <h2 class="section-title">🔥 头条深度</h2>
+        <span class="section-desc">当日最具风向标意义的范式级动态</span>
+      </div>
+      <div class="card-stack" id="list-deep-dives">
+    <article class="card deep-dive" id="card-dd-1" data-section="deep_dives" data-uid="2026-12-31:dd-1" data-search="月之暗面发布 kimi k3.2 flash：token 多耗 2.4 倍，却靠“旗舰编排 + flash 并行”把 agent 成本打低 64% ai agent 多 agent 成本架构 雷锋网 ai 月之暗面正式推出首款小尺寸推理模型 kimi k3.2 flash，定价约为自家旗舰 k3.1 pro 输出价格的八分之一，在第三方综合评测中追平旗舰表现。尽管小模型更容易“过度思考”（输出 token 约为旗舰的 3.4 倍），但月之暗面在官方演示中采用异构编排方案——由 1 个 k3.1 pro 负责高层决策拆解，调度 10 个 k3.2 flash 子 agent 并行重建包含 72 个场景的 blender 工程，最终将整体输出费用压低约 64%。 这是长程 ai agent 商业化的关键拐点：靠单一顶级旗舰包办规划与执行的经济模型正在被淘汰，“强模型规划（planner）+ 廉价高并发小模型执行（worker）”将成为 2027 年生产级多 agent 系统的默认架构。 ai agent 成本重构与 harness 工程化 单旗舰串行 → planner+flash 异构编排 前情：早期 agent 习惯让单旗舰模型包办思考与执行，长程任务动辄消耗数十万 token，商业单位经济性极差。 近因：openai 推 gpt-6.3 astra 24h 持久模式、deepseek 推 v4.1-flash 后台模型，竞争焦点转向长时运行效率。 今日跃迁：kimi k3.2 flash 用“1 旗舰+10 flash”验证即使小模型多耗 2.4 倍 token，异构并发仍能把总账单压低 64%。 输出单价 ~1/8 token 用量 3.4× 综合费用 -64% 1 pro + 10 flash 并行 传统评测只看“单次调用性价比”，而真实 agent 场景的账单取决于“总消耗 token × 单价 × 重试次数”，k3.2 flash 暴露了小模型思考冗余的共性，但用极低单价+并发抵消了开销。 多 agent 异构路由对任务分解粒度提出更高要求：如果 planner 拆解不清导致子 agent 反复返工，3.4 倍的 token 膨胀会迅速吞噬价格优势。 对比 openai gpt-6.3 astra 的 24 小时持久模式与 deepseek v4.1-flash 的后台操作定位，中美头部厂商已全面围绕“低成本长时运行 agent”展开正面卡位。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-agent">AI Agent</span>
+          <span class="sub-tag">多 Agent 成本架构</span>
+          
+          
+          <span class="tier-badge tier-media"><span class="tier-dot"></span>行业报道</span>
+        </div>
+        <div class="meta-right">
+          <span>雷锋网 AI · 2026-12-30</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:dd-1" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">月之暗面发布 Kimi K3.2 Flash：Token 多耗 2.4 倍，却靠“旗舰编排 + Flash 并行”把 Agent 成本打低 64%</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>月之暗面正式推出首款小尺寸推理模型 Kimi K3.2 Flash，定价约为自家旗舰 K3.1 Pro 输出价格的八分之一，在第三方综合评测中追平旗舰表现。尽管小模型更容易“过度思考”（输出 Token 约为旗舰的 3.4 倍），但月之暗面在官方演示中采用异构编排方案——由 1 个 K3.1 Pro 负责高层决策拆解，调度 10 个 K3.2 Flash 子 Agent 并行重建包含 72 个场景的 Blender 工程，最终将整体输出费用压低约 64%。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>这是长程 AI Agent 商业化的关键拐点：靠单一顶级旗舰包办规划与执行的经济模型正在被淘汰，“强模型规划（Planner）+ 廉价高并发小模型执行（Worker）”将成为 2027 年生产级多 Agent 系统的默认架构。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-cost-harness">🧵 脉络：AI Agent 成本重构与 Harness 工程化</a>
+            <span class="evo-stage">单旗舰串行 → Planner+Flash 异构编排</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2025–2026 H1</span>
+                      <span class="evo-event">前情：早期 Agent 习惯让单旗舰模型包办思考与执行，长程任务动辄消耗数十万 Token，商业单位经济性极差。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12 中旬</span>
+                      <span class="evo-event">近因：OpenAI 推 GPT-6.3 Astra 24h 持久模式、DeepSeek 推 V4.1-Flash 后台模型，竞争焦点转向长时运行效率。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-31</span>
+                      <span class="evo-event">今日跃迁：Kimi K3.2 Flash 用“1 旗舰+10 Flash”验证即使小模型多耗 2.4 倍 Token，异构并发仍能把总账单压低 64%。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">输出单价 ~1/8</span><span class="metric-chip">Token 用量 3.4×</span><span class="metric-chip">综合费用 -64%</span><span class="metric-chip">1 Pro + 10 Flash 并行</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.leiphone.com/category/ai/ITAHDRODUJjCpvyH.html" target="_blank" rel="noopener noreferrer">深度报道原文 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>传统评测只看“单次调用性价比”，而真实 Agent 场景的账单取决于“总消耗 Token × 单价 × 重试次数”，K3.2 Flash 暴露了小模型思考冗余的共性，但用极低单价+并发抵消了开销。</li><li>多 Agent 异构路由对任务分解粒度提出更高要求：如果 Planner 拆解不清导致子 Agent 反复返工，3.4 倍的 Token 膨胀会迅速吞噬价格优势。</li><li>对比 OpenAI GPT-6.3 Astra 的 24 小时持久模式与 DeepSeek V4.1-Flash 的后台操作定位，中美头部厂商已全面围绕“低成本长时运行 Agent”展开正面卡位。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card deep-dive" id="card-dd-2" data-section="deep_dives" data-uid="2026-12-31:dd-2" data-search="google cloud 开源 mcp 代码图谱 spannercg；15 款 agent harness 横评揭露“同模型 4 倍账单差” 工程实战 agent harness · mcp marktechpost google cloud 开源了基于代码图谱的工具 spannercg，让编码 agent 通过 mcp 协议直接查询结构化依赖图，而非在代码库中反复 grep 和翻阅全文；官方宣称最高可减少 50% token 消耗。同一天，marktechpost 发布针对 15 款主流 agent harness（包裹在模型外层的循环控制、工具调度与权限壳层）的横向评测，发现即便底层使用完全相同的模型，不同 harness 解决单个任务的成本差距最高可达 4 倍，其中 codex cli 在单任务成本效率上排名第一。 agent 的胜负手正加速从“模型本身”迁移到“外层 harness 与上下文基础设施”——提示词膨胀、盲目文件检索和低效重试循环会直接让账单翻倍，甚至抵消模型升级带来的红利。 ai agent 成本重构与 harness 工程化 暴力上下文检索 → 结构化图谱 + 精简 harness 前情：编码 agent 普遍采用“grep + 整文件读取”探索仓库，mcp 普及后上下文注入反而愈发臃肿。 近因：context engineering 与 harness engineering 成为一线团队核心词，业界开始量化外层循环对成本与准确率的决定性影响。 今日跃迁：google cloud 推开源 mcp 代码图谱 spannercg，同时 15 款 harness 实测首次量化出“同模型 4 倍成本差”。 同模型成本差 4× 宣称省 token 50% mcp 原生接入 codex cli 效率第 1 reality check（实测口碑）：spannercg 虽被官方宣传可省 50% token，但外部开发者的早期独立测试结果好坏参半——代码图谱在大型跨模块重构中优势明显，但在小型仓库或高频变更代码上维护索引反而增加延迟。 15 款 harness 横评覆盖了单任务解决成本、权限颗粒度、多模型切换、开源协议及 system prompt 体积五大维度，印证了“精简上下文 + 强验证闭环”是压低成本的核心杠杆。 对构建自有 agent 的团队来说，优先审计 harness 的上下文截断策略和工具返回体积，往往比盲目更换更贵的基座模型收益更高。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-engineering">工程实战</span>
+          <span class="sub-tag">Agent Harness · MCP</span>
+          
+          
+          <span class="tier-badge tier-media"><span class="tier-dot"></span>行业报道</span>
+        </div>
+        <div class="meta-right">
+          <span>MarkTechPost · 2026-12-30</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:dd-2" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Agent Harness 横评揭露“同模型 4 倍账单差”</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>Google Cloud 开源了基于代码图谱的工具 SpannerCG，让编码 Agent 通过 MCP 协议直接查询结构化依赖图，而非在代码库中反复 grep 和翻阅全文；官方宣称最高可减少 50% Token 消耗。同一天，MarkTechPost 发布针对 15 款主流 Agent Harness（包裹在模型外层的循环控制、工具调度与权限壳层）的横向评测，发现即便底层使用完全相同的模型，不同 Harness 解决单个任务的成本差距最高可达 4 倍，其中 Codex CLI 在单任务成本效率上排名第一。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>Agent 的胜负手正加速从“模型本身”迁移到“外层 Harness 与上下文基础设施”——提示词膨胀、盲目文件检索和低效重试循环会直接让账单翻倍，甚至抵消模型升级带来的红利。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-cost-harness">🧵 脉络：AI Agent 成本重构与 Harness 工程化</a>
+            <span class="evo-stage">暴力上下文检索 → 结构化图谱 + 精简 Harness</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2025–2026 H1</span>
+                      <span class="evo-event">前情：编码 Agent 普遍采用“grep + 整文件读取”探索仓库，MCP 普及后上下文注入反而愈发臃肿。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026 Q3–Q4</span>
+                      <span class="evo-event">近因：Context Engineering 与 Harness Engineering 成为一线团队核心词，业界开始量化外层循环对成本与准确率的决定性影响。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-31</span>
+                      <span class="evo-event">今日跃迁：Google Cloud 推开源 MCP 代码图谱 SpannerCG，同时 15 款 Harness 实测首次量化出“同模型 4 倍成本差”。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">同模型成本差 4×</span><span class="metric-chip">宣称省 Token 50%</span><span class="metric-chip">MCP 原生接入</span><span class="metric-chip">Codex CLI 效率第 1</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.marktechpost.com/2026/12/30/google-cloud-spannercg-code-graph-ai-coding-agents/" target="_blank" rel="noopener noreferrer">SpannerCG 评测解析 ↗</a><a class="link-btn " href="https://www.marktechpost.com/2026/12/30/best-agent-harnesses-compared/" target="_blank" rel="noopener noreferrer">15 款 Harness 横评 ↗</a><a class="link-btn " href="https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/" target="_blank" rel="noopener noreferrer">Harness 原理拆解 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>Reality Check（实测口碑）：SpannerCG 虽被官方宣传可省 50% Token，但外部开发者的早期独立测试结果好坏参半——代码图谱在大型跨模块重构中优势明显，但在小型仓库或高频变更代码上维护索引反而增加延迟。</li><li>15 款 Harness 横评覆盖了单任务解决成本、权限颗粒度、多模型切换、开源协议及 System Prompt 体积五大维度，印证了“精简上下文 + 强验证闭环”是压低成本的核心杠杆。</li><li>对构建自有 Agent 的团队来说，优先审计 Harness 的上下文截断策略和工具返回体积，往往比盲目更换更贵的基座模型收益更高。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    </div>
+    </section>
+
+    <section class="section" id="sec-ai-agent" data-sec="ai_agent">
+      <div class="section-header">
+        <h2 class="section-title">🤖 AI Agent 与前沿技术</h2>
+        <span class="section-desc">Agent 架构、工程实战长文、评测榜单、协议与模型突破</span>
+      </div>
+      <div class="card-stack" id="list-ai-agent">
+    <article class="card " id="card-ag-1" data-section="ai_agent" data-uid="2026-12-31:ag-1" data-search="自进化 agent 泼冷水：无梯度改权重难提推理，evimap 揭露 31.9% 的 harness 修复实为“随机噪声” 评测与研究 self-improving · evals hf daily papers · arxiv 两篇高热论文同时对“自主进化 agent”做了严格现实检验。hf 社区高赞论文《when agents can rewrite model weights》（▲90）测试了编码 agent 不依赖梯度直接修改模型权重的能力，发现其擅长修复格式控制、训练故障和架构重组，但难以真正提升推理能力——此前业界报道的 math-500 涨分很大程度上只是修掉了一个重复输出 bug。另一篇新论文 evimap 在 officeqa 上重测了 63 个看似成功的 harness 修改，发现其中 23 个“原本全败”的用例在未修改的原 harness 下重跑 6 次其实仍有 31.9% 平均通过率。 直接戳破当前 agent 调优中最大的统计幻觉：单次跑通就以为改好了 prompt 或工具逻辑，极易把 llm 随机采样波动当成“自进化成果”，建立多次重复验证的证据记忆库（如 evimap）是工程化的必经之路。 生产级 agent 可靠性、形式化护栏与真实评测 单次跑通幻觉 → 统计级证据记忆评测 前情：“自进化 agent / 自动改 prompt 与权重”成为热门叙事，多篇研究宣称 agent 自主修改可大幅拉高基准分。 今日纠偏：两篇独立研究同时指出无梯度改权重难提推理，且近三分之一所谓“修复成功”仅源于模型采样随机性。 hf ▲90 原 harness 隐含通过率 31.9% 重测 63 组修复 权重编辑实验显示，gpt-6.3 在结构修复与格式控制任务中达到 95.6% 的高成功率，但跨入核心数学推理增强时迅速遭遇瓶颈。 evimap 提出的解法是将每次 prompt/工具/控制流改动的多轮统计证据沉淀为共享记忆，防止自优化 agent 陷入过拟合单次失败样本的死循环。 实操建议：在构建企业级 agent 评测流水线时，关键回归用例至少需要 pass@k / 多次采样统计，避免被“一锤子买卖”的调优结论误导。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-evals">评测与研究</span>
+          <span class="sub-tag">Self-Improving · Evals</span>
+          
+          
+          <span class="tier-badge tier-primary"><span class="tier-dot"></span>一手官方</span>
+        </div>
+        <div class="meta-right">
+          <span>HF Daily Papers · arXiv · 2026-12-30</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:ag-1" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">自进化 Agent 泼冷水：无梯度改权重难提推理，EviMap 揭露 31.9% 的 Harness 修复实为“随机噪声”</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>两篇高热论文同时对“自主进化 Agent”做了严格现实检验。HF 社区高赞论文《When Agents Can Rewrite Model Weights》（▲90）测试了编码 Agent 不依赖梯度直接修改模型权重的能力，发现其擅长修复格式控制、训练故障和架构重组，但难以真正提升推理能力——此前业界报道的 MATH-500 涨分很大程度上只是修掉了一个重复输出 Bug。另一篇新论文 EviMap 在 OfficeQA 上重测了 63 个看似成功的 Harness 修改，发现其中 23 个“原本全败”的用例在未修改的原 Harness 下重跑 6 次其实仍有 31.9% 平均通过率。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>直接戳破当前 Agent 调优中最大的统计幻觉：单次跑通就以为改好了 Prompt 或工具逻辑，极易把 LLM 随机采样波动当成“自进化成果”，建立多次重复验证的证据记忆库（如 EviMap）是工程化的必经之路。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-reliability-evals">🧵 脉络：生产级 Agent 可靠性、形式化护栏与真实评测</a>
+            <span class="evo-stage">单次跑通幻觉 → 统计级证据记忆评测</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026 H1–Q3</span>
+                      <span class="evo-event">前情：“自进化 Agent / 自动改 Prompt 与权重”成为热门叙事，多篇研究宣称 Agent 自主修改可大幅拉高基准分。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-30</span>
+                      <span class="evo-event">今日纠偏：两篇独立研究同时指出无梯度改权重难提推理，且近三分之一所谓“修复成功”仅源于模型采样随机性。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">HF ▲90</span><span class="metric-chip">原 Harness 隐含通过率 31.9%</span><span class="metric-chip">重测 63 组修复</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://huggingface.co/papers/2612.44245" target="_blank" rel="noopener noreferrer">权重改写论文 (HF) ↗</a><a class="link-btn " href="http://arxiv.org/abs/2612.48915v1" target="_blank" rel="noopener noreferrer">EviMap (arXiv) ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>权重编辑实验显示，GPT-6.3 在结构修复与格式控制任务中达到 95.6% 的高成功率，但跨入核心数学推理增强时迅速遭遇瓶颈。</li><li>EviMap 提出的解法是将每次 Prompt/工具/控制流改动的多轮统计证据沉淀为共享记忆，防止自优化 Agent 陷入过拟合单次失败样本的死循环。</li><li>实操建议：在构建企业级 Agent 评测流水线时，关键回归用例至少需要 pass@k / 多次采样统计，避免被“一锤子买卖”的调优结论误导。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card " id="card-ag-2" data-section="ai_agent" data-uid="2026-12-31:ag-2" data-search="多 agent 安全与省 token 新范式：protoguard 引入形式化交互协议，工具调用“二次检查”时机被定量拆解 ai agent 多 agent 协议 · tool use arxiv cs.ai/cl 针对多 agent 编排容易出现死锁、决策未传递或过早执行的问题，新论文 protoguard 提出仅靠工作流图（workflow graph）和输入输出类型校验远远不够，应将多 agent 协作定义为“形式化交互协议”，打通静态合法性验证与运行时防偏离拦截。同期另一篇论文在 bfcl 和 τ-bench 上对 5 个开源模型做随机对照实验，定量研究了工具调用前让 agent“再检查一眼（second look）”到底何时有效、该看什么信息。 随着 multi-agent 深入生产环境，工程痛点已从“能不能调通工具”变为“如何避免级联错误与无效自检烧光 token”——形式化护栏与精准的检查点触发正成为 agent runtime 的标配能力。 生产级 agent 可靠性、形式化护栏与真实评测 工作流图编排 → 形式化协议验证 + 执行前断言 前情：langgraph、crewai 等图编排框架普及，但运行期仍靠自然语言对话协调，死锁与抢跑频发。 近因：企业级 agent 频繁曝出权限越界与不可逆误操作，行业急需可验证、可回滚的运行时护栏。 今日进展：protoguard 将分布式形式化协议引入多 agent，同日研究精准定位“首次出错前”为最佳二次检查窗口。 bfcl &amp; τ-bench 实测 防死锁/防抢跑 降低无效反思开销 protoguard 把分布式系统里的协议验证思想搬进 llm 团队协作，相比靠 llm 自己“多轮讨论对齐”，能大幅减少协议外废话 token。 pre-execution check 实验表明，“二次检查”在首次出错前介入收益最大；一旦 agent 已经发生错误并进入错误状态，盲目反思往往徒增延迟而难以翻盘。 结合本周 arxiv 的《what must an agent remember to undo its work?》，可回滚（undo）与执行前断言正在构成高风险 agent 操作的双保险。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-agent">AI Agent</span>
+          <span class="sub-tag">多 Agent 协议 · Tool Use</span>
+          
+          
+          <span class="tier-badge tier-primary"><span class="tier-dot"></span>一手官方</span>
+        </div>
+        <div class="meta-right">
+          <span>arXiv cs.AI/CL · 2026-12-30</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:ag-2" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">多 Agent 安全与省 Token 新范式：ProtoGuard 引入形式化交互协议，工具调用“二次检查”时机被定量拆解</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>针对多 Agent 编排容易出现死锁、决策未传递或过早执行的问题，新论文 ProtoGuard 提出仅靠工作流图（Workflow Graph）和输入输出类型校验远远不够，应将多 Agent 协作定义为“形式化交互协议”，打通静态合法性验证与运行时防偏离拦截。同期另一篇论文在 BFCL 和 τ-bench 上对 5 个开源模型做随机对照实验，定量研究了工具调用前让 Agent“再检查一眼（Second Look）”到底何时有效、该看什么信息。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>随着 Multi-Agent 深入生产环境，工程痛点已从“能不能调通工具”变为“如何避免级联错误与无效自检烧光 Token”——形式化护栏与精准的检查点触发正成为 Agent Runtime 的标配能力。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-reliability-evals">🧵 脉络：生产级 Agent 可靠性、形式化护栏与真实评测</a>
+            <span class="evo-stage">工作流图编排 → 形式化协议验证 + 执行前断言</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2025–2026 H1</span>
+                      <span class="evo-event">前情：LangGraph、CrewAI 等图编排框架普及，但运行期仍靠自然语言对话协调，死锁与抢跑频发。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026 Q3–Q4</span>
+                      <span class="evo-event">近因：企业级 Agent 频繁曝出权限越界与不可逆误操作，行业急需可验证、可回滚的运行时护栏。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-30</span>
+                      <span class="evo-event">今日进展：ProtoGuard 将分布式形式化协议引入多 Agent，同日研究精准定位“首次出错前”为最佳二次检查窗口。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">BFCL &amp; τ-bench 实测</span><span class="metric-chip">防死锁/防抢跑</span><span class="metric-chip">降低无效反思开销</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="http://arxiv.org/abs/2612.48936v1" target="_blank" rel="noopener noreferrer">ProtoGuard 论文 ↗</a><a class="link-btn " href="http://arxiv.org/abs/2612.48948v1" target="_blank" rel="noopener noreferrer">Tool-Use 二次检查论文 ↗</a><a class="link-btn " href="http://arxiv.org/abs/2612.48887v1" target="_blank" rel="noopener noreferrer">Agent Undo 论文 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>ProtoGuard 把分布式系统里的协议验证思想搬进 LLM 团队协作，相比靠 LLM 自己“多轮讨论对齐”，能大幅减少协议外废话 Token。</li><li>Pre-Execution Check 实验表明，“二次检查”在首次出错前介入收益最大；一旦 Agent 已经发生错误并进入错误状态，盲目反思往往徒增延迟而难以翻盘。</li><li>结合本周 arXiv 的《What Must an Agent Remember to Undo Its Work?》，可回滚（Undo）与执行前断言正在构成高风险 Agent 操作的双保险。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card " id="card-ag-3" data-section="ai_agent" data-uid="2026-12-31:ag-3" data-search="多模态生态分化：阿里 qwen image 3.5 / audio 4 登顶却转向闭源；三呆开源 magi-2 并推出“适配 agent 导演”的 magi-2.5 模型与技术 多模态 · agent 工具化 latent space · hugging face · 硅星人 阿里接连发布 qwen image 3.5（榜单第 3 图像模型）与 qwen-audio-4 语音三模型（登顶 #1 tts），但引发海外开源社区强烈震动的是这两大系列此次不再开放权重。相反，三呆科技（sand.ai）在开放 magi-2 基础权重与推理代码次日，火速推出 magi-2.5，核心升级除画质音频外，重点强化了复杂指令执行能力，专为让 coding/创作 agent 直接接管画布调用拍片、补拍与剪辑而设计。 两个强信号叠加：一是头部大厂在顶尖多模态变现压力下出现“核心旗舰收紧开源”苗头；二是视频/音画生成模型正从“人写 prompt 抽卡”全面转向“供 agent 编排调用的底层渲染 api”。 agent 入口大战、插件标准与开源/闭源分化 全线开源吸粉 → 旗舰多模态商业收紧 + 生成模型 agent 化 前情：阿里 qwen 家族长期以全栈开源赢得全球开发者口碑，视频模型则主要围绕人类手工写 prompt 抽卡竞争。 前一日：三呆科技率先开源 magi-2 基础权重与推理代码，引发开源视频生态热潮。 今日转向：qwen 顶尖音图模型停发权重转向闭源 api；magi-2.5 明确转向适配 codex 等 agent 直接接管画布拍片。 qwen audio 4 #1 tts qwen 多模态未开源 magi-2 权重已开源 agent 直接控画布 硅星人与爱范儿的实测均验证了由 codex 等 agent 直接充当导演、分镜并调用 magi-2.5 在 vidmuse 画布补拍剪辑的工作流，标志着内容生产进入 agent-to-model 协同阶段。 值得对比的是，hf trending 榜上同日仍有大量高热开源权重涌现（包括 qwen4-35b-a3b、mistral nemochonk-nano-95b-a7b、智谱 glm-5.4、面壁 minicpm-o-5.5），基础文本/moe 开源竞争依然白热化。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-model">模型与技术</span>
+          <span class="sub-tag">多模态 · Agent 工具化</span>
+          
+          
+          <span class="tier-badge tier-community"><span class="tier-dot"></span>社区高热</span>
+        </div>
+        <div class="meta-right">
+          <span>Latent Space · Hugging Face · 硅星人 · 2026-12-31</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:ag-3" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">多模态生态分化：阿里 Qwen Image 3.5 / Audio 4 登顶却转向闭源；三呆开源 MAGI-2 并推出“适配 Agent 导演”的 MAGI-2.5</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>阿里接连发布 Qwen Image 3.5（榜单第 3 图像模型）与 Qwen-Audio-4 语音三模型（登顶 #1 TTS），但引发海外开源社区强烈震动的是这两大系列此次不再开放权重。相反，三呆科技（Sand.ai）在开放 MAGI-2 基础权重与推理代码次日，火速推出 MAGI-2.5，核心升级除画质音频外，重点强化了复杂指令执行能力，专为让 Coding/创作 Agent 直接接管画布调用拍片、补拍与剪辑而设计。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>两个强信号叠加：一是头部大厂在顶尖多模态变现压力下出现“核心旗舰收紧开源”苗头；二是视频/音画生成模型正从“人写 Prompt 抽卡”全面转向“供 Agent 编排调用的底层渲染 API”。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-entry-ecosystem">🧵 脉络：Agent 入口大战、插件标准与开源/闭源分化</a>
+            <span class="evo-stage">全线开源吸粉 → 旗舰多模态商业收紧 + 生成模型 Agent 化</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2025–2026 H1</span>
+                      <span class="evo-event">前情：阿里 Qwen 家族长期以全栈开源赢得全球开发者口碑，视频模型则主要围绕人类手工写 Prompt 抽卡竞争。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-30</span>
+                      <span class="evo-event">前一日：三呆科技率先开源 MAGI-2 基础权重与推理代码，引发开源视频生态热潮。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-31</span>
+                      <span class="evo-event">今日转向：Qwen 顶尖音图模型停发权重转向闭源 API；MAGI-2.5 明确转向适配 Codex 等 Agent 直接接管画布拍片。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">Qwen Audio 4 #1 TTS</span><span class="metric-chip">Qwen 多模态未开源</span><span class="metric-chip">MAGI-2 权重已开源</span><span class="metric-chip">Agent 直接控画布</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/" target="_blank" rel="noopener noreferrer">AINews 解析 Qwen 闭源 ↗</a><a class="link-btn " href="https://huggingface.co/sand-ai/MAGI-2" target="_blank" rel="noopener noreferrer">MAGI-2 开源权重 (HF) ↗</a><a class="link-btn " href="https://www.huxiu.com/article/4918751.html?f=rss" target="_blank" rel="noopener noreferrer">Codex + MAGI-2.5 实测 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>硅星人与爱范儿的实测均验证了由 Codex 等 Agent 直接充当导演、分镜并调用 MAGI-2.5 在 VidMuse 画布补拍剪辑的工作流，标志着内容生产进入 Agent-to-Model 协同阶段。</li><li>值得对比的是，HF Trending 榜上同日仍有大量高热开源权重涌现（包括 Qwen4-35B-A3B、Mistral NemoChonk-Nano-95B-A7B、智谱 GLM-5.4、面壁 MiniCPM-o-5.5），基础文本/MoE 开源竞争依然白热化。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card " id="card-ag-4" data-section="ai_agent" data-uid="2026-12-31:ag-4" data-search="personal agent 入口全面交火：上下文是不是真护城河？commure 用 5.15 亿美元医院系统给出垂直 agent 答案 工程实战 agent 产品壁垒 划重点闭门会 · latent space 2026 年末海内外大厂密集抢滩 personal agent 入口：海外 openai 上线 dots、xai 推 grok bot、meta 凭 muse 重回牌桌；国内蚂蚁灵光、字节小豆、阿里千问 go! 全面交火。北京一场汇聚 pa 负责人、infra 架构师与投资人的闭门会聚焦“长期个人上下文能否构成创业公司护城河”展开激辩。另一边，医疗 ai 独角兽 commure cto 在 latent space 深度访谈中分享了截然不同的打法：背靠 general catalyst 斥资 5.15 亿美元收购的真实医院体系作为试验田，让 ai agent 深度接管医保计费与临床工作流。 对所有 agent 创业者与产品经理的灵魂拷问：通用 c 端 personal agent 极易被掌握账号体系与 os 入口的巨头收割，单纯囤积对话记忆并非稳固壁垒；真正的护城河在于“拥有真实业务系统与闭环数据飞轮”。 agent 入口大战、插件标准与开源/闭源分化 ai 购物独立入口退潮 → personal agent 混战 vs 垂直重托管 前情：阿里、字节率先掀起消费侧 ai 购物入口补贴大战，创业公司普遍寄望靠“个人记忆”建立壁垒。 转折：淘天陆续下架独立 ai 万能搜转攻商家 agent；c 端纯套壳助手融资遇冷。 今日对照：中美巨头全面贴身肉搏 personal agent，而 commure 用“收购实体医院 + 深度托管计费”跑出高壁垒垂直范本。 大厂 pa 入口混战 $515m 真实医院试验田 医疗计费 agent 落地 消费侧 ai 购物的退潮也是旁证：雷锋网报道显示，阿里淘天已陆续下架独立 ai 万能搜入口并将能力收回搜索主链路，重心明显转向高 roi 的“商家 agent”。 commure 案例揭示了垂直 b 端 agent 的新商业范式——“ai-enabled roll-up / 深度托管运营”，通过直接进入复杂合规流程赚取高粘性服务费，彻底摆脱套壳焦虑。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-engineering">工程实战</span>
+          <span class="sub-tag">Agent 产品壁垒</span>
+          
+          
+          <span class="tier-badge tier-community"><span class="tier-dot"></span>社区高热</span>
+        </div>
+        <div class="meta-right">
+          <span>划重点闭门会 · Latent Space · 2026-12-31</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:ag-4" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">Personal Agent 入口全面交火：上下文是不是真护城河？Commure 用 5.15 亿美元医院系统给出垂直 Agent 答案</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>2026 年末海内外大厂密集抢滩 Personal Agent 入口：海外 OpenAI 上线 Dots、xAI 推 Grok Bot、Meta 凭 Muse 重回牌桌；国内蚂蚁灵光、字节小豆、阿里千问 Go! 全面交火。北京一场汇聚 PA 负责人、Infra 架构师与投资人的闭门会聚焦“长期个人上下文能否构成创业公司护城河”展开激辩。另一边，医疗 AI 独角兽 Commure CTO 在 Latent Space 深度访谈中分享了截然不同的打法：背靠 General Catalyst 斥资 5.15 亿美元收购的真实医院体系作为试验田，让 AI Agent 深度接管医保计费与临床工作流。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>对所有 Agent 创业者与产品经理的灵魂拷问：通用 C 端 Personal Agent 极易被掌握账号体系与 OS 入口的巨头收割，单纯囤积对话记忆并非稳固壁垒；真正的护城河在于“拥有真实业务系统与闭环数据飞轮”。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-entry-ecosystem">🧵 脉络：Agent 入口大战、插件标准与开源/闭源分化</a>
+            <span class="evo-stage">AI 购物独立入口退潮 → Personal Agent 混战 vs 垂直重托管</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026 年初</span>
+                      <span class="evo-event">前情：阿里、字节率先掀起消费侧 AI 购物入口补贴大战，创业公司普遍寄望靠“个人记忆”建立壁垒。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026 下半年</span>
+                      <span class="evo-event">转折：淘天陆续下架独立 AI 万能搜转攻商家 Agent；C 端纯套壳助手融资遇冷。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-31</span>
+                      <span class="evo-event">今日对照：中美巨头全面贴身肉搏 Personal Agent，而 Commure 用“收购实体医院 + 深度托管计费”跑出高壁垒垂直范本。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">大厂 PA 入口混战</span><span class="metric-chip">$515M 真实医院试验田</span><span class="metric-chip">医疗计费 Agent 落地</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.huxiu.com/article/4918760.html?f=rss" target="_blank" rel="noopener noreferrer">PA 闭门会八大争议 ↗</a><a class="link-btn " href="https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/" target="_blank" rel="noopener noreferrer">Commure 医疗 Agent 访谈 ↗</a><a class="link-btn " href="https://www.leiphone.com/category/industrynews/06WppQbjfSCvVVQT.html" target="_blank" rel="noopener noreferrer">AI 购物转向商家 Agent ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>消费侧 AI 购物的退潮也是旁证：雷锋网报道显示，阿里淘天已陆续下架独立 AI 万能搜入口并将能力收回搜索主链路，重心明显转向高 ROI 的“商家 Agent”。</li><li>Commure 案例揭示了垂直 B 端 Agent 的新商业范式——“AI-enabled Roll-up / 深度托管运营”，通过直接进入复杂合规流程赚取高粘性服务费，彻底摆脱套壳焦虑。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    </div>
+    </section>
+
+    <section class="section" id="sec-embodied" data-sec="embodied_ai">
+      <div class="section-header">
+        <h2 class="section-title">🦾 具身智能前哨</h2>
+        <span class="section-desc">VLA、世界模型、开源仿真与数据集、本体硬件及真机 Demo</span>
+      </div>
+      <div class="card-stack" id="list-embodied">
+    <article class="card embodied-card" id="card-em-1" data-section="embodied_ai" data-uid="2026-12-31:em-1" data-search="小米发布通用基座 xiaomi-robotics-2、智平方开源 alphabrain 2.0；英伟达研究员泼冷水：48% 顶会论文还在刷旧榜 具身智能 vla 基座 · 评测打假 量子位 · 雷锋网 · nvidia 研究员长文 年底国内具身基础模型密集开源/发布：12 月 30 日小米推出“真实场景开箱即用”的通用机器人基座模型 xiaomi-robotics-2 并预告开源；前一日智平方（ai² robotics）发布并开源类脑具身大模型 alphabrain 2.0，称在 robodojo 与 robotwin 2.0 榜单刷新纪录且平均成功率大幅领先 gr00t n1.7。但就在同一时间，nvidia seattle robotics lab 研究员 moritz reuss 复盘了 1,162 篇 iclr 2027 机器人相关投稿（同比暴增 6–7 倍），尖锐指出其中 562 篇（高达 48%）仍在汇报已经高度饱和的 libero 桌面仿真分数。 一边是国产具身基座快速开源拉低门槛，一边是学术界与商业宣传严重“应试化”——在 libero 考到 98 分已无法证明真机泛化能力，2027 年评估具身模型必须紧盯真实非结构化场景成功率与长程恢复能力。 具身智能 vla 基座开源与评测泡沫出清 仿真刷分竞赛 → 真机泛化与净效评估 前情：libero 桌面仿真基准成为 vla 论文标配考卷，各家分数迅速卷至 95%–98% 饱和区。 标杆跃升：physical intelligence 发布 π1，展示实时观察意式浓缩萃取秒数并微调旋钮的闭环真机操作。 今日碰撞：小米/智平方连推开源通用基座，英伟达研究员用 1,162 篇顶会数据正式戳破“半数论文刷旧榜”泡沫。 iclr 投稿 1,162 篇 (6–7×) 48% 沉迷刷 libero xiaomi-robotics-2 将开源 alphabrain 2.0 开源 12 月中旬 physical intelligence 发布 π1 展示需要实时观察萃取秒数并微调旋钮的意式浓缩操作，代表真机闭环感知-动作反馈的新标杆。 同日 arxiv 推出的《interject》协议直击 vla 运行时评测痛点：量化衡量语言模型在执行中途纠偏到底有没有真正帮到冻结的 vla 策略，避免把机器人原本能自恢复的成功错算成“大模型显灵”。 《anthrovla》等新工作也在重点解决真机动作卡顿、action chunk 间停顿与全身协调不连贯的顽疾。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-embodied">具身智能</span>
+          <span class="sub-tag">VLA 基座 · 评测打假</span>
+          
+          
+          <span class="tier-badge tier-media"><span class="tier-dot"></span>行业报道</span>
+        </div>
+        <div class="meta-right">
+          <span>量子位 · 雷锋网 · NVIDIA 研究员长文 · 2026-12-31</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:em-1" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">小米发布通用基座 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0；英伟达研究员泼冷水：48% 顶会论文还在刷旧榜</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>年底国内具身基础模型密集开源/发布：12 月 30 日小米推出“真实场景开箱即用”的通用机器人基座模型 Xiaomi-Robotics-2 并预告开源；前一日智平方（AI² Robotics）发布并开源类脑具身大模型 AlphaBrain 2.0，称在 RoboDojo 与 RoboTwin 2.0 榜单刷新纪录且平均成功率大幅领先 GR00T N1.7。但就在同一时间，NVIDIA Seattle Robotics Lab 研究员 Moritz Reuss 复盘了 1,162 篇 ICLR 2027 机器人相关投稿（同比暴增 6–7 倍），尖锐指出其中 562 篇（高达 48%）仍在汇报已经高度饱和的 LIBERO 桌面仿真分数。</p>
+      <div class="callout embodied-callout"><span class="callout-lbl">值得关注</span>一边是国产具身基座快速开源拉低门槛，一边是学术界与商业宣传严重“应试化”——在 LIBERO 考到 98 分已无法证明真机泛化能力，2027 年评估具身模型必须紧盯真实非结构化场景成功率与长程恢复能力。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-embodied-vla-reality-check">🧵 脉络：具身智能 VLA 基座开源与评测泡沫出清</a>
+            <span class="evo-stage">仿真刷分竞赛 → 真机泛化与净效评估</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2025–2026 H1</span>
+                      <span class="evo-event">前情：LIBERO 桌面仿真基准成为 VLA 论文标配考卷，各家分数迅速卷至 95%–98% 饱和区。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-16</span>
+                      <span class="evo-event">标杆跃升：Physical Intelligence 发布 π1，展示实时观察意式浓缩萃取秒数并微调旋钮的闭环真机操作。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-31</span>
+                      <span class="evo-event">今日碰撞：小米/智平方连推开源通用基座，英伟达研究员用 1,162 篇顶会数据正式戳破“半数论文刷旧榜”泡沫。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">ICLR 投稿 1,162 篇 (6–7×)</span><span class="metric-chip">48% 沉迷刷 LIBERO</span><span class="metric-chip">Xiaomi-Robotics-2 将开源</span><span class="metric-chip">AlphaBrain 2.0 开源</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.huxiu.com/article/4918771.html?f=rss" target="_blank" rel="noopener noreferrer">英伟达研究员 1162 篇复盘 ↗</a><a class="link-btn " href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener noreferrer">小米 Xiaomi-Robotics-2 ↗</a><a class="link-btn " href="https://www.leiphone.com/category/robot/QK9fQ6YMcoV3UQjM.html" target="_blank" rel="noopener noreferrer">智平方 AlphaBrain 2.0 ↗</a><a class="link-btn " href="http://arxiv.org/abs/2612.48327v1" target="_blank" rel="noopener noreferrer">Interject 评测协议 (arXiv) ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>12 月中旬 Physical Intelligence 发布 π1 展示需要实时观察萃取秒数并微调旋钮的意式浓缩操作，代表真机闭环感知-动作反馈的新标杆。</li><li>同日 arXiv 推出的《Interject》协议直击 VLA 运行时评测痛点：量化衡量语言模型在执行中途纠偏到底有没有真正帮到冻结的 VLA 策略，避免把机器人原本能自恢复的成功错算成“大模型显灵”。</li><li>《AnthroVLA》等新工作也在重点解决真机动作卡顿、Action Chunk 间停顿与全身协调不连贯的顽疾。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card embodied-card" id="card-em-2" data-section="embodied_ai" data-uid="2026-12-31:em-2" data-search="具身仿真与世界模型提速：高德推全链路 abot-sim 0、字节推 seedworld 1.0，qmimic 单卡数分钟训完 10 万种人形动作 具身智能 仿真引擎 · 世界模型 量子位 · arxiv cs.ro 破解具身数据稀缺的基础设施正在全面提速：阿里旗下高德正式发布具身仿真平台 abot-sim 0，打通仿真训练全链路并实现真机补拣货成功率超 90%；字节 seed 团队推出世界模型 seedworld 1.0 preview。学术前沿方面，arxiv 新发两项重磅突破：dual-sim 将物理引擎与生成式视频世界模型互锁，解决长程生成动作漂移与跨本体微调难题；eth/raffaello d&#x27;andrea 团队的 qmimic 证明无需世界模型或可微仿真器，仅靠无模型离线强化学习（扩展 he-fastsac）即可在单张 gpu 上数分钟内训练出跟踪超 10 万种人形动作的单一策略。 过去制约具身智能的“遥操作采数太贵 + 仿真 sim2real 鸿沟 + 视频世界模型不守物理规律”三大痛点，正通过“物理-生成双锁仿真”与极速无模型 rl 协同破冰。 具身数据破局：物理-生成混合仿真与世界模型 遥操作采数瓶颈 → 物理-生成双锁仿真 + 极速 rl 前情：遥操作真机数据极度昂贵，而纯物理仿真视觉泛化差、纯视频世界模型则容易违背物理规律产生漂移。 基础铺垫：isaac lab v3、genesis、lerobot 生态成熟，推动行业转向“虚拟闭环大规模合成轨迹”。 今日突破：高德 abot-sim 0 真机拣货破 90%、字节推 seedworld 1.0，dual-sim 与 qmimic 同步击穿漂移与算力门槛。 abot-sim 真机拣货 &gt;90% 单卡数分钟 10 万+ 动作 seedworld 1.0 preview dual-sim 防漂移 qmimic 的工程意义极强：大幅简化了人形机器人底层全身运动跟踪（whole-body control）的训练复杂度，不再强依赖脆弱的可微仿真器梯度回传。 另一篇高价值论文《beyond raw simulation fps》提醒业界：在 8×a800 节点跑布料/柔体物理仿真时，瓶颈往往已不是 gpu 帧率，而是物理状态落盘存储与压缩吞吐。 同日由 chelsea finn、yilun du 参与的《memi》也在探索反向工程“机器人到底该记住什么”，直击长程具身任务的记忆瓶颈。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-embodied">具身智能</span>
+          <span class="sub-tag">仿真引擎 · 世界模型</span>
+          
+          
+          <span class="tier-badge tier-primary"><span class="tier-dot"></span>一手官方</span>
+        </div>
+        <div class="meta-right">
+          <span>量子位 · arXiv cs.RO · 2026-12-30</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:em-2" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">具身仿真与世界模型提速：高德推全链路 ABot-Sim 0、字节推 SeedWorld 1.0，QMimic 单卡数分钟训完 10 万种人形动作</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>破解具身数据稀缺的基础设施正在全面提速：阿里旗下高德正式发布具身仿真平台 ABot-Sim 0，打通仿真训练全链路并实现真机补拣货成功率超 90%；字节 Seed 团队推出世界模型 SeedWorld 1.0 Preview。学术前沿方面，arXiv 新发两项重磅突破：Dual-Sim 将物理引擎与生成式视频世界模型互锁，解决长程生成动作漂移与跨本体微调难题；ETH/Raffaello D&#x27;Andrea 团队的 QMimic 证明无需世界模型或可微仿真器，仅靠无模型离线强化学习（扩展 HE-FastSAC）即可在单张 GPU 上数分钟内训练出跟踪超 10 万种人形动作的单一策略。</p>
+      <div class="callout embodied-callout"><span class="callout-lbl">值得关注</span>过去制约具身智能的“遥操作采数太贵 + 仿真 Sim2Real 鸿沟 + 视频世界模型不守物理规律”三大痛点，正通过“物理-生成双锁仿真”与极速无模型 RL 协同破冰。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-embodied-sim-worldmodel">🧵 脉络：具身数据破局：物理-生成混合仿真与世界模型</a>
+            <span class="evo-stage">遥操作采数瓶颈 → 物理-生成双锁仿真 + 极速 RL</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2025–2026 H1</span>
+                      <span class="evo-event">前情：遥操作真机数据极度昂贵，而纯物理仿真视觉泛化差、纯视频世界模型则容易违背物理规律产生漂移。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026 Q3</span>
+                      <span class="evo-event">基础铺垫：Isaac Lab v3、Genesis、LeRobot 生态成熟，推动行业转向“虚拟闭环大规模合成轨迹”。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-30</span>
+                      <span class="evo-event">今日突破：高德 ABot-Sim 0 真机拣货破 90%、字节推 SeedWorld 1.0，Dual-Sim 与 QMimic 同步击穿漂移与算力门槛。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">ABot-Sim 真机拣货 &gt;90%</span><span class="metric-chip">单卡数分钟 10 万+ 动作</span><span class="metric-chip">SeedWorld 1.0 Preview</span><span class="metric-chip">Dual-Sim 防漂移</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener noreferrer">高德 ABot-Sim 0 ↗</a><a class="link-btn " href="http://arxiv.org/abs/2612.49114v1" target="_blank" rel="noopener noreferrer">QMimic (arXiv) ↗</a><a class="link-btn " href="http://arxiv.org/abs/2612.48815v1" target="_blank" rel="noopener noreferrer">Dual-Sim (arXiv) ↗</a><a class="link-btn " href="http://arxiv.org/abs/2612.48606v1" target="_blank" rel="noopener noreferrer">MEMI 具身记忆 (arXiv) ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>QMimic 的工程意义极强：大幅简化了人形机器人底层全身运动跟踪（Whole-Body Control）的训练复杂度，不再强依赖脆弱的可微仿真器梯度回传。</li><li>另一篇高价值论文《Beyond Raw Simulation FPS》提醒业界：在 8×A800 节点跑布料/柔体物理仿真时，瓶颈往往已不是 GPU 帧率，而是物理状态落盘存储与压缩吞吐。</li><li>同日由 Chelsea Finn、Yilun Du 参与的《MEMI》也在探索反向工程“机器人到底该记住什么”，直击长程具身任务的记忆瓶颈。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card embodied-card" id="card-em-3" data-section="embodied_ai" data-uid="2026-12-31:em-3" data-search="“90% 的 demo 无法交付”：anyware robotics 拆解 99.9% 工业落地引擎；自变量联手云深处进驻电网实战 具身智能 商业落地 · 大脑本体分工 the robot report · 虎嗅 · techcrunch 具身商业化正在进入“算财务账”的深水区。the robot report 深度拆解了 anyware robotics 如何将基础模型与 instinct 记忆模块、pixmo 硬件结合，攻克从“90% 成功率的惊艳 demo”跨越到“99.9% 工业级可靠交付”的部署引擎。国内方面，原本各自强调全栈自研的具身大模型公司「自变量」与四足本体龙头「云深处」罕见联手，推出联合机器人 quanxta q1 并已进驻浙江省电力科学研究院实测，可执行巡检及开柜门、按按钮、拧旋钮等精细运维操作。同时小鹏 ceo 何小鹏接受 techcrunch 采访时预言，三四年内小鹏人形机器人业务利润有望超过汽车业务。 自变量×云深处的合作释放出强烈行业信号：2026 年底“每家都从头造本体+训大脑”的狂热开始退潮，具备精细操作大脑与成熟运动控制本体的企业走向务实分工，先在电力、物流等高确定性工位跑通商业闭环。 具身商业化分工与物理 ai 底层基础设施重估 全栈卷样机 → 大脑/本体专业分工进真实工位 前情：具身初创几乎一律标榜“大模型+本体全栈自研”，融资故事侧重舞台空翻与实验室演示。 前奏：云深处刚发布自研导航 deepnav，自变量刚官宣对外输出模型服务，双方同时意识到重复造轮子效率过低。 今日合流：自变量×云深处联合落地电网实测，anyware 揭秘 90%→99.9% 工业交付鸿沟，分工时代正式开启。 90% demo → 99.9% 工业交付 quanxta q1 电网实测 小鹏预期 3–4 年利润超汽车 国内智东西同日发布的《对话前华为具身 1 号员工》也印证了类似判断：硬件本体量产与可靠性门槛远超预期，而通用大模型能力持续外溢正在加速重塑“具身大脑”的边界。 2026 年前三季度全球人形机器人出货量已突破 3.8 万台，行业核心考核指标已从“能跳舞/能叠衣”切换为“故障间隔时间、运维损耗与回本周期”。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-embodied">具身智能</span>
+          <span class="sub-tag">商业落地 · 大脑本体分工</span>
+          
+          
+          <span class="tier-badge tier-media"><span class="tier-dot"></span>行业报道</span>
+        </div>
+        <div class="meta-right">
+          <span>The Robot Report · 虎嗅 · TechCrunch · 2026-12-30</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:em-3" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">“90% 的 Demo 无法交付”：Anyware Robotics 拆解 99.9% 工业落地引擎；自变量联手云深处进驻电网实战</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>具身商业化正在进入“算财务账”的深水区。The Robot Report 深度拆解了 Anyware Robotics 如何将基础模型与 Instinct 记忆模块、Pixmo 硬件结合，攻克从“90% 成功率的惊艳 Demo”跨越到“99.9% 工业级可靠交付”的部署引擎。国内方面，原本各自强调全栈自研的具身大模型公司「自变量」与四足本体龙头「云深处」罕见联手，推出联合机器人 Quanxta Q1 并已进驻浙江省电力科学研究院实测，可执行巡检及开柜门、按按钮、拧旋钮等精细运维操作。同时小鹏 CEO 何小鹏接受 TechCrunch 采访时预言，三四年内小鹏人形机器人业务利润有望超过汽车业务。</p>
+      <div class="callout embodied-callout"><span class="callout-lbl">值得关注</span>自变量×云深处的合作释放出强烈行业信号：2026 年底“每家都从头造本体+训大脑”的狂热开始退潮，具备精细操作大脑与成熟运动控制本体的企业走向务实分工，先在电力、物流等高确定性工位跑通商业闭环。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-embodied-commercial-infra">🧵 脉络：具身商业化分工与物理 AI 底层基础设施重估</a>
+            <span class="evo-stage">全栈卷样机 → 大脑/本体专业分工进真实工位</span>
+            
+          </div>
+          <ul class="evo-timeline">
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2025–2026 H1</span>
+                      <span class="evo-event">前情：具身初创几乎一律标榜“大模型+本体全栈自研”，融资故事侧重舞台空翻与实验室演示。</span>
+                    </li>
+                    
+                    <li class="evo-node ">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12 下旬</span>
+                      <span class="evo-event">前奏：云深处刚发布自研导航 DeepNav，自变量刚官宣对外输出模型服务，双方同时意识到重复造轮子效率过低。</span>
+                    </li>
+                    
+                    <li class="evo-node current">
+                      <span class="evo-dot"></span>
+                      <span class="evo-when">2026-12-30</span>
+                      <span class="evo-event">今日合流：自变量×云深处联合落地电网实测，Anyware 揭秘 90%→99.9% 工业交付鸿沟，分工时代正式开启。</span>
+                    </li>
+                    </ul>
+        </div>
+        
+      <div class="metrics-row"><span class="metric-chip">90% Demo → 99.9% 工业交付</span><span class="metric-chip">Quanxta Q1 电网实测</span><span class="metric-chip">小鹏预期 3–4 年利润超汽车</span></div>
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai/" target="_blank" rel="noopener noreferrer">Anyware 工业部署引擎 ↗</a><a class="link-btn " href="https://www.huxiu.com/article/4918738.html?f=rss" target="_blank" rel="noopener noreferrer">自变量×云深处合作拆解 ↗</a><a class="link-btn " href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" target="_blank" rel="noopener noreferrer">何小鹏 TechCrunch 访谈 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>国内智东西同日发布的《对话前华为具身 1 号员工》也印证了类似判断：硬件本体量产与可靠性门槛远超预期，而通用大模型能力持续外溢正在加速重塑“具身大脑”的边界。</li><li>2026 年前三季度全球人形机器人出货量已突破 3.8 万台，行业核心考核指标已从“能跳舞/能叠衣”切换为“故障间隔时间、运维损耗与回本周期”。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    </div>
+    </section>
+
+    <section class="section" id="sec-split" data-sec="split">
+      <div class="two-col-grid">
+        <div id="col-projects" data-sec="projects">
+          <div class="section-header">
+            <h2 class="section-title">🚀 潜力新项目</h2>
+            <span class="section-desc">GitHub / HF 近期黑马与核心发布</span>
+          </div>
+          <div class="card-stack" id="list-projects">
+    <article class="card " id="card-pr-1" data-section="projects" data-uid="2026-12-31:pr-1" data-search="cursor 官方插件规范与插件仓库登顶日榜 cursor/plugins ai agent 头部编码 agent 平台 cursor 正式开源其插件规范与官方插件集合，单日斩获 2,574 star 强势霸榜 github trending，为团队沉淀可复用、可分发的 agent 能力包提供了标准形态。 配合同日霸榜的 `obra/superpowers`（+541）与 `mattpocock/skills`（+1,689），coding agent 正从“个人折腾系统提示词”全面步入标准化 skills / plugins 生态分发期。 agent 入口大战、插件标准与开源/闭源分化 散装 prompt → 标准化 skills / plugins 分发 同日 github 热门还包括反检测 agent 专用浏览器运行时 `yushui2022/moltskin-browser`（+520 stars，支持 claude/codex/mcp 隔离配置）与自主红队黑客 agent `bittersecurity/decepticon`（+2,052 stars）。 建议做团队 ai 工程基建的开发者重点参考其插件声明格式，与 mcp / skills 体系做好解耦设计。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-project">AI Agent</span>
+          
+          <span class="stars-badge">★2,574 今日飙升</span>
+          <span class="sub-tag">Spec · Coding Agent</span>
+          <span class="tier-badge tier-primary"><span class="tier-dot"></span>一手官方</span>
+        </div>
+        <div class="meta-right">
+          <span></span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:pr-1" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title"><span class="repo-name">cursor/plugins</span>Cursor 官方插件规范与插件仓库登顶日榜</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>头部编码 Agent 平台 Cursor 正式开源其插件规范与官方插件集合，单日斩获 2,574 Star 强势霸榜 GitHub Trending，为团队沉淀可复用、可分发的 Agent 能力包提供了标准形态。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>配合同日霸榜的 `obra/superpowers`（+541）与 `mattpocock/skills`（+1,689），Coding Agent 正从“个人折腾系统提示词”全面步入标准化 Skills / Plugins 生态分发期。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-entry-ecosystem">🧵 脉络：Agent 入口大战、插件标准与开源/闭源分化</a>
+            <span class="evo-stage">散装 Prompt → 标准化 Skills / Plugins 分发</span>
+            
+          </div>
+          
+        </div>
+        
+      
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://github.com/cursor/plugins" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><a class="link-btn " href="https://github.com/yushui2022/Moltskin-Browser" target="_blank" rel="noopener noreferrer">Moltskin-Browser ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>同日 GitHub 热门还包括反检测 Agent 专用浏览器运行时 `yushui2022/Moltskin-Browser`（+520 Stars，支持 Claude/Codex/MCP 隔离配置）与自主红队黑客 Agent `BitterSecurity/Decepticon`（+2,052 Stars）。</li><li>建议做团队 AI 工程基建的开发者重点参考其插件声明格式，与 MCP / Skills 体系做好解耦设计。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card " id="card-pr-2" data-section="projects" data-uid="2026-12-31:pr-2" data-search="4b 轻量级物理世界理解与长程具身动作开源基座 taichu-ai/zdtaichu5.1-4b 具身智能 紫东太初团队两周内新建并开源的多模态具身基座模型，仅以 4b 参数体量聚焦物理世界理解与长程具身动作规划，采用友好的 apache-2.0 商用开源协议，短时间内收获超 3,500 star。 机器人本体对端侧算力与低延迟极其敏感，4b 级轻量可商用具身基座让中小团队和高校实验室无需昂贵集群就能在真实边缘硬件上跑通完整 vla 闭环。 具身智能 vla 基座开源与评测泡沫出清 云端大模型试水 → 4b 端侧可商用开源 vla apache-2.0 协议对机器人整机厂商非常友好，可直接嵌入商业产品二次微调。 值得与刚更新至 v0.7.1 的 hugging face `lerobot` 以及 v3.1.0 的 `isaaclab` 组合测试端到端真机部署表现。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-embodied">具身智能</span>
+          
+          <span class="stars-badge">★3,523 · 14天新建</span>
+          <span class="sub-tag">Python · Apache-2.0</span>
+          <span class="tier-badge tier-primary"><span class="tier-dot"></span>一手官方</span>
+        </div>
+        <div class="meta-right">
+          <span></span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:pr-2" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title"><span class="repo-name">Taichu-AI/ZDTaichu5.1-4B</span>4B 轻量级物理世界理解与长程具身动作开源基座</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>紫东太初团队两周内新建并开源的多模态具身基座模型，仅以 4B 参数体量聚焦物理世界理解与长程具身动作规划，采用友好的 Apache-2.0 商用开源协议，短时间内收获超 3,500 Star。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>机器人本体对端侧算力与低延迟极其敏感，4B 级轻量可商用具身基座让中小团队和高校实验室无需昂贵集群就能在真实边缘硬件上跑通完整 VLA 闭环。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-embodied-vla-reality-check">🧵 脉络：具身智能 VLA 基座开源与评测泡沫出清</a>
+            <span class="evo-stage">云端大模型试水 → 4B 端侧可商用开源 VLA</span>
+            
+          </div>
+          
+        </div>
+        
+      
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://github.com/Taichu-AI/ZDTaichu5.1-4B" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>Apache-2.0 协议对机器人整机厂商非常友好，可直接嵌入商业产品二次微调。</li><li>值得与刚更新至 v0.7.1 的 Hugging Face `lerobot` 以及 v3.1.0 的 `IsaacLab` 组合测试端到端真机部署表现。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card " id="card-pr-3" data-section="projects" data-uid="2026-12-31:pr-3" data-search="rust + metal 4.1 推理引擎：23gb 内存跑 95b moe erfanzar/inferrax ai infra 专为 apple silicon 打造的独立 rust + metal 4.1 大模型推理与服务引擎，主打极致内存压缩与统一内存利用率，宣称仅需约 23 gib 内存即可在 mac 本机流畅运行 95b 参数量级 moe 模型（如刚登顶 hf 的 mistral nemochonk-nano-95b-a7b）。 本地化、隐私敏感的个人 ai agent 一直受限于端侧模型智力上限；当 32gb 内存的 mac 就能本地承载近百 b 级 moe 模型，端侧常驻 agent 的可用性将迎来质变。 agent 入口大战、插件标准与开源/闭源分化 端侧 7b 玩具模型 → 消费级 mac 承载近百 b moe 完全独立于 llama.cpp 体系，用纯 rust 直接面向 metal 4.1 优化，mit 协议方便二次集成进本地 agent runtime。 同期 hf trending 榜上 mistral `nemochonk-nano-95b-a7b`（仅激活 7b）与 `qwen4-35b-a3b`（仅激活 3b）的爆发，证明“大总参 + 小激活 moe”正是端侧推理引擎的绝配。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-project">AI Infra</span>
+          
+          <span class="stars-badge">★1,141 · 14天新建</span>
+          <span class="sub-tag">Rust · Metal 4.1 · MIT</span>
+          <span class="tier-badge tier-primary"><span class="tier-dot"></span>一手官方</span>
+        </div>
+        <div class="meta-right">
+          <span></span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:pr-3" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title"><span class="repo-name">erfanzar/inferrax</span>Rust + Metal 4.1 推理引擎：23GB 内存跑 95B MoE</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>专为 Apple Silicon 打造的独立 Rust + Metal 4.1 大模型推理与服务引擎，主打极致内存压缩与统一内存利用率，宣称仅需约 23 GiB 内存即可在 Mac 本机流畅运行 95B 参数量级 MoE 模型（如刚登顶 HF 的 Mistral NemoChonk-Nano-95B-A7B）。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>本地化、隐私敏感的个人 AI Agent 一直受限于端侧模型智力上限；当 32GB 内存的 Mac 就能本地承载近百 B 级 MoE 模型，端侧常驻 Agent 的可用性将迎来质变。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-entry-ecosystem">🧵 脉络：Agent 入口大战、插件标准与开源/闭源分化</a>
+            <span class="evo-stage">端侧 7B 玩具模型 → 消费级 Mac 承载近百 B MoE</span>
+            
+          </div>
+          
+        </div>
+        
+      
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://github.com/erfanzar/inferrax" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><a class="link-btn " href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview" target="_blank" rel="noopener noreferrer">95B MoE 适配模型 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>完全独立于 llama.cpp 体系，用纯 Rust 直接面向 Metal 4.1 优化，MIT 协议方便二次集成进本地 Agent Runtime。</li><li>同期 HF Trending 榜上 Mistral `NemoChonk-Nano-95B-A7B`（仅激活 7B）与 `Qwen4-35B-A3B`（仅激活 3B）的爆发，证明“大总参 + 小激活 MoE”正是端侧推理引擎的绝配。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    </div>
+        </div>
+        <div id="col-industry" data-sec="industry">
+          <div class="section-header">
+            <h2 class="section-title">🏢 新公司、融资与慢变量</h2>
+            <span class="section-desc">初创动态、资本信号、算力与政策</span>
+          </div>
+          <div class="card-stack" id="list-industry">
+    <article class="card " id="card-in-1" data-section="industry" data-uid="2026-12-31:in-1" data-search="物理 ai 资本转向底层：灵境智源半年再获数亿元造原生芯片，蚂蚁灵波 60 亿元 a 轮收官 2026 融资 · 物理 ai 基础设施 雷锋网 · the robot report 专注“物理 ai 原生计算与控制芯片”的初创公司上海灵境智源宣布连获数亿元 pre-a 及 a 轮融资（国投先导、国富融通分别领投，经纬创投追投），距其 7 月超亿元天使轮不足半年。与此同时，蚂蚁集团旗下具身公司蚂蚁灵波刚完成 60 亿元超大体量 a 轮融资，the robot report 盘点显示 2026 全年全球已有 10 笔机器人领域单笔融资突破 10 亿美元（含 physical intelligence、neura robotics 等）。 一级市场对“纯拼装样机、卷空翻参数”的本体故事明显降温，大资金正一边向极少数头部平台集中，一边重仓押注专用芯片、控制器与仿真底座等上游“卖水人”。 具身商业化分工与物理 ai 底层基础设施重估 本体百花齐放 → 头部极度集中 + 上游芯片重估 同日国内具身制鞋机器人厂商中科慧灵亦宣布获数千万元 a3 轮（鼎晖百孚独家投资），披露 2026 在手工业订单超 4 亿元，再次印证“真实订单与财务闭环”已成为年底融资硬门槛。 灵境智源切入的是传统 gpu 算力与机器人高实时低功耗运控之间的架构空白，若能打通 vla 推理与实时伺服控制，商业壁垒高于通用本体。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-industry">前沿</span>
+          <span class="sub-tag">融资 · 物理 AI 基础设施</span>
+          
+          
+          <span class="tier-badge tier-media"><span class="tier-dot"></span>行业报道</span>
+        </div>
+        <div class="meta-right">
+          <span>雷锋网 · The Robot Report · 2026-12-31</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:in-1" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">物理 AI 资本转向底层：灵境智源半年再获数亿元造原生芯片，蚂蚁灵波 60 亿元 A 轮收官 2026</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>专注“物理 AI 原生计算与控制芯片”的初创公司上海灵境智源宣布连获数亿元 Pre-A 及 A 轮融资（国投先导、国富融通分别领投，经纬创投追投），距其 7 月超亿元天使轮不足半年。与此同时，蚂蚁集团旗下具身公司蚂蚁灵波刚完成 60 亿元超大体量 A 轮融资，The Robot Report 盘点显示 2026 全年全球已有 10 笔机器人领域单笔融资突破 10 亿美元（含 Physical Intelligence、NEURA Robotics 等）。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>一级市场对“纯拼装样机、卷空翻参数”的本体故事明显降温，大资金正一边向极少数头部平台集中，一边重仓押注专用芯片、控制器与仿真底座等上游“卖水人”。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-embodied-commercial-infra">🧵 脉络：具身商业化分工与物理 AI 底层基础设施重估</a>
+            <span class="evo-stage">本体百花齐放 → 头部极度集中 + 上游芯片重估</span>
+            
+          </div>
+          
+        </div>
+        
+      
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.leiphone.com/category/industrynews/VpYhgtBkVLgHglpc.html" target="_blank" rel="noopener noreferrer">灵境智源融资报道 ↗</a><a class="link-btn " href="https://www.therobotreport.com/10-robotics-funding-deals-worth-more-than-1b-in-2026/" target="_blank" rel="noopener noreferrer">2026 十大 $1B+ 机器人融资 ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>同日国内具身制鞋机器人厂商中科慧灵亦宣布获数千万元 A3 轮（鼎晖百孚独家投资），披露 2026 在手工业订单超 4 亿元，再次印证“真实订单与财务闭环”已成为年底融资硬门槛。</li><li>灵境智源切入的是传统 GPU 算力与机器人高实时低功耗运控之间的架构空白，若能打通 VLA 推理与实时伺服控制，商业壁垒高于通用本体。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card " id="card-in-2" data-section="industry" data-uid="2026-12-31:in-2" data-search="巨头年终暗战：腾讯全员信押注 workbuddy 与 100t 日调用；grok5 开启工程内测，gpt-6.3 遭降智质疑 大厂战略 · 社区口碑 aibase · nyt · hacker news 12 月 31 日腾讯总办发布新年全员信，披露自研 hy 模型日调用量已突破 100t token、tob 办公产品 workbuddy 领跑行业，并明确要求所有核心业务全面转向 ai 创业。海外方面，马斯克宣布 spacexsi 新一代模型命名为 grok5 并已向特定客户小范围开放测试，称其在特斯拉与 spacex 真实工程基准上超越现有公开模型；但同时《纽约时报》爆料 spacex 团队曾秘密借 claude 训练 grok（hn 冲上 500 赞），另有开发者发视频对比质疑 openai gpt-6.3 astra 仅隔 12 天便出现明显“暗中降智”。 大厂正在把 ai agent 升级为公司级核心战役，但对开发者而言，闭源模型可能存在的“无预警性能漂移”与隐私合规诉讼（anthropic 同日亦在 hn 遭遇桌面端隐私集体诉讼讨论）意味着多模型容灾与自有回归评测必不可少。 生产级 agent 可靠性、形式化护栏与真实评测 单闭源 api 绑定 → 多模型容灾 + 持续回归监控 微软 office 负责人同日强硬回怼称 chatgpt/claude 原生办公套件仍是“玩具”，强调微软的护城河在于企业权限、合规体系与既有工作流——这也正是腾讯 workbuddy 等 tob agent 必须正面翻越的大山。 如果业务深度绑定单一闭源 api，建议将关键 prompt 纳入每日自动化 eval 监控，第一时间发现隐性路由降级或能力衰减。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-evals">前沿</span>
+          <span class="sub-tag">大厂战略 · 社区口碑</span>
+          
+          
+          <span class="tier-badge tier-media"><span class="tier-dot"></span>行业报道</span>
+        </div>
+        <div class="meta-right">
+          <span>AIbase · NYT · Hacker News · 2026-12-31</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:in-2" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">巨头年终暗战：腾讯全员信押注 WorkBuddy 与 100T 日调用；Grok5 开启工程内测，GPT-6.3 遭降智质疑</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>12 月 31 日腾讯总办发布新年全员信，披露自研 Hy 模型日调用量已突破 100T Token、ToB 办公产品 WorkBuddy 领跑行业，并明确要求所有核心业务全面转向 AI 创业。海外方面，马斯克宣布 SpaceXSI 新一代模型命名为 Grok5 并已向特定客户小范围开放测试，称其在特斯拉与 SpaceX 真实工程基准上超越现有公开模型；但同时《纽约时报》爆料 SpaceX 团队曾秘密借 Claude 训练 Grok（HN 冲上 500 赞），另有开发者发视频对比质疑 OpenAI GPT-6.3 Astra 仅隔 12 天便出现明显“暗中降智”。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>大厂正在把 AI Agent 升级为公司级核心战役，但对开发者而言，闭源模型可能存在的“无预警性能漂移”与隐私合规诉讼（Anthropic 同日亦在 HN 遭遇桌面端隐私集体诉讼讨论）意味着多模型容灾与自有回归评测必不可少。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-reliability-evals">🧵 脉络：生产级 Agent 可靠性、形式化护栏与真实评测</a>
+            <span class="evo-stage">单闭源 API 绑定 → 多模型容灾 + 持续回归监控</span>
+            
+          </div>
+          
+        </div>
+        
+      
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.aibase.com/news/43208" target="_blank" rel="noopener noreferrer">腾讯总办全员信 ↗</a><a class="link-btn " href="https://www.aibase.com/news/43204" target="_blank" rel="noopener noreferrer">Grok5 小范围测试 ↗</a><a class="link-btn " href="https://www.aibase.com/news/43196" target="_blank" rel="noopener noreferrer">GPT-6.3 疑似降智对比 ↗</a><a class="link-btn " href="https://news.ycombinator.com/item?id=51121955" target="_blank" rel="noopener noreferrer">NYT: SpaceX 与 Claude (HN 500★) ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>微软 Office 负责人同日强硬回怼称 ChatGPT/Claude 原生办公套件仍是“玩具”，强调微软的护城河在于企业权限、合规体系与既有工作流——这也正是腾讯 WorkBuddy 等 ToB Agent 必须正面翻越的大山。</li><li>如果业务深度绑定单一闭源 API，建议将关键 Prompt 纳入每日自动化 Eval 监控，第一时间发现隐性路由降级或能力衰减。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    
+    <article class="card " id="card-in-3" data-section="industry" data-uid="2026-12-31:in-3" data-search="慢变量雷达：ai 耗电飙升逼美能源部叫停燃煤电厂退役；字节辟谣 seedance 用国产算力推理及 45 亿 arr 算力与能源慢变量 aibase 快讯 · 晚点 latepost 面对 ai 数据中心用电量失控式飙升，美国能源部动用紧急权力叫停明尼苏达州等地老旧燃煤电厂退役计划，多州拉响电网容量警报。国内算力侧同样传出关键澄清：针对此前《晚点》报道称字节视频模型 seedance 下半年 arr 逼近 45 亿美元且近期增速放缓、3.0 将强化 agent 能力，豆包公关负责人 12 月 30 日晚正式否认 45 亿 arr 传闻，并称近期新获取的国产算力并未用于 seedance 推理，推理目前仍主要由老旧芯片承担。 电力供给与高性价比推理芯片的可得性，正在成为比算法创新更刚性的物理天花板——尤其在视频生成与长程 agent 并发调用量突破百 t token 级之后，推理成本与能耗直接决定商业模式能不能算平账。 ai agent 成本重构与 harness 工程化 算力军备竞赛 → 电力与推理成本硬约束 算力与能源约束也直接解释了为什么今天 kimi k3.2 flash（降本 64%）、google spannercg（砍 token 50%）以及本地 23gb 跑 95b moe 的 `inferrax` 会同步成为焦点——“极致算力效率”已成全行业头号命题。">
+      <div class="card-meta">
+        <div class="meta-left">
+          <span class="tag tag-industry">前沿</span>
+          <span class="sub-tag">算力与能源慢变量</span>
+          
+          
+          <span class="tier-badge tier-media"><span class="tier-dot"></span>行业报道</span>
+        </div>
+        <div class="meta-right">
+          <span>AIbase 快讯 · 晚点 LatePost · 2026-12-31</span>
+          <button class="bookmark-btn" type="button" data-bookmark="2026-12-31:in-3" title="收藏此条">☆</button>
+        </div>
+      </div>
+      <h3 class="card-title">慢变量雷达：AI 耗电飙升逼美能源部叫停燃煤电厂退役；字节辟谣 Seedance 用国产算力推理及 45 亿 ARR</h3>
+      <p class="card-what"><strong class="lbl">是什么：</strong>面对 AI 数据中心用电量失控式飙升，美国能源部动用紧急权力叫停明尼苏达州等地老旧燃煤电厂退役计划，多州拉响电网容量警报。国内算力侧同样传出关键澄清：针对此前《晚点》报道称字节视频模型 Seedance 下半年 ARR 逼近 45 亿美元且近期增速放缓、3.0 将强化 Agent 能力，豆包公关负责人 12 月 30 日晚正式否认 45 亿 ARR 传闻，并称近期新获取的国产算力并未用于 Seedance 推理，推理目前仍主要由老旧芯片承担。</p>
+      <div class="callout"><span class="callout-lbl">值得关注</span>电力供给与高性价比推理芯片的可得性，正在成为比算法创新更刚性的物理天花板——尤其在视频生成与长程 Agent 并发调用量突破百 T Token 级之后，推理成本与能耗直接决定商业模式能不能算平账。</div>
+      
+        <div class="evo-box">
+          <div class="evo-head">
+            <a class="evo-thread-link" href="#story-agent-cost-harness">🧵 脉络：AI Agent 成本重构与 Harness 工程化</a>
+            <span class="evo-stage">算力军备竞赛 → 电力与推理成本硬约束</span>
+            
+          </div>
+          
+        </div>
+        
+      
+      <div class="card-footer">
+        <div class="links-row"><a class="link-btn primary" href="https://www.aibase.com/news/43207" target="_blank" rel="noopener noreferrer">美能源部电网警报 ↗</a><a class="link-btn " href="https://www.aibase.com/news/43206" target="_blank" rel="noopener noreferrer">字节回应 Seedance 算力与 ARR ↗</a><a class="link-btn " href="https://www.latepost.com/news/dj_detail/3893/" target="_blank" rel="noopener noreferrer">晚点：Seedance 3.0 强化 Agent ↗</a></div>
+      </div>
+      
+        <details class="deep-details">
+          <summary class="expand-btn">展开深度拆解</summary>
+          <div class="deep-layer">
+            <div class="deep-title">深度拆解 &amp; 关键细节</div>
+            <ul class="deep-list"><li>算力与能源约束也直接解释了为什么今天 Kimi K3.2 Flash（降本 64%）、Google SpannerCG（砍 Token 50%）以及本地 23GB 跑 95B MoE 的 `inferrax` 会同步成为焦点——“极致算力效率”已成全行业头号命题。</li></ul>
+          </div>
+        </details>
+        
+    </article>
+    </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="empty-state hidden" id="emptyState">
+      当前筛选条件或关键词没有匹配条目。点击“全部”或清空搜索即可恢复完整日报。
+    </div>
+
+    <section class="section" id="sec-trend">
+      <div class="section-header">
+        <h2 class="section-title">🧭 核心主线演化图谱 · Storyline Tracker</h2>
+        <span class="section-desc">跨日历史关联账本 · 把每天的碎片新闻串成长期趋势曲线</span>
+      </div>
+      <div class="trend-card">
+        <p class="trend-narrative">纵观今日 15 条精选信号，AI Agent 与具身智能不约而同进入“挤水分、拼工程、算实账”的成年礼：Agent 侧正通过 Planner+Flash 异构编排、MCP 代码图谱与形式化协议压低推理账单并消除随机幻觉；具身侧则从刷爆 LIBERO 旧榜的狂欢回归到混合仿真、大脑/本体务实分工与原生计算芯片基建。以下 6 条核心演化主线已沉淀至本地持久化账本，未来每日进展将持续自动串联成线。</p>
+        <div class="trend-chips" id="trendChips"><button class="trend-chip" type="button" data-trend-kw="Agent Harness 成本优化"># Agent Harness 成本优化 <span class="trend-cnt">1期</span></button><button class="trend-chip" type="button" data-trend-kw="异构多 Agent 编排"># 异构多 Agent 编排 <span class="trend-cnt">1期</span></button><button class="trend-chip" type="button" data-trend-kw="具身评测泡沫反思"># 具身评测泡沫反思 <span class="trend-cnt">1期</span></button><button class="trend-chip" type="button" data-trend-kw="物理-生成混合仿真"># 物理-生成混合仿真 <span class="trend-cnt">1期</span></button><button class="trend-chip" type="button" data-trend-kw="物理 AI 底层基础设施"># 物理 AI 底层基础设施 <span class="trend-cnt">1期</span></button><button class="trend-chip" type="button" data-trend-kw="端侧 MoE 推理"># 端侧 MoE 推理 <span class="trend-cnt">1期</span></button></div>
+      </div>
+      <div class="storyline-grid">
+            <div class="story-card" id="story-agent-cost-harness">
+              <div class="story-head">
+                <span class="tag tag-agent">今日主线</span>
+              </div>
+              <div class="story-title">AI Agent 成本重构与 Harness 工程化</div>
+              <p class="story-summary">生产级 Agent 的竞争已从“堆更贵旗舰模型”转向外层控制壳（Harness）、结构化上下文基础设施与 Planner+Flash 异构成本架构。</p>
+              <ul class="evo-timeline">
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026 H1</span>
+                  <span class="evo-event">MCP 成为工具连接事实标准，但编码 Agent 直接 grep/读取大仓库导致上下文 Token 急剧膨胀</span>
+                </li>
+                
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12 中旬</span>
+                  <span class="evo-event">OpenAI GPT-6.3 Astra 推出 24 小时持久模式，DeepSeek 发布 V4.1-Flash，长时后台 Agent 正式进入规模运行期</span>
+                </li>
+                
+                <li class="evo-node current">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-31</span>
+                  <span class="evo-event">Kimi K3.2 Flash 以“1 旗舰+10 Flash”压低费用 64%；Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Harness 实测曝同模型 4 倍账单差</span>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="story-card" id="story-agent-reliability-evals">
+              <div class="story-head">
+                <span class="tag tag-evals">今日主线</span>
+              </div>
+              <div class="story-title">生产级 Agent 可靠性、形式化护栏与真实评测</div>
+              <p class="story-summary">随着多 Agent 进入真实代码库与企业流程，行业正从“单次跑通即胜利”补课至形式化协议验证、统计级回归评测与防闭源漂移容灾。</p>
+              <ul class="evo-timeline">
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026 Q3</span>
+                  <span class="evo-event">MCP 进入 Linux 基金会旗下 Agentic AI Foundation 治理并固化无状态协议核心，工具生态爆发但运行时安全事故频发</span>
+                </li>
+                
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12 下旬</span>
+                  <span class="evo-event">Cursor / Claude Code 生态暴露本地配置与隐私边界争议，社区转向“信任与护栏”工程建设</span>
+                </li>
+                
+                <li class="evo-node current">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-31</span>
+                  <span class="evo-event">EviMap 揭露 31.9% 所谓 Harness 修复属随机噪声；ProtoGuard 提出多 Agent 形式化协议验证；GPT-6.3 遭 12 天能力波动质疑</span>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="story-card" id="story-agent-entry-ecosystem">
+              <div class="story-head">
+                <span class="tag tag-engineering">今日主线</span>
+              </div>
+              <div class="story-title">Agent 入口大战、插件标准与开源/闭源分化</div>
+              <p class="story-summary">C 端 Personal Agent 与 B 端垂直托管 Agent 路线分野加剧；头部大厂在多模态旗舰上试探收紧开源，同时端侧 MoE 推理引擎快速崛起。</p>
+              <ul class="evo-timeline">
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026 年初</span>
+                  <span class="evo-event">国内大厂押注消费侧 AI 购物独立入口，海外以 Coding Agent（Cursor / Claude Code / Devin）率先跑出高付费率</span>
+                </li>
+                
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026 Q4</span>
+                  <span class="evo-event">淘天陆续下架独立 AI 万能搜转攻商家 Agent；大厂全面转向 Personal Agent 超级入口与 ToB 办公套件竞争</span>
+                </li>
+                
+                <li class="evo-node current">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-31</span>
+                  <span class="evo-event">Cursor 开源官方插件规范登顶 GitHub；腾讯全员信重压 WorkBuddy；阿里 Qwen 多模态转向闭源而 Rust 引擎 inferrax 实现 Mac 23GB 跑 95B MoE</span>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="story-card" id="story-embodied-vla-reality-check">
+              <div class="story-head">
+                <span class="tag tag-embodied">今日主线</span>
+              </div>
+              <div class="story-title">具身智能 VLA 基座开源与评测泡沫出清</div>
+              <p class="story-summary">国内外具身基础模型加速开源普及，但传统桌面仿真榜单已高度饱和，行业开始转向真机闭环泛化、动作连续性与运行时纠偏净值评估。</p>
+              <ul class="evo-timeline">
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2025–2026 H1</span>
+                  <span class="evo-event">LIBERO 等桌面仿真基准成为 VLA 论文标配，各路模型分数快速逼近 95%–98% 天花板</span>
+                </li>
+                
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-16</span>
+                  <span class="evo-event">Physical Intelligence 发布 π1，展示实时观测萃取时间并微调旋钮的连续闭环真机操控能力</span>
+                </li>
+                
+                <li class="evo-node current">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-31</span>
+                  <span class="evo-event">小米发布通用基座 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0、紫东太初开源 4B 端侧具身基座；英伟达研究员复盘 1,162 篇投稿直指 48% 仍在刷 LIBERO 旧榜</span>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="story-card" id="story-embodied-sim-worldmodel">
+              <div class="story-head">
+                <span class="tag tag-embodied">今日主线</span>
+              </div>
+              <div class="story-title">具身数据破局：物理-生成混合仿真与世界模型</div>
+              <p class="story-summary">为摆脱昂贵的真机遥操作采数瓶颈，行业从纯物理引擎或纯视频生成转向“物理状态互锁 + 生成式视觉世界模型”以及极速离线 RL 训练。</p>
+              <ul class="evo-timeline">
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026 H1–Q3</span>
+                  <span class="evo-event">Isaac Lab、Genesis、LeRobot 推动开源仿真与遥操作工具链成熟，但纯视频世界模型长程易漂移、Sim2Real 鸿沟犹存</span>
+                </li>
+                
+                <li class="evo-node current">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-31</span>
+                  <span class="evo-event">高德发布全链路仿真平台 ABot-Sim 0（真机补拣货 &gt;90%）；字节推 SeedWorld 1.0 Preview；Dual-Sim 与单卡数分钟训 10 万动作的 QMimic 同步突破</span>
+                </li>
+                </ul>
+            </div>
+            
+            <div class="story-card" id="story-embodied-commercial-infra">
+              <div class="story-head">
+                <span class="tag tag-industry">今日主线</span>
+              </div>
+              <div class="story-title">具身商业化分工与物理 AI 底层基础设施重估</div>
+              <p class="story-summary">当全球人形出货破 3.8 万台、90% Demo 难以进厂的现实浮现，资本与产业同步从“全栈造样机”转向大脑/本体务实分工与原生芯片/能源基建。</p>
+              <ul class="evo-timeline">
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026 Q1–Q3</span>
+                  <span class="evo-event">全球人形机器人出货量突破 3.8 万台，全年诞生 10 笔超 10 亿美元机器人巨额融资，但年底一级市场对纯样机估值趋严</span>
+                </li>
+                
+                <li class="evo-node ">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-29</span>
+                  <span class="evo-event">蚂蚁灵波完成 60 亿元超大体量 A 轮融资，押注具身原生基础模型与商业化交付</span>
+                </li>
+                
+                <li class="evo-node current">
+                  <span class="evo-dot"></span>
+                  <span class="evo-when">2026-12-31</span>
+                  <span class="evo-event">自变量×云深处打破全栈执念联手落地电力巡检；物理 AI 原生芯片商灵境智源半年再融数亿；Anyware 拆解 90%→99.9% 工业部署引擎</span>
+                </li>
+                </ul>
+            </div>
+            </div>
+      <details class="inline-archive-details">
+        <summary>📚 全部本地历史归档（1 期）</summary>
+        <div class="inline-archive-grid">
+        <a class="archive-item current" href="./2026-12-31.html">
+          <div class="archive-item-top">
+            <span>2026-12-31 · #1（当前）</span>
+            <span style="color:var(--text-muted);font-weight:500;">15 条</span>
+          </div>
+          <div class="archive-item-thesis">2026 收官日，AI Agent 竞争已从“卷单模型榜单”全面下沉到 Harness 工程、代码图谱上下文与异构成本架构；具身智能则一边迎来小米/智平方开源基座与全链路仿真，一边直面近半数顶会论文沉迷刷旧榜的现实拷问。</div>
+        </a>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer-note">
+      <div>Frontier Pulse · 本地离线归档版 · 快捷键：<span class="cov-mono">/</span> 搜索 · <span class="cov-mono">1/2/3</span> 切换阅读密度 · <span class="cov-mono">d</span> 深浅主题</div>
+      <div>生成于 2026-12-31 15:36:00</div>
+    </footer>
+  </main>
+
+  <!-- Archive Drawer (JS enhanced) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="archiveDrawer" aria-label="历史日报归档">
+    <div class="drawer-head">
+      <div>
+        <div style="font-weight:700;font-size:15.5px;">📚 本地每日留存归档</div>
+        <div style="font-size:12px;color:var(--text-muted);">本地已留存 1 期 · 支持跨日全文检索</div>
+      </div>
+      <button class="icon-btn" type="button" id="closeArchiveBtn">✕</button>
+    </div>
+    <div class="drawer-search-wrap">
+      <input class="search-input" id="archiveSearchInput" type="search" placeholder="跨所有历史期数搜索（如 MCP / VLA / 融资）…" />
+    </div>
+    <div class="drawer-list" id="archiveList">
+        <a class="archive-item current" href="./2026-12-31.html">
+          <div class="archive-item-top">
+            <span>2026-12-31 · #1（当前）</span>
+            <span style="color:var(--text-muted);font-weight:500;">15 条</span>
+          </div>
+          <div class="archive-item-thesis">2026 收官日，AI Agent 竞争已从“卷单模型榜单”全面下沉到 Harness 工程、代码图谱上下文与异构成本架构；具身智能则一边迎来小米/智平方开源基座与全链路仿真，一边直面近半数顶会论文沉迷刷旧榜的现实拷问。</div>
+        </a>
+        </div>
+  </aside>
+
+  <script src="../data/archive_index.js"></script>
+  <script id="fallback-archive-data" type="application/json">{"latest_date": "2026-12-31", "total_issues": 1, "trending_14d": [{"keyword": "Agent Harness 成本优化", "count": 1}, {"keyword": "异构多 Agent 编排", "count": 1}, {"keyword": "具身评测泡沫反思", "count": 1}, {"keyword": "物理-生成混合仿真", "count": 1}, {"keyword": "物理 AI 底层基础设施", "count": 1}, {"keyword": "端侧 MoE 推理", "count": 1}], "issues": [{"date": "2026-12-31", "issue_number": 1, "headline_thesis": "2026 收官日，AI Agent 竞争已从“卷单模型榜单”全面下沉到 Harness 工程、代码图谱上下文与异构成本架构；具身智能则一边迎来小米/智平方开源基座与全链路仿真，一边直面近半数顶会论文沉迷刷旧榜的现实拷问。", "selected_count": 15, "reading_minutes": 5, "keywords": ["Agent Harness 成本优化", "异构多 Agent 编排", "具身评测泡沫反思", "物理-生成混合仿真", "物理 AI 底层基础设施", "端侧 MoE 推理"], "search_text": "2026-12-31 2026 收官日，AI Agent 竞争已从“卷单模型榜单”全面下沉到 Harness 工程、代码图谱上下文与异构成本架构；具身智能则一边迎来小米/智平方开源基座与全链路仿真，一边直面近半数顶会论文沉迷刷旧榜的现实拷问。 月之暗面发布 Kimi K3.2 Flash：Token 多耗 2.4 倍，却靠“旗舰编排 + Flash 并行”把 Agent 成本打低 64% 多 Agent 成本架构 AI Agent 雷锋网 AI 月之暗面正式推出首款小尺寸推理模型 Kimi K3.2 Flash，定价约为自家旗舰 K3.1 Pro 输出价格的八分之一，在第三方综合评测中追平旗舰表现。尽管小模型更容易“过度思考”（输出 Token 约为旗舰的 3.4 倍），但月之暗面在官方演示中采用异构编排方案——由 1 个 K3.1 Pro 负责高层决策拆解，调度 10 个 K3.2 Flash 子 Agent 并行重建包含 72 个场景的 Blender 工程，最终将整体输出费用压低约 64%。 这是长程 AI Agent 商业化的关键拐点：靠单一顶级旗舰包办规划与执行的经济模型正在被淘汰，“强模型规划（Planner）+ 廉价高并发小模型执行（Worker）”将成为 2027 年生产级多 Agent 系统的默认架构。 Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Agent Harness 横评揭露“同模型 4 倍账单差” Agent Harness · MCP 工程实战 MarkTechPost Google Cloud 开源了基于代码图谱的工具 SpannerCG，让编码 Agent 通过 MCP 协议直接查询结构化依赖图，而非在代码库中反复 grep 和翻阅全文；官方宣称最高可减少 50% Token 消耗。同一天，MarkTechPost 发布针对 15 款主流 Agent Harness（包裹在模型外层的循环控制、工具调度与权限壳层）的横向评测，发现即便底层使用完全相同的模型，不同 Harness 解决单个任务的成本差距最高可达 4 倍，其中 Codex CLI 在单任务成本效率上排名第一。 Agent 的胜负手正加速从“模型本身”迁移到“外层 Harness 与上下文基础设施”——提示词膨胀、盲目文件检索和低效重试循环会直接让账单翻倍，甚至抵消模型升级带来的红利。 自进化 Agent 泼冷水：无梯度改权重难提推理，EviMap 揭露 31.9% 的 Harness 修复实为“随机噪声” Self-Improving · Evals 评测与研究 HF Daily Papers · arXiv 两篇高热论文同时对“自主进化 Agent”做了严格现实检验。HF 社区高赞论文《When Agents Can Rewrite Model Weights》（▲90）测试了编码 Agent 不依赖梯度直接修改模型权重的能力，发现其擅长修复格式控制、训练故障和架构重组，但难以真正提升推理能力——此前业界报道的 MATH-500 涨分很大程度上只是修掉了一个重复输出 Bug。另一篇新论文 EviMap 在 OfficeQA 上重测了 63 个看似成功的 Harness 修改，发现其中 23 个“原本全败”的用例在未修改的原 Harness 下重跑 6 次其实仍有 31.9% 平均通过率。 直接戳破当前 Agent 调优中最大的统计幻觉：单次跑通就以为改好了 Prompt 或工具逻辑，极易把 LLM 随机采样波动当成“自进化成果”，建立多次重复验证的证据记忆库（如 EviMap）是工程化的必经之路。 多 Agent 安全与省 Token 新范式：ProtoGuard 引入形式化交互协议，工具调用“二次检查”时机被定量拆解 多 Agent 协议 · Tool Use AI Agent arXiv cs.AI/CL 针对多 Agent 编排容易出现死锁、决策未传递或过早执行的问题，新论文 ProtoGuard 提出仅靠工作流图（Workflow Graph）和输入输出类型校验远远不够，应将多 Agent 协作定义为“形式化交互协议”，打通静态合法性验证与运行时防偏离拦截。同期另一篇论文在 BFCL 和 τ-bench 上对 5 个开源模型做随机对照实验，定量研究了工具调用前让 Agent“再检查一眼（Second Look）”到底何时有效、该看什么信息。 随着 Multi-Agent 深入生产环境，工程痛点已从“能不能调通工具”变为“如何避免级联错误与无效自检烧光 Token”——形式化护栏与精准的检查点触发正成为 Agent Runtime 的标配能力。 多模态生态分化：阿里 Qwen Image 3.5 / Audio 4 登顶却转向闭源；三呆开源 MAGI-2 并推出“适配 Agent 导演”的 MAGI-2.5 多模态 · Agent 工具化 模型与技术 Latent Space · Hugging Face · 硅星人 阿里接连发布 Qwen Image 3.5（榜单第 3 图像模型）与 Qwen-Audio-4 语音三模型（登顶 #1 TTS），但引发海外开源社区强烈震动的是这两大系列此次不再开放权重。相反，三呆科技（Sand.ai）在开放 MAGI-2 基础权重与推理代码次日，火速推出 MAGI-2.5，核心升级除画质音频外，重点强化了复杂指令执行能力，专为让 Coding/创作 Agent 直接接管画布调用拍片、补拍与剪辑而设计。 两个强信号叠加：一是头部大厂在顶尖多模态变现压力下出现“核心旗舰收紧开源”苗头；二是视频/音画生成模型正从“人写 Prompt 抽卡”全面转向“供 Agent 编排调用的底层渲染 API”。 Personal Agent 入口全面交火：上下文是不是真护城河？Commure 用 5.15 亿美元医院系统给出垂直 Agent 答案 Agent 产品壁垒 工程实战 划重点闭门会 · Latent Space 2026 年末海内外大厂密集抢滩 Personal Agent 入口：海外 OpenAI 上线 Dots、xAI 推 Grok Bot"}]}</script>
+  <script>
+    (function () {
+      const CURRENT_DATE = "2026-12-31";
+      const IS_ARCHIVE_PAGE = true;
+
+      // Safe storage wrapper: never crashes in sandboxed iframes / strict file:// origins
+      const memStore = {};
+      const safeStore = {
+        get(k, fallback) {
+          try {
+            const v = window.localStorage.getItem(k);
+            return v !== null ? v : fallback;
+          } catch (e) {
+            return k in memStore ? memStore[k] : fallback;
+          }
+        },
+        set(k, v) {
+          memStore[k] = v;
+          try {
+            window.localStorage.setItem(k, v);
+          } catch (e) {}
+        },
+      };
+
+      const BOOKMARK_KEY = "frontier_pulse_bookmarks_v1";
+      const THEME_KEY = "frontier_pulse_theme_v1";
+      const MODE_KEY = "frontier_pulse_mode_v1";
+
+      let bookmarks = new Set();
+      try {
+        bookmarks = new Set(JSON.parse(safeStore.get(BOOKMARK_KEY, "[]")));
+      } catch (e) {}
+
+      let archive = window.__FRONTIER_ARCHIVE__;
+      if (!archive) {
+        try {
+          archive = JSON.parse(document.getElementById("fallback-archive-data").textContent);
+        } catch (e) {
+          archive = { issues: [] };
+        }
+      }
+
+      let activeFilter = "all";
+      let searchQuery = "";
+
+      const esc = (s) =>
+        String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      function issueHref(dateStr) {
+        return IS_ARCHIVE_PAGE ? `./${dateStr}.html` : `./archive/${dateStr}.html`;
+      }
+
+      // Theme & Mode
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        const btn = document.getElementById("themeToggleBtn");
+        if (btn) btn.textContent = t === "dark" ? "☀" : "☾";
+        safeStore.set(THEME_KEY, t);
+      }
+
+      function applyMode(m) {
+        document.documentElement.setAttribute("data-mode", m);
+        document.querySelectorAll("[data-mode-btn]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-mode-btn") === m);
+        });
+        document.querySelectorAll("details.deep-details").forEach((d) => {
+          d.open = m === "deep";
+        });
+        safeStore.set(MODE_KEY, m);
+      }
+
+      applyTheme(safeStore.get(THEME_KEY, "light"));
+      applyMode(safeStore.get(MODE_KEY, "standard"));
+
+      document.querySelectorAll("[data-mode-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => applyMode(btn.getAttribute("data-mode-btn")));
+      });
+      const themeBtn = document.getElementById("themeToggleBtn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+
+      // Bookmarks sync
+      function syncBookmarksUI() {
+        let savedToday = 0;
+        document.querySelectorAll("[data-bookmark]").forEach((btn) => {
+          const uid = btn.getAttribute("data-bookmark");
+          const saved = bookmarks.has(uid);
+          btn.classList.toggle("saved", saved);
+          btn.textContent = saved ? "★" : "☆";
+          if (saved) savedToday++;
+        });
+        const bmCnt = document.getElementById("bookmarkPillCount");
+        if (bmCnt) bmCnt.textContent = String(savedToday);
+      }
+
+      document.querySelectorAll("[data-bookmark]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const uid = btn.getAttribute("data-bookmark");
+          if (bookmarks.has(uid)) bookmarks.delete(uid);
+          else bookmarks.add(uid);
+          safeStore.set(BOOKMARK_KEY, JSON.stringify([...bookmarks]));
+          syncBookmarksUI();
+          if (activeFilter === "bookmarks") applyFilterAndSearch();
+        });
+      });
+      syncBookmarksUI();
+
+      // Filters & Search
+      function applyFilterAndSearch() {
+        let visibleTotal = 0;
+        document.querySelectorAll(".card").forEach((c) => {
+          const secOk =
+            activeFilter === "all" ||
+            (activeFilter === "bookmarks"
+              ? bookmarks.has(c.getAttribute("data-uid"))
+              : c.getAttribute("data-section") === activeFilter);
+          const blob = c.getAttribute("data-search") || "";
+          const qOk = !searchQuery || blob.includes(searchQuery);
+          const show = secOk && qOk;
+          c.classList.toggle("hidden", !show);
+          if (show) visibleTotal++;
+        });
+
+        ["deep_dives", "ai_agent", "embodied_ai"].forEach((k) => {
+          const sec = document.querySelector(`section[data-sec="${k}"]`);
+          if (!sec) return;
+          const vis = sec.querySelectorAll(".card:not(.hidden)").length;
+          sec.classList.toggle("hidden", vis === 0);
+        });
+
+        const colP = document.getElementById("col-projects");
+        const colI = document.getElementById("col-industry");
+        const secSplit = document.getElementById("sec-split");
+        if (colP && colI && secSplit) {
+          const visP = colP.querySelectorAll(".card:not(.hidden)").length;
+          const visI = colI.querySelectorAll(".card:not(.hidden)").length;
+          colP.classList.toggle("hidden", visP === 0);
+          colI.classList.toggle("hidden", visI === 0);
+          secSplit.classList.toggle("hidden", visP === 0 && visI === 0);
+          const grid = secSplit.querySelector(".two-col-grid");
+          if (grid) grid.style.gridTemplateColumns = visP === 0 || visI === 0 ? "1fr" : "";
+        }
+
+        const empty = document.getElementById("emptyState");
+        if (empty) empty.classList.toggle("hidden", visibleTotal > 0);
+      }
+
+      document.querySelectorAll("[data-filter]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeFilter = pill.getAttribute("data-filter");
+          document.querySelectorAll("[data-filter]").forEach((p) => {
+            p.classList.toggle("active", p === pill);
+          });
+          applyFilterAndSearch();
+        });
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value.trim().toLowerCase();
+          applyFilterAndSearch();
+        });
+      }
+
+      // Trend chips quick-search
+      document.querySelectorAll("[data-trend-kw]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const kw = chip.getAttribute("data-trend-kw") || "";
+          if (searchInput) searchInput.value = kw;
+          searchQuery = kw.toLowerCase();
+          activeFilter = "all";
+          document.querySelectorAll("[data-filter]").forEach((p) => {
+            p.classList.toggle("active", p.getAttribute("data-filter") === "all");
+          });
+          applyFilterAndSearch();
+          const tb = document.querySelector(".toolbar");
+          if (tb) window.scrollTo({ top: tb.offsetTop - 70, behavior: "smooth" });
+        });
+      });
+
+      // Top 3 cards ensure visible before scrolling
+      document.querySelectorAll(".top3-card").forEach((a) => {
+        a.addEventListener("click", () => {
+          if (activeFilter !== "all" || searchQuery) {
+            activeFilter = "all";
+            searchQuery = "";
+            if (searchInput) searchInput.value = "";
+            document.querySelectorAll("[data-filter]").forEach((p) => {
+              p.classList.toggle("active", p.getAttribute("data-filter") === "all");
+            });
+            applyFilterAndSearch();
+          }
+        });
+      });
+
+      // Archive Drawer
+      const drawer = document.getElementById("archiveDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const archiveSearchInput = document.getElementById("archiveSearchInput");
+      const archiveList = document.getElementById("archiveList");
+
+      function renderArchiveList(q) {
+        if (!archiveList) return;
+        const issues = archive.issues || [];
+        const filtered = issues.filter(
+          (i) => !q || (i.search_text || "").toLowerCase().includes(q) || (i.date || "").includes(q)
+        );
+        if (!filtered.length) {
+          archiveList.innerHTML = `<div class="empty-state">没有找到包含 “${esc(q)}” 的历史期数。</div>`;
+          return;
+        }
+        archiveList.innerHTML = filtered
+          .map(
+            (i) => `
+              <a class="archive-item ${i.date === CURRENT_DATE ? "current" : ""}" href="${issueHref(i.date)}">
+                <div class="archive-item-top">
+                  <span>${esc(i.date)} · #${i.issue_number} ${i.date === CURRENT_DATE ? "（当前）" : ""}</span>
+                  <span style="color:var(--text-muted);font-weight:500;">${i.selected_count} 条</span>
+                </div>
+                <div class="archive-item-thesis">${esc(i.headline_thesis)}</div>
+              </a>
+            `
+          )
+          .join("");
+      }
+
+      function openDrawer() {
+        if (drawer) drawer.classList.add("open");
+        if (backdrop) backdrop.classList.add("open");
+        renderArchiveList(archiveSearchInput ? archiveSearchInput.value.trim().toLowerCase() : "");
+      }
+      function closeDrawer() {
+        if (drawer) drawer.classList.remove("open");
+        if (backdrop) backdrop.classList.remove("open");
+      }
+
+      ["openArchiveBtn", "openArchiveCenterBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", openDrawer);
+      });
+      const closeBtn = document.getElementById("closeArchiveBtn");
+      if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+      if (backdrop) backdrop.addEventListener("click", closeDrawer);
+      if (archiveSearchInput) {
+        archiveSearchInput.addEventListener("input", (e) => {
+          renderArchiveList(e.target.value.trim().toLowerCase());
+        });
+      }
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        const inInput = tag === "INPUT" || tag === "TEXTAREA";
+        if (e.key === "/" && !inInput && searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape") {
+          if (drawer && drawer.classList.contains("open")) {
+            closeDrawer();
+          } else if (searchInput && searchInput.value) {
+            searchInput.value = "";
+            searchQuery = "";
+            applyFilterAndSearch();
+            searchInput.blur();
+          }
+        } else if (!inInput && !e.metaKey && !e.ctrlKey) {
+          if (e.key === "1") applyMode("speed");
+          if (e.key === "2") applyMode("standard");
+          if (e.key === "3") applyMode("deep");
+          if (e.key.toLowerCase() === "d") {
+            applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
