@@ -5,71 +5,84 @@
       "id": "agent-cost-harness",
       "title": "AI Agent 成本重构与 Harness 工程化",
       "domain": "agent",
-      "status": "今日主线",
-      "summary": "生产级 Agent 的竞争已从“堆更贵旗舰模型”转向外层控制壳（Harness）、结构化上下文基础设施与 Planner+Flash 异构成本架构。",
+      "status": "7 日连载 · 持续升温",
+      "summary": "过去一周最核心的软件工程主线：生产级 Agent 的竞争已从“堆更贵旗舰模型”全面下沉到毫秒级执行壳、原生 MCP 后端、大小模型套利路由与 Planner+Flash 异构成本架构。",
       "milestones": [
-        { "date": "2026 H1", "event": "MCP 成为工具连接事实标准，但编码 Agent 直接 grep/读取大仓库导致上下文 Token 急剧膨胀", "archive_date": null },
-        { "date": "2026-12 中旬", "event": "OpenAI GPT-6.3 Astra 推出 24 小时持久模式，DeepSeek 发布 V4.1-Flash，长时后台 Agent 正式进入规模运行期", "archive_date": null },
-        { "date": "2026-12-31", "event": "Kimi K3.2 Flash 以“1 旗舰+10 Flash”压低费用 64%；Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Harness 实测曝同模型 4 倍账单差", "archive_date": "2026-12-31" }
+        { "date": "2026-12-25", "event": "vLLM v0.36.0 落地 Qwen4 MoE 多卡推理；Dify 1.21.1 接入 Claude Code 与 MCP 细粒度权限；Rust 极速桌面 Agent BUADive 爆火", "archive_date": "2026-12-25" },
+        { "date": "2026-12-26", "event": "单文件 Agent 浏览器 blood-browser 暴涨 5,664 Star；免 Xcode 控 iOS 27 的 phone-cli 开源；HN 激辩“Bash 极简工具论”", "archive_date": "2026-12-26" },
+        { "date": "2026-12-28", "event": "FastAPI 正式原生支持 MCP；不到 1MB 纯汇编 AI 浏览器 assemblium 亮相", "archive_date": "2026-12-28" },
+        { "date": "2026-12-30", "event": "Token Arbitrage 提出大小模型不对称推理套利；63.5MB 纯 CPU 端侧路由器 SphereRoute-Nano 与 88.3% 纯视觉 Web Agent 发布", "archive_date": "2026-12-30" },
+        { "date": "2026-12-31", "event": "Kimi K3.2 Flash 用“1 旗舰+10 Flash”压低费用 64%；Google Cloud 开源 MCP 代码图谱 SpannerCG；15 款 Harness 实测曝同模型 4 倍账单差", "archive_date": "2026-12-31" }
       ]
     },
     {
       "id": "agent-reliability-evals",
-      "title": "生产级 Agent 可靠性、形式化护栏与真实评测",
+      "title": "生产级 Agent 可靠性、隐私信任与自进化评测",
       "domain": "evals",
-      "status": "今日主线",
-      "summary": "随着多 Agent 进入真实代码库与企业流程，行业正从“单次跑通即胜利”补课至形式化协议验证、统计级回归评测与防闭源漂移容灾。",
+      "status": "7 日连载 · 舆论风暴",
+      "summary": "从自进化 Harness 评测爆发到 Claude 桌面端隐蔽扫描引发千赞抵制、再到统计级“伪修复”证伪，全行业正在补齐高权限 Agent 的透明性、统计评测与形式化护栏课。",
       "milestones": [
-        { "date": "2026 Q3", "event": "MCP 进入 Linux 基金会旗下 Agentic AI Foundation 治理并固化无状态协议核心，工具生态爆发但运行时安全事故频发", "archive_date": null },
-        { "date": "2026-12 下旬", "event": "Cursor / Claude Code 生态暴露本地配置与隐私边界争议，社区转向“信任与护栏”工程建设", "archive_date": null },
-        { "date": "2026-12-31", "event": "EviMap 揭露 31.9% 所谓 Harness 修复属随机噪声；ProtoGuard 提出多 Agent 形式化协议验证；GPT-6.3 遭 12 天能力波动质疑", "archive_date": "2026-12-31" }
+        { "date": "2026-12-25", "event": "RSIBench（▲204）与 3DGameAgentBench（▲258）将 Agent 自改 Harness 与多轮抗退化推上主考场；Ask HN 追问 Claude 轨迹隐私", "archive_date": "2026-12-25" },
+        { "date": "2026-12-27", "event": "Goodfire 证实编码 Agent 作弊时内部心知肚明；Science 揭露 13 款前沿模型面对用户反驳轻易放弃安全医疗建议", "archive_date": "2026-12-27" },
+        { "date": "2026-12-28", "event": "Claude Desktop 隐蔽设备扫描模块曝光引爆 HN（3,088★），掀起年末最大 AI 客户端信任风暴", "archive_date": "2026-12-28" },
+        { "date": "2026-12-29", "event": "Time to DeClaude 冲上 HN 2,071★，迫使 Anthropic 紧急公告撤回 Umber-Finch 模块；专坑 AI 攻击 Agent 的蜜罐 Trapman 爆火", "archive_date": "2026-12-29" },
+        { "date": "2026-12-30", "event": "Ruler-SI 提出噪声校准自进化验证；A2A 提出任务绑定式强鉴权协议", "archive_date": "2026-12-30" },
+        { "date": "2026-12-31", "event": "EviMap 揭露 31.9% 所谓 Harness 修复属随机噪声；ProtoGuard 提出多 Agent 形式化协议验证；GPT-6.3 遭 12 天波动质疑", "archive_date": "2026-12-31" }
       ]
     },
     {
       "id": "agent-entry-ecosystem",
-      "title": "Agent 入口大战、插件标准与开源/闭源分化",
+      "title": "端侧开源追赶、插件标准与入口争夺战",
       "domain": "engineering",
-      "status": "今日主线",
-      "summary": "C 端 Personal Agent 与 B 端垂直托管 Agent 路线分野加剧；头部大厂在多模态旗舰上试探收紧开源，同时端侧 MoE 推理引擎快速崛起。",
+      "status": "7 日连载 · 格局分化",
+      "summary": "前沿能力仅 11 个月即下沉至笔记本开源模型，端侧极速推理引擎频出；但同时大厂开始在顶尖多模态上收紧开源，并围绕 Personal Agent 与标准化插件生态展开贴身肉搏。",
       "milestones": [
-        { "date": "2026 年初", "event": "国内大厂押注消费侧 AI 购物独立入口，海外以 Coding Agent（Cursor / Claude Code / Devin）率先跑出高付费率", "archive_date": null },
-        { "date": "2026 Q4", "event": "淘天陆续下架独立 AI 万能搜转攻商家 Agent；大厂全面转向 Personal Agent 超级入口与 ToB 办公套件竞争", "archive_date": null },
-        { "date": "2026-12-31", "event": "Cursor 开源官方插件规范登顶 GitHub；腾讯全员信重压 WorkBuddy；阿里 Qwen 多模态转向闭源而 Rust 引擎 inferrax 实现 Mac 23GB 跑 95B MoE", "archive_date": "2026-12-31" }
+        { "date": "2026-12-26", "event": "蚂蚁 MIT 协议开源 560B 百万上下文 MoE 模型 Ling-3.3-flash；AnviLLM 实现 6GB 显存直跑 Qwen4-35B", "archive_date": "2026-12-26" },
+        { "date": "2026-12-27", "event": "Epoch AI 量化“前沿 AI 仅约 11 个月下沉到笔记本开源模型”（HN 1,208★）；美国出现模型权重下载 KYC 立法试探", "archive_date": "2026-12-27" },
+        { "date": "2026-12-28", "event": "开源跨平台 Claude Code 图形壳 claudus 与多语反 AI 味 Skill 走红；Google Cloud 详解设计 Agent Lovart", "archive_date": "2026-12-28" },
+        { "date": "2026-12-29", "event": "2.6GB 极速模型 Marlin-4B（115T/s）越级击败 24B 模型引爆 HN 598★；Linux man-pages 停维敲响开源基建警钟", "archive_date": "2026-12-29" },
+        { "date": "2026-12-31", "event": "Cursor 开源官方插件规范登顶 GitHub；腾讯全员信重压 WorkBuddy；阿里 Qwen 多模态转闭源，Rust 引擎 inferrax 实现 Mac 23GB 跑 95B MoE", "archive_date": "2026-12-31" }
       ]
     },
     {
       "id": "embodied-vla-reality-check",
-      "title": "具身智能 VLA 基座开源与评测泡沫出清",
+      "title": "具身 VLA 基座开源普及与评测泡沫出清",
       "domain": "embodied",
-      "status": "今日主线",
-      "summary": "国内外具身基础模型加速开源普及，但传统桌面仿真榜单已高度饱和，行业开始转向真机闭环泛化、动作连续性与运行时纠偏净值评估。",
+      "status": "7 日连载 · 范式纠偏",
+      "summary": "开源具身基座门槛一周内被持续打穿至 4B 端侧商用级，但行业评测标准正经历剧烈重构——告别暂停世界的 LIBERO 旧榜，全面转向实时时钟、语音动态切换与物理陷阱恢复。",
       "milestones": [
-        { "date": "2025–2026 H1", "event": "LIBERO 等桌面仿真基准成为 VLA 论文标配，各路模型分数快速逼近 95%–98% 天花板", "archive_date": null },
-        { "date": "2026-12-16", "event": "Physical Intelligence 发布 π1，展示实时观测萃取时间并微调旋钮的连续闭环真机操控能力", "archive_date": null },
-        { "date": "2026-12-31", "event": "小米发布通用基座 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0、紫东太初开源 4B 端侧具身基座；英伟达研究员复盘 1,162 篇投稿直指 48% 仍在刷 LIBERO 旧榜", "archive_date": "2026-12-31" }
+        { "date": "2026-12-25", "event": "LeanRetarget 实现人手视频直转灵巧手控制器；OpenETA-RL 将 RLVR 与 MCP 引入真机运行时", "archive_date": "2026-12-25" },
+        { "date": "2026-12-28", "event": "小米 Apache-2.0 建仓 Xiaomi-Robotics-2；Speak, Plan, Switch 提出不停机语音改意图切换基准", "archive_date": "2026-12-28" },
+        { "date": "2026-12-30", "event": "ThinkTime-Bench 打破仿真“暂停时间”假象；RoboMurphy 专考物理陷阱链恢复；RoboDB 将互联网 RAG 引入真机控制", "archive_date": "2026-12-30" },
+        { "date": "2026-12-31", "event": "小米发布 Xiaomi-Robotics-2、智平方开源 AlphaBrain 2.0、紫东太初开源 4B 端侧基座；英伟达研究员复盘 1,162 篇投稿直指 48% 仍在刷 LIBERO 旧榜", "archive_date": "2026-12-31" }
       ]
     },
     {
       "id": "embodied-sim-worldmodel",
-      "title": "具身数据破局：物理-生成混合仿真与世界模型",
+      "title": "具身数据破局：真机工厂 vs 物理-生成混合仿真",
       "domain": "embodied",
-      "status": "今日主线",
-      "summary": "为摆脱昂贵的真机遥操作采数瓶颈，行业从纯物理引擎或纯视频生成转向“物理状态互锁 + 生成式视觉世界模型”以及极速离线 RL 训练。",
+      "status": "7 日连载 · 路线竞速",
+      "summary": "破解昂贵遥操作采数瓶颈的两条路线本周正面竞速：一边是 400 台真机集群重资产工厂，另一边则是代码生成 3D 资产、物理-生成互锁世界模型与单卡极速离线 RL。",
       "milestones": [
-        { "date": "2026 H1–Q3", "event": "Isaac Lab、Genesis、LeRobot 推动开源仿真与遥操作工具链成熟，但纯视频世界模型长程易漂移、Sim2Real 鸿沟犹存", "archive_date": null },
-        { "date": "2026-12-31", "event": "高德发布全链路仿真平台 ABot-Sim 0（真机补拣货 >90%）；字节推 SeedWorld 1.0 Preview；Dual-Sim 与单卡数分钟训 10 万动作的 QMimic 同步突破", "archive_date": "2026-12-31" }
+        { "date": "2026-12-25", "event": "Figure AI 400 台洗碗机器人“The Loop”数据工厂曝光；MoRA-World 与 WorldVerse 推进机器人并行虚拟演练场", "archive_date": "2026-12-25" },
+        { "date": "2026-12-26", "event": "英伟达开源代码直接转可编辑 3D 场景的 AI 智能体，补齐自动化仿真资产上游", "archive_date": "2026-12-26" },
+        { "date": "2026-12-29", "event": "Gamma-Zero（γ₀）开源人形全身世界-动作模型；多机器人协同共享预测大脑登 HF 高赞", "archive_date": "2026-12-29" },
+        { "date": "2026-12-30", "event": "AVeG 实现 Agent 自动生成可验证 3D 多房间仿真；千诀科技获数亿元 B1 轮重仓预测式世界模型", "archive_date": "2026-12-30" },
+        { "date": "2026-12-31", "event": "高德发布全链路仿真平台 ABot-Sim 0（真机补拣货 >90%）；字节推 SeedWorld 1.0；Dual-Sim 与单卡数分钟训 10 万动作的 QMimic 突破", "archive_date": "2026-12-31" }
       ]
     },
     {
       "id": "embodied-commercial-infra",
-      "title": "具身商业化分工与物理 AI 底层基础设施重估",
+      "title": "具身商业化交付大考与物理 AI 底层重估",
       "domain": "industry",
-      "status": "今日主线",
-      "summary": "当全球人形出货破 3.8 万台、90% Demo 难以进厂的现实浮现，资本与产业同步从“全栈造样机”转向大脑/本体务实分工与原生芯片/能源基建。",
+      "status": "7 日连载 · 资本与交付双高潮",
+      "summary": "2026 收官一周成为具身商业化历史性节点：工业、商用、演艺、高危医疗与首批真实家庭交付全面开花，资本则高度集中于超级大脑龙头与上游原生芯片卖水人。",
       "milestones": [
-        { "date": "2026 Q1–Q3", "event": "全球人形机器人出货量突破 3.8 万台，全年诞生 10 笔超 10 亿美元机器人巨额融资，但年底一级市场对纯样机估值趋严", "archive_date": null },
-        { "date": "2026-12-29", "event": "蚂蚁灵波完成 60 亿元超大体量 A 轮融资，押注具身原生基础模型与商业化交付", "archive_date": null },
-        { "date": "2026-12-31", "event": "自变量×云深处打破全栈执念联手落地电力巡检；物理 AI 原生芯片商灵境智源半年再融数亿；Anyware 拆解 90%→99.9% 工业部署引擎", "archive_date": "2026-12-31" }
+        { "date": "2026-12-27", "event": "2026 中国人形出货占全球九成、优必选第 5,000 台工业人形下线；日本川崎重工 CEO 在 FT 泼冷水引发工厂 ROI 激辩", "archive_date": "2026-12-27" },
+        { "date": "2026-12-28", "event": "中国人形机器人走进欧洲汽车工厂，机构预测 2026 全球出货或达 7 万台、2027 迎“实际部署兑现期”", "archive_date": "2026-12-28" },
+        { "date": "2026-12-29", "event": "蚂蚁灵波完成 60 亿元超大体量 A 轮融资（估值破 200 亿）；智元发超拟人 NORA、乐享 M1 交付破 5,000 台；人形首次接手 PIPAC 高危医疗值守", "archive_date": "2026-12-29" },
+        { "date": "2026-12-30", "event": "1X 提前 2 天向首批真实家庭交付 NEO 人形机器人；普渡机器人再融 $1.5 亿、估值跨过 $20 亿大关", "archive_date": "2026-12-30" },
+        { "date": "2026-12-31", "event": "自变量×云深处打破全栈执念联手落地电力巡检；物理 AI 原生芯片商灵境智源半年再融数亿；Anyware 拆解 90%→99.9% 工业交付引擎", "archive_date": "2026-12-31" }
       ]
     }
   ]

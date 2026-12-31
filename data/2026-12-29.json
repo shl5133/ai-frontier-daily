@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-29",
+  "issue_number": 5,
+  "generated_at": "2026-12-29T11:00:00+08:00",
+  "reading_minutes": 5,
+  "headline_thesis": "蚂蚁灵波官宣 60 亿元超大体量 A 轮融资（估值破 200 亿）震撼全球具身赛道；AI 社区同日迎来“信任与效率双震”——Anthropic 在 DeClaude 抵制声中紧急移除隐蔽扫描模块，2.6GB 小模型 Marlin-4B 与《DeepSeek 工程师思维》长文刷屏 HN。",
+  "executive_summary": {
+    "key_numbers": [
+      {
+        "value": "60亿",
+        "label": "蚂蚁灵波 A 轮融资（估值破 200 亿）",
+        "tone": "embodied"
+      },
+      {
+        "value": "2,071★",
+        "label": "Time to DeClaude 抵制潮冲顶 HN",
+        "tone": "evals"
+      },
+      {
+        "value": "▲339",
+        "label": "GWM-Elysium 实时 Agent 世界模型爆榜",
+        "tone": "agent"
+      },
+      {
+        "value": "115T/s",
+        "label": "2.6GB 小模型 Marlin-4B 越级打 24B",
+        "tone": "project"
+      },
+      {
+        "value": "5,000台",
+        "label": "乐享科技消费级人形 M1 交付达成",
+        "tone": "embodied"
+      }
+    ],
+    "pillars": [
+      {
+        "title": "🦾 具身智能主线：60 亿超级 A 轮、消费人形交付 5,000 台与世界-动作模型齐发",
+        "tone": "embodied",
+        "summary": "今日成为年末具身智能最重磅一天：蚂蚁旗下蚂蚁灵波（Robbyant）宣布完成 60 亿元 A 轮融资、估值跃升至 200 亿元以上，押注 LingBot 具身原生基座；智元机器人发布面向现场演艺交互的超拟人人型 NORA；乐享科技消费级人形 M1 交付破 5,000 台；小鹏何小鹏预言 3–4 年人形利润超汽车。技术侧，Gamma-Zero（γ₀）开源人形全身世界-动作模型，多机协同预测大脑亦登 HF 高赞。"
+      },
+      {
+        "title": "🤖 AI Agent 主线：实时世界模型与双脑语音框架突破，AI 攻防进入“蜜罐迷宫”对抗",
+        "tone": "agent",
+        "summary": "Agent 驱动的实时全模态世界模型 GWM-Elysium-v1 以 339 赞强势领跑 HF 论文榜；Real-Time CUA 用非对称自博弈攻克操作延迟难题，Chronicle 提出全双工双脑语音 Agent 框架，C2A-Kernel-Bench 切入 CUDA→昇腾算子自主迁移。开源黑马 Trapman（★1,011）用无限蜜罐迷宫反制自动化 AI 攻击 Agent，LangGraph 则发布 checkpoint-postgres 3.3.1 优化状态剪枝。"
+      },
+      {
+        "title": "💰 信任危机与高效工程风向：Anthropic 紧急回滚模块，DeepSeek 工程文化刷屏",
+        "tone": "industry",
+        "summary": "昨日爆发的 Claude Desktop 隐蔽设备扫描（Umber-Finch）危机彻底引爆：DeClaude（2,071★）、本地排查脚本（1,153★）霸榜 HN，迫使 Anthropic 紧急公告撤回模块（1,126★）；Sony 不可退出 AI 隐私条款同日遭 723 赞怒批。与此同时，一篇深度剖析《DeepSeek 工程师思维》的长文拿下 HN 905 赞，2.6GB 极速模型 Marlin-4B 亦以 598 赞成为端侧效率新星。"
+      }
+    ]
+  },
+  "coverage": {
+    "l1_ok": 51,
+    "l1_total": 54,
+    "web_supplement": true,
+    "l2_x_list": false,
+    "raw_scanned": 99,
+    "selected_count": 9,
+    "note": "历史回溯归档 · 基于 2026-12-29 真实发布时间戳的 HN/HF/GitHub/RSS/新闻全量回填"
+  },
+  "top_signals": [
+    {
+      "target_id": "dd-1",
+      "category": "具身智能",
+      "tag_color": "embodied",
+      "summary": "蚂蚁灵波完成 60 亿元（~$8.4–9亿）A 轮融资估值破 200 亿；同日智元发超拟人 NORA、乐享 M1 交付 5,000 台",
+      "why_now": "创具身原生大模型赛道单轮融资新标杆"
+    },
+    {
+      "target_id": "dd-2",
+      "category": "安全与信任",
+      "tag_color": "evals",
+      "summary": "Anthropic 在 DeClaude（HN 2,071★）抵制潮中紧急移除 Claude 隐蔽设备检测模块；Sony 强制 AI 隐私条款同日遭猛批",
+      "why_now": "倒逼 AI 桌面端进入“隐私透明强制审计”时代"
+    },
+    {
+      "target_id": "ag-1",
+      "category": "AI Agent",
+      "tag_color": "agent",
+      "summary": "Agent 驱动实时流式世界模型 GWM-Elysium-v1（▲339）引爆 HF；《DeepSeek 工程师思维》长文登顶 HN 905 赞",
+      "why_now": "世界模型与实时规划合流，顶尖工程文化持续外溢"
+    }
+  ],
+  "deep_dives": [
+    {
+      "id": "dd-1",
+      "title": "蚂蚁灵波完成 60 亿元超大体量 A 轮融资估值破 200 亿：具身资本向“通用大脑平台”极度集中",
+      "category": "具身智能",
+      "sub_tag": "巨额融资 · 具身基座",
+      "tag_color": "embodied",
+      "tier": "media",
+      "source_name": "联合早报 · TechNode · The Robot Report",
+      "published": "2026-12-29",
+      "what": "成立仅两年的蚂蚁集团旗下具身智能企业蚂蚁灵波（Robbyant）正式官宣完成高达 60 亿元人民币（约 8.4–9 亿美元）的 A 轮融资，投后估值突破 200 亿元（约 30 亿美元），参投方囊括中国电信 AI 基金、深创投、君联资本、春华资本、蓝思科技等 20 余家产业与财务机构。资金将重仓投入 LingBot 系列“具身原生基础模型”研发及物流、智慧药房、工业分拣等商业交付。同日 The Robot Report 盘点 2026 全球已诞生 10 笔超 10 亿美元机器人巨额融资。",
+      "why_it_matters": "一级市场对具身智能的态度彻底清晰：中小本体拼装厂融资艰难，但具备巨头数据场景背书、主打软硬件解耦“通用机器人大脑”的极少数龙头正获得史诗级弹药。",
+      "evolution": {
+        "thread_id": "embodied-commercial-infra",
+        "thread": "具身商业化分工与物理 AI 底层基础设施重估",
+        "stage": "百团本体混战 → 200 亿级具身大脑龙头吸金格局形成",
+        "timeline": [
+          {
+            "when": "2026 Q1–Q3",
+            "event": "前情：Physical Intelligence、NEURA Robotics 等海外大脑/认知机器人先后拿走十亿美元级大单。"
+          },
+          {
+            "when": "2026-12-27",
+            "event": "前奏：中国人形出货占全球九成但一级市场对纯样机估值趋严，资本寻找真壁垒。"
+          },
+          {
+            "when": "2026-12-29",
+            "event": "今日里程碑：蚂蚁灵波 60 亿 A 轮落地，确立国内“具身原生基础模型”超级头部格局。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "60 亿元 A 轮",
+        "估值 >200 亿元",
+        "20+ 产业与财务机构",
+        "2026 机器人融资近 $100B"
+      ],
+      "deep_notes": [
+        "同日小鹏 CEO 何小鹏接受 TechCrunch 专访透露 IRON 人形机器人计划 2027 年 1 月启动量产，且 75% 的自动驾驶 VLA 与算力基建可直接复用，预计 3–4 年内机器人利润超汽车。",
+        "乐享科技亦于同日宣布消费级人形机器人 M1 累计交付突破 5,000 台。"
+      ],
+      "links": [
+        {
+          "label": "2026 全球机器人近千亿融资盘点",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0FjbVZiSGxLRXJ5STFFY3VGQWpxaE5PZUhHWmZncm9WaDExOEp6c294SmtTbGFldlcyU2FjUDl0MXltN3U3NWMxeFVUWjc0a2xyemJBNThPX0NIQXE0Nk5hYkk1Uk5tZUZ4UE9fcldKYzh1OG9mN1N0Yms4OUNiMGU2RkxpWEFSZEpQTmNRQ1RRWG1NSV8yYnZMR3pCVlhBVFdRMjF3N0dMR0pGU1FuQUd3?oc=5",
+          "primary": true
+        },
+        {
+          "label": "9 位顶级 VC 展望 2027 机器人",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSm16eE9ieE5ISV9PLXZXQjFxQ3hDaV8zWW5HYUFxcFIwV0VaeE9walh0Zm02QUxzTUVxcnplT0l1dlZOOGJhWnpJUFBSX29fREpKVzFuLUNPZ3JaLVQxSHFLSURsekZVaGJzbVQyN0V0SWk2M1dzWXhRQl9xU2dvMU1GWVNWcnRuUDZVOVNTUFlRNWRXMWlVakp1Zy1idVU?oc=5"
+        },
+        {
+          "label": "小鹏何小鹏 TechCrunch 专访",
+          "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+        }
+      ]
+    },
+    {
+      "id": "dd-2",
+      "title": "Anthropic 在 DeClaude 浪潮（HN 2,071★）下紧急移除隐蔽设备检测模块；开源排查工具冲破千赞",
+      "category": "安全与信任",
+      "sub_tag": "客户端隐私 · 官方回滚",
+      "tag_color": "evals",
+      "tier": "primary",
+      "source_name": "Anthropic 官方 · The Verge · HN",
+      "published": "2026-12-29",
+      "what": "面对昨日引爆社区的 Claude Desktop 隐蔽设备扫描（代号 Umber-Finch）风波，今天海外开发者情绪彻底爆发：`Time to DeClaude` 抵制页在 HN 冲上 2,071 赞，开源本机自查脚本 `LayoutXML/Umber-Finch-check` 斩获 1,153 赞，“感觉和 Claude 说话要带律师”冲上 1,033 赞。压力之下，Anthropic 迅速发布官方公告称该模块仅为“反欺诈测试”并正式将其移除（HN 1,126 赞）。同日 Sony 因更新 PlayStation 隐私条款强制允许不可退出的 AI 数据训练遭 HN 723 赞猛批。",
+      "why_it_matters": "这场 48 小时内倒逼百亿美金 AI 巨头公开回滚的事件，标志着开发者社区对本地 AI Agent 客户端已建立起“零静默遥测”的刚性监督共识，开源本地运行时（如 Marlin / AnviLLM / inferrax）借机迎来大爆发。",
+      "evolution": {
+        "thread_id": "agent-reliability-evals",
+        "thread": "生产级 Agent 可靠性、形式化护栏与真实评测",
+        "stage": "曝光质疑 → 社区自检抵制倒逼官方紧急回滚",
+        "timeline": [
+          {
+            "when": "2026-12-28",
+            "event": "前日引爆：Claude Desktop 隐蔽设备检测代码曝光，HN 冲上 3,088 赞。"
+          },
+          {
+            "when": "2026-12-29",
+            "event": "今日转折：DeClaude 与开源自查脚本刷屏，Anthropic 正式公告移除 Umber-Finch 模块。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "DeClaude HN 2,071★",
+        "自查脚本 1,153★",
+        "官方撤回公告 1,126★",
+        "Sony 隐私争议 723★"
+      ],
+      "deep_notes": [
+        "即便移除 Umber-Finch 后，社区仍在继续深挖“Glistening Summit”等潜在指纹痕迹（HN 263★），两天后（12/31）并进一步引发针对 Claude 桌面端的集体隐私诉讼讨论。",
+        "同日 HN 另一篇 256 赞警钟长鸣：《小心，即便开源也不能盲信 Vibe Coded 项目》，提醒开发者 Agent 自动生成的开源代码可能潜藏隐蔽安全后门。"
+      ],
+      "links": [
+        {
+          "label": "Anthropic 官方撤回公告",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "primary": true
+        },
+        {
+          "label": "The Verge 报道 (HN 665★)",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        },
+        {
+          "label": "Umber-Finch 开源自查脚本",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        },
+        {
+          "label": "DeClaude (HN 2,071★)",
+          "url": "https://news.ycombinator.com/item?id=51093837"
+        }
+      ]
+    }
+  ],
+  "ai_agent": [
+    {
+      "id": "ag-1",
+      "title": "Agent 实时交互三连击：GWM-Elysium-v1（▲339）融合 Agent 与流式世界模型，Real-Time CUA 与双脑语音框架齐发",
+      "category": "AI Agent",
+      "sub_tag": "实时交互 · 世界模型",
+      "tag_color": "agent",
+      "tier": "primary",
+      "source_name": "HF Daily Papers",
+      "published": "2026-12-29",
+      "what": "HF Daily Papers 今日全面聚焦“低延迟实时交互 Agent”：GWM-Elysium-v1 以 339 赞高居榜首，打通智能规划与高保真音视频实时流式世界渲染；《Real-Time Computer Use Agents with Asymmetric Self-Play》（▲24）用大小模型非对称自博弈解决传统 CUA 思考太慢、还没出手屏幕就变了的痼疾；Chronicle & WavAgentBench（▲12）则推出“全双工实时前脑 + 异步通用后脑”的双脑语音 Agent 统一训练与评测框架。",
+      "why_it_matters": "2026 年的 Agent 多为“回合制阻塞交互”，2027 年的下一代 Agent 正全面迈向“前脑快反应 + 后脑慢思考”的全双工实时并发架构。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "回合制阻塞 Agent → 双脑异步 + 实时非对称自博弈",
+        "timeline": [
+          {
+            "when": "2026-12-29",
+            "event": "今日突破：GWM-Elysium-v1、Real-Time CUA 与 Chronicle 三篇重磅工作同步推进实时流式与双脑架构。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "GWM-Elysium ▲339",
+        "Real-Time CUA ▲24",
+        "Chronicle 双脑语音 ▲12"
+      ],
+      "deep_notes": [
+        "同日还有极具国产算力现实意义的 `C2A-Kernel-Bench`（▲16），专门评测编码 Agent 通过持续 Profiling 与迭代验证将 CUDA 算子自动迁移优化到华为昇腾（Ascend）芯片的能力。"
+      ],
+      "links": [
+        {
+          "label": "GWM-Elysium-v1 (HF)",
+          "url": "https://huggingface.co/papers/2612.45408",
+          "primary": true
+        },
+        {
+          "label": "Real-Time CUA (HF)",
+          "url": "https://huggingface.co/papers/2612.41976"
+        },
+        {
+          "label": "Chronicle 双脑语音 (HF)",
+          "url": "https://huggingface.co/papers/2612.41890"
+        },
+        {
+          "label": "C2A-Kernel-Bench (CUDA→昇腾)",
+          "url": "https://huggingface.co/papers/2612.44332"
+        }
+      ]
+    },
+    {
+      "id": "ag-2",
+      "title": "深度工程长文刷屏 HN（905★）：《DeepSeek 工程师的内心世界》；LangGraph 优化持久化状态剪枝",
+      "category": "工程实战",
+      "sub_tag": "工程文化 · 状态持久化",
+      "tag_color": "engineering",
+      "tier": "community",
+      "source_name": "Hacker News · LangGraph",
+      "published": "2026-12-29",
+      "what": "一篇剖析中国顶级开源实验室研发文化与工程直觉的深度长文《The Mind of a DeepSeek Engineer》今日在 Hacker News 斩获 905 赞与 430 条热烈讨论，引发硅谷工程师对“小而精研究驱动 vs 大厂 KPI 驱动”的深刻反思。工程发布方面，LangGraph 推出 `langgraph-checkpoint-postgres==3.3.1` 与核心 `1.3.6`，新增对 DeltaChannel 线程的自动剪枝能力，显著降低长周期生产 Agent 的数据库存储膨胀。",
+      "why_it_matters": "长程运行 Agent 跑上几天后，Postgres Checkpoint 膨胀往往成为隐形运维炸弹，增量通道剪枝正是把框架从 Demo 推向长时稳态运行的关键补丁。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "内存态短任务 → 生产级可剪枝持久化状态机",
+        "timeline": [
+          {
+            "when": "2026-12-29",
+            "event": "当日更新：LangGraph 落地 DeltaChannel 剪枝，同期 DeepSeek 极致效率工程方法论再引全球复盘。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "HN 905 pts / 430 评",
+        "LangGraph 1.3.6 / PG 3.3.1"
+      ],
+      "deep_notes": [
+        "同日 HN 另一篇 474 赞热文《每一次“失控 AI”事件背后都是被刻意提示出来的》也给近期关于 Agent 失控的夸大报道提供了扎实的工程祛魅。"
+      ],
+      "links": [
+        {
+          "label": "DeepSeek 工程师长文 (HN 905★)",
+          "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+          "primary": true
+        },
+        {
+          "label": "LangGraph PG Checkpoint 3.3.1",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres%3D%3D3.3.1"
+        },
+        {
+          "label": "失控 AI 祛魅分析 (HN 474★)",
+          "url": "https://emeraldbook.org/news/dec-2526-2/"
+        }
+      ]
+    }
+  ],
+  "embodied_ai": [
+    {
+      "id": "em-1",
+      "title": "智元发布超拟人演艺机器人 NORA；Gamma-Zero 开源人形全身世界-动作模型，多机协同预测大脑登 HF",
+      "category": "具身智能",
+      "sub_tag": "人形新品 · WAM 开源",
+      "tag_color": "embodied",
+      "tier": "primary",
+      "source_name": "智元官方 · HF Daily Papers · GitHub",
+      "published": "2026-12-29",
+      "has_demo": false,
+      "what": "国产具身龙头智元机器人（AGIBOT）正式发布超拟人 AI 人形机器人 NORA，瞄准现场演艺、互动娱乐与“偶像经济”商业新场景；同时 Emotiv 联合日本 Donut Robotics 预告将在 CES 2027 首发脑电波操控人形机器人。算法与开源侧，Gamma Robotics 联合 TeleAI 开源人形移动操作粗到细世界-动作模型 `Gamma-Zero (γ₀)`（含推理代码与基准），HF 高赞论文《Look Ahead Together, Act Locally》（▲36）则提出面向多机器人协同操作的共享预测大脑。",
+      "why_it_matters": "具身商业化正在工业产线之外开辟高毛利文旅演艺新切口；技术栈上，WAM（世界-动作模型）正从单臂桌面操作正式迈向全身移动操作与多机协同。",
+      "evolution": {
+        "thread_id": "embodied-sim-worldmodel",
+        "thread": "具身数据破局：物理-生成混合仿真与世界模型",
+        "stage": "单臂反应式 VLA → 全身世界-动作模型 (γ₀) 与多机共享预测大脑",
+        "timeline": [
+          {
+            "when": "2026-12-29",
+            "event": "今日突破：Gamma-Zero 开源全身 WAM 代码，多机协同预测大脑登榜，智元 NORA 切入演艺交互场景。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "AGIBOT NORA 发布",
+        "Gamma-Zero 开源",
+        "多机协同预测大脑 ▲36"
+      ],
+      "deep_notes": [
+        "同日还有开源光追级 MuJoCo 机器人仿真实验室 `mujoco-robot-lab`（MIT，集成程序化资产与 Cycles/Filament 渲染）与实时全双工机器人 Agent 框架 `XR-RUA` 上线。"
+      ],
+      "links": [
+        {
+          "label": "智元 NORA 官方发布",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQV1daMUZ0aHAxUy1rZzFOU2NrRmI0MHlBM1hQQk5hTUdCUE9VcHd0LTRMVnJ3aVhFZG9oUEljSXNmVFRMVkRrbU5SN0RUcF90dkx0QjJpbFc3WFVLMjZxbVRjV0hWNjQ4Ry1EQ1VwWkxKV0RkRlh6YlhwMXRxU1FPTHZQVUZ6RVNyX1N2UE1TejV4QQ?oc=5",
+          "primary": true
+        },
+        {
+          "label": "Gamma-Zero (HF + GitHub)",
+          "url": "https://github.com/Gamma-Robot/Gamma-Zero"
+        },
+        {
+          "label": "多机共享预测大脑 (HF)",
+          "url": "https://huggingface.co/papers/2612.45387"
+        },
+        {
+          "label": "mujoco-robot-lab (GitHub)",
+          "url": "https://github.com/Everloom-129/mujoco-robot-lab"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "pr-1",
+      "name": "simeronAI/marlin",
+      "title": "Marlin-4B：仅 2.6GB 体积以 115 tok/s 速度越级击败 Mistral 24B 与 Gemma 12B",
+      "domain_tag": "模型/端侧",
+      "tag_color": "project",
+      "tier": "primary",
+      "stars_badge": "HN 598★ 爆火",
+      "stack": "4B · 2.6GB · 115 T/s",
+      "what": "极度紧凑的 4B 开源模型 Marlin-4B 今日引爆 Hacker News（598 赞），仅占 2.6GB 存储/内存即可跑出 115 Token/s 的超高速度，并在多项实测中越级击败体积大数倍的 Mistral 24B 与 Gemma 12B。",
+      "why_it_matters": "百 Token/s 的极速端侧 4B 模型让本地实时语音 Agent、端侧路由与高并发子 Agent Worker 真正摆脱云端延迟束缚。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "端侧慢速凑合用 → 2.6GB / 115T/s 越级端侧模型"
+      },
+      "deep_notes": [
+        "同日还有浏览器内人机共创设计画布 `anomalyco/bleed`（★472，MIT，免账号支持排版/滤镜/Shader/代码）与编码微文案 Skill `better-microcopy`（★361）。"
+      ],
+      "links": [
+        {
+          "label": "Marlin-4B (GitHub)",
+          "url": "https://github.com/simeronAI/marlin",
+          "primary": true
+        },
+        {
+          "label": "HN 讨论 (598★)",
+          "url": "https://news.ycombinator.com/item?id=51105330"
+        },
+        {
+          "label": "bleed 开源人机画布 (★472)",
+          "url": "https://github.com/anomalyco/bleed"
+        }
+      ]
+    },
+    {
+      "id": "pr-2",
+      "name": "colombo-77/Trapman",
+      "title": "专坑自动化 AI 攻击 Agent 的无限蜜罐迷宫（★1,011 · Show HN 191★）",
+      "domain_tag": "Agent 安全",
+      "tag_color": "evals",
+      "tier": "primary",
+      "stars_badge": "★1,011 · Apache-2.0",
+      "stack": "JavaScript · Honeypot",
+      "what": "针对日益泛滥的自动化红队/渗透 AI Agent（如 ARTEX），Trapman 构建了一个动态生成的无限网页与端点蜜罐迷宫，持续诱导恶意 AI Agent 耗尽上下文与推理 Token 预算而无法触及真实服务。",
+      "why_it_matters": "AI 攻防已经进入“用算力账单消耗反制自主攻击 Agent”的新维度，防御方开始直接针对 LLM 的上下文窗口与经济模型做对抗设计。",
+      "evolution": {
+        "thread_id": "agent-reliability-evals",
+        "thread": "生产级 Agent 可靠性、形式化护栏与真实评测",
+        "stage": "传统 WAF 封 IP → 针对 AI 攻击 Agent 的无限 Token 消耗蜜罐"
+      },
+      "deep_notes": [
+        "同日爆火的还有 `andrew-babo/gflow4ai`（★2,139，让 Claude/Cursor 等 MCP Agent 直接调用 Google Flow 生成音视频的工作台）。"
+      ],
+      "links": [
+        {
+          "label": "Trapman (GitHub)",
+          "url": "https://github.com/colombo-77/Trapman",
+          "primary": true
+        },
+        {
+          "label": "gflow4ai (★2,139)",
+          "url": "https://github.com/andrew-babo/gflow4ai"
+        }
+      ]
+    }
+  ],
+  "industry": [
+    {
+      "id": "in-1",
+      "title": "韩国车企陷入“老龄工人 vs 人形机器人”博弈；中国人形机器人首次接手 PIPAC 高危医疗值守",
+      "sub_tag": "劳动力重构 · 医疗落地",
+      "tag_color": "industry",
+      "tier": "media",
+      "source_name": "韩国中央日报 · 中国科技网",
+      "published": "2026-12-29",
+      "what": "韩国《中央日报》深度报道韩国车企面临工龄老化、工会阻力与加速引入人形机器人的双重挤压；与此同时，中国科技网报道人形机器人首次在真实医疗高危场景“接手”PIPAC（加压腹腔气溶胶化疗）环境值守任务，用真机替人类医护扛下化学暴露风险。",
+      "why_it_matters": "相比在强工会产线硬碰替代人类岗位，高危医疗、电力巡检、核化作业等“人不能进、人不想干”的刚需场景阻力最小、付费意愿最清晰。",
+      "evolution": {
+        "thread_id": "embodied-commercial-infra",
+        "thread": "具身商业化分工与物理 AI 底层基础设施重估",
+        "stage": "通用替代阻力重重 → 高危/刚需特勤场景率先破局"
+      },
+      "deep_notes": [
+        "次日（12/30）自变量与云深处联合进驻电网巡检，再次验证了高危特种运维是最快跑通 ROI 的具身落地切口。"
+      ],
+      "links": [
+        {
+          "label": "人形接手 PIPAC 高危值守",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1nOEJqZEwwZGY3Ny10YmhvSjBLV2dEMDlRbFdTVlRWTmNBVlA0OFY2MVZaSmUtSHRIWndHOEhyZFp3dTJmNkRoOGZJUmlhcXlHSk5MaDZKT1FLd2dzUjNnS0FNdTh4ZTRlRmVXV041Y1o?oc=5",
+          "primary": true
+        },
+        {
+          "label": "韩国车企人形博弈报道",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZUxaNXUxc3o1Rm5iNWNsZXM0bWhVQm5YNnhha05QUURpSk9CblRtMzlaVTVTdFV0bmRaa1RLWHJyNmotTDEtMlhPNjllN19Mclp0ekppMkxuQS15WTM5emhRd2ljckJfeHdQSWdweUp0VlI4aWRiMktvRmtaOU02RklkVHQ4bG5pQ0drOVVDUVBHaGR3TnExRkRCTVJCUkp1a3djS1pzQjVRd25pTlNkR0JYZmhQb1Ntc3lGR3hoejN5Vkk?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "in-2",
+      "title": "基础开源生态警钟：Linux man-pages 因资金枯竭宣布停止维护（HN 1,004★）",
+      "sub_tag": "开源慢变量",
+      "tag_color": "industry",
+      "tier": "community",
+      "source_name": "LWN · Hacker News",
+      "published": "2026-12-29",
+      "what": "Linux 核心文档项目 man-pages 维护者发布公开邮件宣布因长期缺乏资金支持停止维护，瞬间引发 HN 1,004 赞与 455 条唏嘘讨论——当 AI 巨头单轮融资动辄几十亿美元、靠爬取全网开源代码与文档训练出万亿市值模型，最底层的公共开源基础设施却仍在断粮边缘挣扎。",
+      "why_it_matters": "AI 时代不仅依赖开源代码训练，更高度依赖人类持续维护的权威文档与系统基座；底层开源的可持续反哺机制正在成为全行业无法回避的长期慢变量。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "AI 免费收割开源红利 → 底层公共基建资金危机显现"
+      },
+      "deep_notes": [
+        "同日开源分析平台 `every-app/openhawk`（★635，号称比 PostHog 便宜 10 倍的 MIT 开源自托管替代品）走红，也说明中小团队在 AI 时代愈发重视自托管与成本可控。"
+      ],
+      "links": [
+        {
+          "label": "Linux man-pages 停维邮件 (HN 1,004★)",
+          "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+          "primary": true
+        },
+        {
+          "label": "openhawk (GitHub ★635)",
+          "url": "https://github.com/every-app/openhawk"
+        }
+      ]
+    }
+  ],
+  "trend_pulse": {
+    "keywords": [
+      "具身 60 亿超级融资",
+      "桌面 Agent 隐私回滚",
+      "实时流式世界模型",
+      "2.6GB 越级端侧模型",
+      "AI 攻防蜜罐对抗"
+    ],
+    "narrative": "12 月 29 日迎来本周情绪与资本的最高点：具身侧蚂蚁灵波 60 亿元融资与消费级人形交付 5,000 台点燃行业信心；AI Agent 侧则在 Claude 隐蔽扫描风波倒逼官方回滚的同时，用 GWM-Elysium 实时世界模型与 2.6GB 极速端侧模型 Marlin-4B 展现出澎湃的技术生命力。"
+  }
+}

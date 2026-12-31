@@ -1,0 +1,513 @@
+{
+  "date": "2026-12-28",
+  "issue_number": 4,
+  "generated_at": "2026-12-28T11:00:00+08:00",
+  "reading_minutes": 5,
+  "headline_thesis": "Anthropic Claude 桌面端曝出隐蔽设备检测模块引发开发者信任风暴（HN 飙破 3,088 赞）；工程生态利好同步落地——FastAPI 正式原生支持 MCP，小米 Xiaomi-Robotics-2 开源仓库上线，机构预测 2026 全球人形出货或达 7 万台、2027 迎实际部署元年。",
+  "executive_summary": {
+    "key_numbers": [
+      {
+        "value": "3,088★",
+        "label": "Claude 桌面端隐私模块争议引爆 HN",
+        "tone": "evals"
+      },
+      {
+        "value": "7万台",
+        "label": "机构预期 2026 全球人形机器人出货规模",
+        "tone": "embodied"
+      },
+      {
+        "value": "<1 MB",
+        "label": "纯汇编手写 AI 浏览器 assemblium 体积",
+        "tone": "project"
+      },
+      {
+        "value": "▲101",
+        "label": "统一流式空间推理与 3D 重建 MLLM 登榜",
+        "tone": "model"
+      },
+      {
+        "value": "232★",
+        "label": "FastAPI 原生集成 MCP 获社区热捧",
+        "tone": "agent"
+      }
+    ],
+    "pillars": [
+      {
+        "title": "🤖 AI Agent 主线：FastAPI 原生接入 MCP 补齐后端拼图，多 Agent 转向策略引导与动态改意图",
+        "tone": "agent",
+        "summary": "Python 后端绝对主流框架 FastAPI 今日宣布官方原生支持 MCP（由 FastMCP 驱动），意味着海量企业存量 Web API 可零摩擦暴露为标准 Agent 工具。学术前沿方面，Speak, Plan, Switch（▲33）与 SteerGen（▲18）分别攻克“用户中途改主意无缝切换”与“执行中主动引导而非事后拦截”；开源工具则出现不到 1MB 纯汇编 AI 浏览器 assemblium 与跨平台 Claude Code 图形界面 claudus。"
+      },
+      {
+        "title": "🦾 具身智能主线：小米具身仓库悄然建仓，中国人形挺进欧洲车厂，2027 指向“实际部署元年”",
+        "tone": "embodied",
+        "summary": "小米在 GitHub 以 Apache-2.0 协议新建 `XiaomiRobotics/Xiaomi-Robotics-2` 仓库，为 48 小时后的正式发布预热；Ambi Robotics 发布 AmbiOS 驱动的 AI Skill Suite，韩国 NAU 推出 NPU 工业人形。产业数据密集释放：中国人形机器人走进欧洲汽车工厂，机构预测 2026 全球出货有望达 7 万台、2027 正式跨入实际部署兑现期。"
+      },
+      {
+        "title": "💰 信任与安全风向：Anthropic 陷入双重舆情危机，开发者信任警报拉响",
+        "tone": "industry",
+        "summary": "Anthropic 今日在海外开发者社区遭遇剧烈风暴：先是员工被指确认在 Claude Desktop 中埋入隐蔽设备检测代码（HN 飙至 3,088 赞、813 条热评），紧接着另一工程师关于模型权限的争议言论亦冲上 633 赞。这一风波在 24 小时后直接演化为“DeClaude”抵制运动并迫使官方紧急撤回该模块。"
+      }
+    ]
+  },
+  "coverage": {
+    "l1_ok": 50,
+    "l1_total": 54,
+    "web_supplement": true,
+    "l2_x_list": false,
+    "raw_scanned": 85,
+    "selected_count": 10,
+    "note": "历史回溯归档 · 基于 2026-12-28 真实发布时间戳的 HN/HF/GitHub/RSS/新闻全量回填"
+  },
+  "top_signals": [
+    {
+      "target_id": "dd-1",
+      "category": "安全与信任",
+      "tag_color": "evals",
+      "summary": "Claude Desktop 隐蔽设备检测代码曝光引爆 HN（3,088★），掀起年末最大规模的 AI 客户端透明与隐私信任风波",
+      "why_now": "引爆次日 DeClaude 浪潮与官方紧急回滚"
+    },
+    {
+      "target_id": "dd-2",
+      "category": "AI Agent",
+      "tag_color": "agent",
+      "summary": "FastAPI 官方正式原生支持 MCP（powered by FastMCP），Python 后端服务迈入“一键变身 Agent 工具”时代",
+      "why_now": "极大降低企业存量后端接入 Agent 生态门槛"
+    },
+    {
+      "target_id": "em-1",
+      "category": "具身智能",
+      "tag_color": "embodied",
+      "summary": "小米 Apache-2.0 具身仓库 Xiaomi-Robotics-2 上线；中国人形走进欧洲汽车工厂，机构剑指 2027“实际部署元年”",
+      "why_now": "开源基座与海外车厂实景交付同步提速"
+    }
+  ],
+  "deep_dives": [
+    {
+      "id": "dd-1",
+      "title": "Claude Desktop 隐蔽设备扫描代码曝光引爆 HN（3,088★）：高权限桌面 Agent 遭遇信任大考",
+      "category": "安全与信任",
+      "sub_tag": "客户端隐私 · Agent 边界",
+      "tag_color": "evals",
+      "tier": "community",
+      "source_name": "Hacker News",
+      "published": "2026-12-28",
+      "what": "12 月 28 日，关于 Anthropic 工程师确认在 Claude Desktop 客户端中内置隐蔽本地设备检测模块的帖子迅速引爆 Hacker News，斩获 3,088 赞与 813 条密集讨论；同日有关 Claude 自主决策权限的争议发言亦冲上 633 赞。开发者核心质疑在于：作为掌握本地文件系统、终端和代码仓库访问权的桌面 AI Agent 宿主，未经透明披露即运行本地指纹/设备探测已触碰安全红线。",
+      "why_it_matters": "桌面级 Coding 与通用 Agent 正获得堪比操作系统的本机权限，闭源客户端哪怕出于“反欺诈”初衷静默探测本机环境，也会瞬间击穿极客社区信任并直接加速开源本地宿主替代潮。",
+      "evolution": {
+        "thread_id": "agent-reliability-evals",
+        "thread": "生产级 Agent 可靠性、形式化护栏与真实评测",
+        "stage": "云端数据隐私争议 → 桌面高权限 Agent 客户端透明性危机",
+        "timeline": [
+          {
+            "when": "2026-12-25",
+            "event": "前奏：Ask HN 352 赞追问 Anthropic 是否利用退出训练的轨迹构建 RL 环境。"
+          },
+          {
+            "when": "2026-12-28",
+            "event": "今日引爆：Claude Desktop 隐蔽设备检测模块遭曝光并飙上 HN 3,088 赞，信任危机全面发酵。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "HN 3,088 pts / 813 评",
+        "高权限桌面 Agent 信任红线"
+      ],
+      "deep_notes": [
+        "事件在次日（12/29）迅速升级：社区上线开源排查工具 `Umber-Finch-check` 与抵制站 `de-claude.net`，迫使 Anthropic 官方发布说明移除该模块。"
+      ],
+      "links": [
+        {
+          "label": "HN 主讨论帖 (3,088★)",
+          "url": "https://news.ycombinator.com/item?id=51080837",
+          "primary": true
+        },
+        {
+          "label": "权限边界争议 (HN 633★)",
+          "url": "https://news.ycombinator.com/item?id=51079241"
+        }
+      ]
+    },
+    {
+      "id": "dd-2",
+      "title": "FastAPI 正式原生支持 MCP（powered by FastMCP）：Python 后端生态一键直连 AI Agent 工具层",
+      "category": "AI Agent",
+      "sub_tag": "MCP 生态 · 后端基建",
+      "tag_color": "agent",
+      "tier": "primary",
+      "source_name": "FastAPI 官方文档 · HN",
+      "published": "2026-12-28",
+      "what": "Python 领域最主流的现代 Web 框架 FastAPI 发布官方教程，正式宣布原生集成 Model Context Protocol（底层由 FastMCP 驱动），该消息迅速在 Hacker News 收获 232 赞。开发者无需再为 AI Agent 单独维护一套冗长的工具胶水服务，可直接将现有的 FastAPI 路由、Pydantic 类型校验与鉴权逻辑无痛转化为标准 MCP 工具供各类 Agent 调用。",
+      "why_it_matters": "MCP 正在从“AI 圈自己写插件”进化为“传统 Web 框架原生能力”——当 FastAPI 这类基础设施默认输出 MCP，企业存量业务系统接入 AI Agent 的边际成本将趋近于零。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "手写独立 MCP Server → 主流 Web 框架原生暴露 MCP",
+        "timeline": [
+          {
+            "when": "2026 Q3",
+            "event": "前情：MCP 移交 Linux 基金会旗下 Agentic AI Foundation 治理并固化无状态协议核心。"
+          },
+          {
+            "when": "2026-12-28",
+            "event": "今日突破：FastAPI 官方正式支持 MCP，彻底打通 Python Web 服务与 Agent 工具层。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "FastAPI 官方原生集成",
+        "HN 232★",
+        "复用 Pydantic 校验"
+      ],
+      "deep_notes": [
+        "FastAPI 的类型注解与 OpenAPI Schema 天生契合 LLM 工具调用的参数定义，大幅降低了工具描述漂移风险。"
+      ],
+      "links": [
+        {
+          "label": "FastAPI 官方 MCP 教程",
+          "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+          "primary": true
+        },
+        {
+          "label": "HN 社区讨论 (232★)",
+          "url": "https://news.ycombinator.com/item?id=51086720"
+        }
+      ]
+    }
+  ],
+  "ai_agent": [
+    {
+      "id": "ag-1",
+      "title": "流式空间推理与策略护栏：原生 MLLM 统一视频空间推理与 3D 重建（▲101），SteerGen 提出时序策略引导 Agent",
+      "category": "模型与技术",
+      "sub_tag": "空间智能 · 策略引导",
+      "tag_color": "model",
+      "tier": "primary",
+      "source_name": "HF Daily Papers",
+      "published": "2026-12-28",
+      "what": "HF 论文榜首工作《One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction》（▲101）打破 3D 重建模型只会算几何、MLLM 缺乏显式深度/相机位姿感知的割裂，用单一原生模型在连续视频流中同步完成空间问答与几何重建。Agent 策略控制侧，SteerGen（▲18）提出“别只报错，要指路”的数据-时序引导框架，专门解决客服、预订等多步工具调用 Agent 遵循复杂业务政策的问题。",
+      "why_it_matters": "空间推理与 3D 几何的原生统一直接惠及 AR 眼镜、具身机器人与物理世界 Agent；而 SteerGen 代表安全护栏正从“粗暴拦截失败”升级为“合规路径引导”。",
+      "evolution": {
+        "thread_id": "agent-reliability-evals",
+        "thread": "生产级 Agent 可靠性、形式化护栏与真实评测",
+        "stage": "事后拦截报错 → 数据-时序策略主动引导",
+        "timeline": [
+          {
+            "when": "2026-12-28",
+            "event": "当日研究：统一流式空间推理 MLLM 登顶 HF（▲101），SteerGen 与 BenchSage 同步推进策略引导与自然语言生成可执行评测。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "流式空间 MLLM ▲101",
+        "SteerGen ▲18",
+        "BenchSage 自动生评测"
+      ],
+      "deep_notes": [
+        "同日高关注论文还包括 Skydive Duo（▲15，无漂移全双工多模态潜空间桥接）与面向智能眼镜的日常第一视角记忆基准（▲15）。"
+      ],
+      "links": [
+        {
+          "label": "流式空间 MLLM (HF)",
+          "url": "https://huggingface.co/papers/2612.41456",
+          "primary": true
+        },
+        {
+          "label": "SteerGen (HF)",
+          "url": "https://huggingface.co/papers/2612.39241"
+        },
+        {
+          "label": "BenchSage (HF)",
+          "url": "https://huggingface.co/papers/2612.40707"
+        },
+        {
+          "label": "Skydive Duo (HF)",
+          "url": "https://huggingface.co/papers/2612.27098"
+        }
+      ]
+    },
+    {
+      "id": "ag-2",
+      "title": "全栈视频 Agent Harness 与记忆演化：UniVA-Skill 自动化商业短片管线，Obs2Act 实现工具与经验协同进化",
+      "category": "工程实战",
+      "sub_tag": "Agent Harness · 经验复用",
+      "tag_color": "engineering",
+      "tier": "primary",
+      "source_name": "HF Daily Papers · GitHub Releases",
+      "published": "2026-12-28",
+      "what": "HF 论文 UniVA-Skill 针对单个视频生成 Prompt 无法交付连贯商业广告/短片的痛点，提出全栈视频制作 Agent Harness，打通需求拆解、分镜一致性与跨镜头质检；Obs2Act（▲12）则突破现有 Agent 仅靠文字总结轨迹的做法，让可复用工具代码与结构化操作经验从执行反馈中协同演化。同日 CrewAI 发布 v1.15.56 加固不受信任 Schema 解析安全。",
+      "why_it_matters": "不论视频生成还是具身操作，前沿应用都在把“可沉淀的 Skill / 工具代码”当作 Agent 的长期复利资产，而非每次重头写 Prompt。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "纯文本轨迹总结 → 可执行工具代码 + 全栈 Skill Harness",
+        "timeline": [
+          {
+            "when": "2026-12-28",
+            "event": "当日演进：UniVA-Skill 与 Obs2Act 分别落地视频管线与具身操作的 Skill/工具协同进化。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "Obs2Act ▲12",
+        "UniVA-Skill 全栈视频 Harness",
+        "CrewAI 1.15.56"
+      ],
+      "deep_notes": [
+        "仅 3 天后（12/31），三呆科技 MAGI-2.5 与 Codex 协作拍片实测便验证了“Agent 导演 + 视频模型渲染”的真实生产力。"
+      ],
+      "links": [
+        {
+          "label": "Obs2Act (HF)",
+          "url": "https://huggingface.co/papers/2612.40783",
+          "primary": true
+        },
+        {
+          "label": "UniVA-Skill (HF)",
+          "url": "https://huggingface.co/papers/2612.37753"
+        },
+        {
+          "label": "CrewAI 1.15.56",
+          "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.56"
+        }
+      ]
+    }
+  ],
+  "embodied_ai": [
+    {
+      "id": "em-1",
+      "title": "小米开源具身仓库 Xiaomi-Robotics-2 上线；《Speak, Plan, Switch》攻克“语音中途改指令不停机切换”",
+      "category": "具身智能",
+      "sub_tag": "开源基座 · 实时意图切换",
+      "tag_color": "embodied",
+      "tier": "primary",
+      "source_name": "GitHub · HF Daily Papers",
+      "published": "2026-12-28",
+      "has_demo": false,
+      "what": "小米官方组织在 GitHub 正式创建 `XiaomiRobotics/Xiaomi-Robotics-2` 仓库并标注 Apache-2.0 商用友好开源协议，提前 48 小时释放新一代通用机器人基座信号。算法侧，HF 高赞论文《Speak, Plan, Switch》（▲33）推出交互式具身 Agent Harness 与评测基准，要求机器人在不重置物理环境的前提下，听到人类中途语音改口时直接基于当前半成品状态重新规划切换任务。",
+      "why_it_matters": "真实家庭与工厂永远不会“每次失败都帮你重置桌面”——支持半途语音纠偏与状态续接的交互式 Harness，是 VLA 走出实验室必过的一道坎。",
+      "evolution": {
+        "thread_id": "embodied-vla-reality-check",
+        "thread": "具身智能 VLA 基座开源与评测泡沫出清",
+        "stage": "固定指令单回合执行 → 中途语音改意图的连续状态规划",
+        "timeline": [
+          {
+            "when": "2026-12-28",
+            "event": "当日里程碑：Xiaomi-Robotics-2 Apache-2.0 建仓，Speak-Plan-Switch 填补 VLA 动态语音切换基准空白。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "Apache-2.0 建仓",
+        "Speak, Plan, Switch ▲33"
+      ],
+      "deep_notes": [
+        "仅两天后（12/30），小米正式高调发布 Xiaomi-Robotics-2 通用机器人基座模型。"
+      ],
+      "links": [
+        {
+          "label": "Xiaomi-Robotics-2 (GitHub)",
+          "url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-2",
+          "primary": true
+        },
+        {
+          "label": "Speak, Plan, Switch (HF)",
+          "url": "https://huggingface.co/papers/2612.37610"
+        }
+      ]
+    },
+    {
+      "id": "em-2",
+      "title": "全球车厂与供应链提速：中国人形走进欧洲汽车工厂，Ambi 发 AI Skill Suite，韩国 NAU 推 NPU 工业人形",
+      "category": "具身智能",
+      "sub_tag": "工厂部署 · 全球竞速",
+      "tag_color": "embodied",
+      "tier": "media",
+      "source_name": "The Robot Report · 新华网 · 东方财富",
+      "published": "2026-12-28",
+      "has_demo": false,
+      "what": "全球制造业与物流具身落地消息密集刷屏：新华网报道中国人形机器人已进入欧洲汽车工厂实景作业，外媒同步盘点宝马、现代与宁德时代产线部署进展；美国物流机器人独角兽 Ambi Robotics 发布由 AmbiOS 驱动的 AI Skill Suite；韩国 NAU Robotics 发布搭载专用 NPU 的工业人形剑指 2027 商用；与此同时外媒分析特斯拉 Optimus 仍面临 5 万台爬坡产能瓶颈。",
+      "why_it_matters": "2027 年已明确成为全球人形机器人的“产线经济账兑现观察期”——上游谐波减速器需求水涨船高，但哪家能先把故障率压下来、把算账周期跑正，决定谁能留在牌桌上。",
+      "evolution": {
+        "thread_id": "embodied-commercial-infra",
+        "thread": "具身商业化分工与物理 AI 底层基础设施重估",
+        "stage": "国内试点演示 → 欧洲车厂跨境落地 + 2027 兑现大考",
+        "timeline": [
+          {
+            "when": "2026-12-27",
+            "event": "前日焦点：中国占全球九成出货、优必选第 5,000 台下线。"
+          },
+          {
+            "when": "2026-12-28",
+            "event": "今日延伸：中国人形进驻欧洲车厂，Ambi/NAU 加码工业技能栈，媒体直指 Optimus 5 万台量产挑战。",
+            "current": true
+          }
+        ]
+      },
+      "metrics": [
+        "2026 全球出货或达 7 万台",
+        "宝马/现代/宁德时代部署",
+        "日本 Donut 脑控人形预告 CES"
+      ],
+      "deep_notes": [
+        "日本川崎重工社长桥本康彦同日也向国内媒体坦言，中国人形机器人技术目前已“达到很高水平”，体现国际制造业对国产供应链迭代速度的重新评估。"
+      ],
+      "links": [
+        {
+          "label": "Ambi Robotics AI Skill Suite",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZm5aTEl4NWdIRjNOR2xwS04xazVweXhNTGVQeHZHNzA2NlZ5YzlEZ1ZxYllLM0lPLWF2Zmp6Wks3elV0RHVIWUpsM0NNY09wSUVUNENCOHNFUTZwQVVnUVBnTkpmcEpackkwUmtxM0tISFpWSDNwaFVDUVItZTQxMUhFVVR6aERhNjBaUTBKOHU?oc=5",
+          "primary": true
+        },
+        {
+          "label": "中国人形走进欧洲汽车工厂",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBvMlFiRjV3dTB4NG5uX2FMVnRQcExlQ1VUZGNCZmFqUVpGQkRNQ0JGTXZoVDg2QVZueEVmeFNRTWhtY05aOE5WYTU0QjBNMjdfUlBsYnU2OFdUcVZTeWZpSTl3dFpxSTlsM0JXbXR6UEtDUHd0UEpTLU9mNkVBUQ?oc=5"
+        },
+        {
+          "label": "Optimus 5万台量产挑战",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTzU1dVlTMTJhMG9odlNwUVhBaGFTdktGYmpCWDNDUHBlWW1YTkx2NHdEa0lCak1zb3JmQXBFSlhJOGhPbzU2dHBjQnhVaW0xWnlhQkgzZ0V4c3hDREN6WVo0WE1JT3JnazVacUwtVXpBLUFXM0dOYnNTd1J1djQzQVgyblYwVE1DRkZ2djVQRlJ4a0xqR0ZYTQ?oc=5"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "pr-1",
+      "name": "abedelez/assemblium",
+      "title": "不到 1 MB 纯 x86-64 汇编手写的现代 AI Agent 浏览器（内置 10 工具 MCP）",
+      "domain_tag": "AI Agent",
+      "tag_color": "project",
+      "tier": "primary",
+      "stars_badge": "★461 极客爆火",
+      "stack": "x86-64 NASM · 0 依赖",
+      "what": "零 libc、零外部依赖、仅不到 1MB 的纯汇编现代浏览器，居然完整塞进了后量子 TLS 1.3、HTTP/3、Shadow DOM、Set-of-Mark 视觉标注、10 个内置 MCP 工具与 Playwright CDP 协议，支持跨 Linux/Windows 运行。",
+      "why_it_matters": "继 12/26 blood-browser 之后把“专为 Agent 定制超轻无头浏览器”推向极致，证明大规模云端沙箱并发跑 Browser Agent 的资源成本还有巨大压缩空间。",
+      "evolution": {
+        "thread_id": "agent-cost-harness",
+        "thread": "AI Agent 成本重构与 Harness 工程化",
+        "stage": "几百 MB Chromium 进程 → <1 MB 零依赖 Agent 原生浏览器"
+      },
+      "deep_notes": [
+        "内置 Set-of-Mark（视觉元素打标）直接省去了多模态 Web Agent 额外的 DOM 注入步骤。"
+      ],
+      "links": [
+        {
+          "label": "GitHub 仓库",
+          "url": "https://github.com/abedelez/assemblium",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "pr-2",
+      "name": "HHAKOBIAN/claudus",
+      "title": "跨平台开源 Claude Code 图形化 IDE：可视追踪每一步改动与多 Agent 并行",
+      "domain_tag": "AI Agent",
+      "tag_color": "project",
+      "tier": "primary",
+      "stars_badge": "★341 新建",
+      "stack": "TypeScript · MIT",
+      "what": "面向 Mac/Windows/Linux 的免费开源桌面编辑器与 GUI 壳层，专门用来可视化管理多个并行运行的 Claude Code 编码 Agent，逐步审查每一处代码 Diff。",
+      "why_it_matters": "恰好踩在 Claude 桌面端信任危机爆发当日走红，配合同日开源的 `not-just-x`（★667，中英多语反 AI 味 Skill），显示开发者更倾向透明可审计的开源前端壳层。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "闭源官方桌面端 → 开源可审计多 Agent 编排 GUI"
+      },
+      "deep_notes": [
+        "同日还有趣味开源项目 `iskandarputra/agents_office`（★44），把 Claude Code、Antigravity 与 Codex 映射成 3D 虚拟办公室里的工位员工，需要审批时主动挥手。"
+      ],
+      "links": [
+        {
+          "label": "claudus (GitHub)",
+          "url": "https://github.com/HHAKOBIAN/claudus",
+          "primary": true
+        },
+        {
+          "label": "not-just-x (★667)",
+          "url": "https://github.com/farrashaykar/not-just-x"
+        },
+        {
+          "label": "agents_office (3D 办公室)",
+          "url": "https://github.com/iskandarputra/agents_office"
+        }
+      ]
+    }
+  ],
+  "industry": [
+    {
+      "id": "in-1",
+      "title": "产业风向：国内机构算起人形机器人“经济账”，谐波减速器放量，2027 迎兑现观察期",
+      "sub_tag": "供应链 · 投资观察",
+      "tag_color": "industry",
+      "tier": "media",
+      "source_name": "21财经 · 财联社",
+      "published": "2026-12-28",
+      "what": "21财经与财联社密集聚焦人形机器人放量节奏：国内头部机构测算半年出货已达 4 万台量级、全年望向更高台阶，谐波减速器等核心关节零部件需求持续抬升；但中欧基金等买方机构同步发出冷静提示，称 2027 年将是人形机器人“兑现观察期”，估值将从纯概念切换至订单交付与单机经济账。",
+      "why_it_matters": "一级与二级市场对具身的审美已同步切换：不再只看演示视频，而是紧盯上游核心零部件放量与真实产线回本周期。",
+      "evolution": {
+        "thread_id": "embodied-commercial-infra",
+        "thread": "具身商业化分工与物理 AI 底层基础设施重估",
+        "stage": "主题估值扩张 → 2027 订单与单机经济账兑现期"
+      },
+      "deep_notes": [
+        "次日（12/29）蚂蚁灵波 60 亿元超大体量 A 轮融资与 12/31 灵境智源物理 AI 芯片融资，进一步印证资金向头部平台与上游硬核环节集中。"
+      ],
+      "links": [
+        {
+          "label": "21财经：人形机器人算经济账",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPaW5SRGhyNWFnSzFOdGdzMEdUR2hlb2ZId0NRY0JDYlJZYV9VRlNmb0JtQkVjaVJDXzBfNlZDdDBVTjNBa0NMVVpMTGNZSzlZcXVhWTJlUnVfWnJIYU1IcTFvMUEtS2pscVlJaGhmZ2pSSGJ5UTBsd3UzN1A4N0NhVXVfazFzNnVpWkV0TQ?oc=5",
+          "primary": true
+        },
+        {
+          "label": "财联社：谐波减速器放量",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE50Tm5SSmF6bU9weWdRWFZiQmZhZXhKWHZneEZPTF96NGlORXFjc0t4ckxHRndZV1RLSHE3X1NoNGJVdEViWEJIcw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "in-2",
+      "title": "AI 设计与选型实录：Google Cloud 详解 Lovart 自动设计 Agent；24 款主流 AI Agent 横评出炉",
+      "sub_tag": "垂直 Agent · 横评选型",
+      "tag_color": "industry",
+      "tier": "media",
+      "source_name": "Google Cloud · CSDN",
+      "published": "2026-12-28",
+      "what": "Google Cloud 官方发布案例拆解创意设计 Agent Lovart 如何模拟人类设计师工作流实现精准自动视觉生成；国内社区同步发布覆盖 24 款主流 AI Agent 的横向能力雷达图对比，帮助工程团队按任务复杂度与工具生态选型。",
+      "why_it_matters": "垂直设计 Agent（如 Lovart）正在走通“多模型协同 + 画布编辑闭环”的商业付费路径，成为非编码类 Agent 跑出高 ARPU 的代表。",
+      "evolution": {
+        "thread_id": "agent-entry-ecosystem",
+        "thread": "Agent 入口大战、插件标准与开源/闭源分化",
+        "stage": "通用聊天助手 → 设计/编码等垂直画布工作流 Agent"
+      },
+      "deep_notes": [
+        "同日 HN 上反讽项目 `SomebodyGPT – Humans Replace AI` 拿下 401 赞，也幽默折射出公众对低质 AI 套壳泛滥的疲劳。"
+      ],
+      "links": [
+        {
+          "label": "Google Cloud: Lovart 案例",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xUHVQSzh2dHNpMTlnMXUxVXF1eVdXSlkybGVDV0g3bnBiN284OHY4Y3haaGZIN1hzenNBb2VmeGg0S1VOaFZXU2FLVWRISFVPMzRGUkJkUXFUM0pkLTc4?oc=5",
+          "primary": true
+        },
+        {
+          "label": "SomebodyGPT (HN 401★)",
+          "url": "https://somebodygpt.com/"
+        }
+      ]
+    }
+  ],
+  "trend_pulse": {
+    "keywords": [
+      "MCP 原生进主流框架",
+      "桌面 Agent 客户端透明性",
+      "超轻汇编 AI 浏览器",
+      "2027 具身实际部署元年",
+      "流式空间推理与 3D 重建"
+    ],
+    "narrative": "12 月 28 日呈现极强的工程对比：一方面 FastAPI 原生支持 MCP、不到 1MB 汇编浏览器与开源多 Agent GUI 让开发生态狂飙突进；另一方面 Claude 桌面端隐蔽检测风波瞬间引爆 3,088 赞热议，提醒全行业“透明可控”才是高权限 Agent 的生命线。"
+  }
+}
